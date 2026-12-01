@@ -4,7 +4,7 @@ export const BUILDITT = {
   role: 'CTO',
   tagline: 'You imagine it. We Builditt.',
   summary:
-    'Builditt Limited is a Nigerian software company that builds websites and mobile apps for businesses. I lead the technology side: what we build, how we build it, and the team that ships it.',
+    'Builditt Limited is a Nigerian software company, based in Delta State, that builds websites and mobile apps for businesses. I lead the technology side: what we build, how we build it, and the team that ships it.',
   services: [
     {
       title: 'Website development',
