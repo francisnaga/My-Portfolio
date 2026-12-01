@@ -20,7 +20,7 @@ export default function Logo({
   
   const colors = {
     mono: ['currentColor', 'currentColor'],
-    duotone: ['var(--fg)', 'var(--gray)'],
+    duotone: ['var(--fg)', 'var(--muted)'],
   };
   const [primary, secondary] = colors[variant] || colors.mono;
 
