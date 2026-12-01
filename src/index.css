@@ -857,6 +857,95 @@ main:focus {
   max-width: var(--text);
 }
 
+/* ---------- Builditt ---------- */
+.builditt-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.builditt-tagline {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.builditt-summary {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: var(--text);
+}
+
+.builditt-services {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.builditt-services li {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.builditt-service-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.builditt-service-desc {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
+
+.builditt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.builditt-cards {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+}
+
+.builditt-card {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1050 / 600;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+  background: #17181a;
+}
+
+@media (max-width: 860px) {
+  .builditt-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .builditt-cards {
+    order: -1;
+  }
+}
+
+@media (max-width: 680px) {
+  .builditt-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
 /* ---------- Capabilities / Studio Delivery ---------- */
 .capabilities {
   padding-top: clamp(5rem, 10vw, 8rem);

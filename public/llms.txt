@@ -1,6 +1,9 @@
 # Francis Naga
 
-> Personal portfolio and systems engineering showcase of Efobi Francis Chibundo (Francis Naga), software developer and marine engineering student based in Nigeria. Building focused digital products across web, mobile, and document automation.
+> Personal portfolio and systems engineering showcase of Efobi Francis Chibundo (Francis Naga), software developer, CTO at Builditt, and marine engineering student based in Nigeria. Building focused digital products across web, mobile, and document automation.
+
+## Company
+- Builditt: Software company building websites and apps, with product and team management. Francis ("Naga") is CTO. Tagline: "You imagine it. We Builditt." Contact: hello@francisnaga.site, WhatsApp +234 913 043 6032, calls +234 907 747 8061. Details: https://www.francisnaga.site/#builditt
 
 ## Verified Flagship Projects
 - [Jetty Campus Marketplace](https://jetty.francisnaga.site): Campus marketplace, student housing directory, and service booking platform built for Nigeria Maritime University students (Next.js, TypeScript, Tailwind CSS, Supabase).
@@ -19,6 +22,3 @@
 - [GitHub Profile](https://github.com/francisnaga): Open-source repositories and development work.
 - [LinkedIn Profile](https://linkedin.com/in/francisnaga): Professional experience and credentials.
 - [Google Play Developer](https://play.google.com/store/apps/dev?id=7500831168663512287): Mobile applications by Naga Labs.
-
-## Optional
-- [Full LLM Documentation](https://www.francisnaga.site/llms-full.txt): Detailed architecture, project breakdowns, and engineering credentials.

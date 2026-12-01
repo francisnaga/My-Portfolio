@@ -3,16 +3,19 @@ import Logo from './components/Logo';
 import IPhone from './components/IPhone';
 import InktoWordmark from './components/InktoWordmark';
 import { FEATURED_PROJECTS, OTHER_PROJECTS, CAPABILITIES } from './data/projects';
-import { whatsappLink, EMAIL } from './lib/contact';
+import { BUILDITT } from './data/builditt';
+import { whatsappLink, buildittLink, telLink, PHONE_DISPLAY, EMAIL } from './lib/contact';
 
 const NAV = [
   { id: 'work', label: 'Work' },
   { id: 'about', label: 'About' },
+  { id: 'builditt', label: 'Builditt' },
   { id: 'capabilities', label: 'Capabilities' },
   { id: 'contact', label: 'Contact' },
 ];
 
 const NOW = [
+  { label: 'Role', value: 'CTO at Builditt' },
   { label: 'Building', value: 'Jetty, Inkto, CemGuard & InvoiceFlow' },
   { label: 'Studying', value: 'Marine Engineering, NMU' },
   { label: 'Certified', value: 'Python & Web Development, NIIT' },
@@ -561,6 +564,58 @@ export default function App() {
           </div>
         </section>
 
+        {/* Builditt */}
+        <section id="builditt" className="section container" aria-labelledby="builditt-title">
+          <header className="section-head" data-reveal>
+            <h2 id="builditt-title" className="section-title">Builditt</h2>
+            <p className="section-note">Where I work as CTO.</p>
+          </header>
+
+          <div className="builditt-grid">
+            <div className="builditt-copy" data-reveal>
+              <p className="builditt-tagline">{BUILDITT.tagline}</p>
+              <p className="builditt-summary">{BUILDITT.summary}</p>
+
+              <ul className="builditt-services" aria-label="Builditt services">
+                {BUILDITT.services.map((service) => (
+                  <li key={service.title}>
+                    <h3 className="builditt-service-title">{service.title}</h3>
+                    <p className="builditt-service-desc">{service.desc}</p>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="builditt-actions">
+                <a href={buildittLink()} target="_blank" rel="noopener noreferrer" className="btn btn-solid">
+                  Start a project
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a href={telLink()} className="btn btn-ghost">
+                  Call {PHONE_DISPLAY}
+                </a>
+              </div>
+            </div>
+
+            <figure className="builditt-cards" data-reveal>
+              {BUILDITT.cards.map((card) => (
+                <img
+                  key={card.src}
+                  className="builditt-card"
+                  src={card.src}
+                  srcSet={`${card.src640} 640w, ${card.src} 1050w`}
+                  sizes="(max-width: 860px) 92vw, 520px"
+                  alt={card.alt}
+                  width="1050"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ))}
+              <figcaption className="sr-only">Builditt business card, front and back.</figcaption>
+            </figure>
+          </div>
+        </section>
+
         {/* Capabilities / Delivery */}
         <section id="capabilities" className="section capabilities container" aria-labelledby="capabilities-title">
           <header className="section-head" data-reveal>
@@ -640,7 +695,7 @@ export default function App() {
 
       <footer className="site-footer container">
         <div className="footer-left">
-          <span>&copy; {CURRENT_YEAR} Francis Naga</span>
+          <span>&copy; {CURRENT_YEAR} Francis Naga · CTO, Builditt</span>
           <span className="footer-hotkeys" aria-hidden="true">
             Shortcuts: <kbd>T</kbd> theme · <kbd>W</kbd> work · <kbd>R</kbd> resume · <kbd>C</kbd> contact
           </span>
