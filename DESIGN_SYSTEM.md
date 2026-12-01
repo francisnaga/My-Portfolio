@@ -1,174 +1,86 @@
-# Naga : Portfolio Design System & Brand Specification
+# Naga Portfolio: Design System & Site Spec
 
-> **Version:** 2.1 (Architectural Monogram & Clean Brutalism)  
-> **Brand Name:** Strictly **Naga** (NO "Naga Digital")  
-> **Target Production URL:** [https://www.francisnaga.site/](https://www.francisnaga.site/)  
-> **Repository:** [https://github.com/francisnaga/My-Portfolio](https://github.com/francisnaga/My-Portfolio)  
-> **Author & Builder:** Efobi Francis Chibundo (Naga / Francis Efobi)  
-> **Last Updated:** October 2026
+> **Brand name:** Naga (Francis Naga). Company: **Builditt Limited** (CTO).
+> **Production URL:** https://www.francisnaga.site/
+> **Repository:** https://github.com/francisnaga/My-Portfolio
+> **Last updated:** December 2026
+
+This document describes the site as it is built today. If the code and this file disagree, the code wins; fix the file.
 
 ---
 
-## 1. Identity & Brand Philosophy
+## 1. Identity
 
-### 1.1 Brand Voice & Persona
-- **Role:** Software Developer & Student Builder.
-- **Core Stance:** Practical digital products across web, mobile, AI, and automation, without bloated templates, drag-and-drop builders, or generic buzzwords. Raw, performant code that solves real business problems.
-- **Visual Style:** **Clean High-Contrast Neo-Brutalism**. 
-  - Sharp geometric boundaries (0px border radius on major containers, 2px borders).
-  - High-contrast tactile drop shadows (`4px 4px 0px 0px #111111` or `8px 8px 0px 0px #111111`).
-  - Monospaced technical identifiers (`// Selected Works`, `[01]`, `EST. 2023`).
-  - Subtle analog grain/noise texture overlay (`.noise-bg`) to combat sterile "AI-generated" aesthetics.
-- **Theme Mode:** **Permanent Light Mode**.
-  - High-contrast off-white canvas with deep charcoal foreground and International Klein Blue accent.
-  - (Dark mode was evaluated and permanently discarded per design review to maintain consistent brand identity).
+- **Voice:** calm, direct, practical. Focused tools and products, no buzzwords, no template talk.
+- **Look:** minimal, warm neutrals, generous whitespace, soft rounded cards and pill buttons. Content first; no decorative effects beyond subtle hover and reveal states.
+- **Themes:** dark and light, both supported. The first visit follows the OS setting (`prefers-color-scheme`); the toggle (or the `T` key) saves the choice in `localStorage`. An inline script in `index.html` sets `data-theme` on `<html>` before paint to avoid a flash.
 
-### 1.2 Brand Monogram & Vector Logo System
-- **Design Philosophy:** Inspired by marine engineering and precision software architecture. Built on a 100x100 viewBox with two opposing keel-like forms and a charcoal/blue split.
-- **Geometry Structure:**
-  - **Primary Blade (Left):** Path `M16 16H38V48L58 74L42 84H16V16Z` in charcoal.
-  - **Secondary Blade (Right):** Path `M84 84H62V52L42 26L58 16H84V84Z` in Klein Blue.
-- **Available Assets in Project:**
-  - `src/components/Logo.jsx`: Reusable React component with props `size`, `className`, and `variant` (`'duotone'`, `'mono'`, `'white'`, `'sand'`).
-  - `public/favicon.svg`: Dynamic SVG favicon with `@media (prefers-color-scheme: dark)` support.
-  - `public/logo.svg`: Standalone 2-tone vector (Charcoal + Klein Blue).
-  - `public/logo-white.svg`: Standalone white vector for dark backgrounds.
-  - `public/og-image.png`: Social-sharing preview featuring the mark.
-- **Copy-Paste Raw SVG for External Projects:**
+### Logo
+`src/components/Logo.jsx`: the "interlocking keels" mark on a 100x100 viewBox. Props: `size`, `className`, `variant` (`mono` uses `currentColor`; `duotone` uses `--fg` and `--muted`).
+
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" role="img" aria-label="Naga logo">
-  <path d="M16 16H38V48L58 74L42 84H16V16Z" fill="#111111" />
-  <path d="M84 84H62V52L42 26L58 16H84V84Z" fill="#002FA7" />
+  <path d="M16 16H38V48L58 74L42 84H16V16Z" fill="currentColor" />
+  <path d="M84 84H62V52L42 26L58 16H84V84Z" fill="currentColor" />
 </svg>
 ```
 
+Static assets in `public/`: `favicon.svg`, `logo.svg`, `logo-white.svg`, `og-image.png` (1200x630).
+
 ---
 
-## 2. Design Tokens & Visual Specs
+## 2. Design tokens (`src/index.css`)
 
-### 2.1 Color Palette
-Configured in `src/index.css` via CSS variables and mapped in `tailwind.config.js`:
-
-| Token | HSL Value | Hex Equivalent | Role & Application |
+| Token | Dark | Light | Use |
 | :--- | :--- | :--- | :--- |
-| `--background` | `0 0% 97%` | `#F8F8F8` | Primary page canvas, light card backgrounds |
-| `--foreground` | `0 0% 7%` | `#111111` | Primary typography, borders, dark cards, footer |
-| `--accent` | `223 100% 33%` | `#002FA7` | International Klein Blue: focal CTAs, hero block, active states |
-| `--ring` | `223 100% 33%` | `#002FA7` | Keyboard focus indicator rings (`focus-visible:ring-2`) |
-| Selection | N/A | `#002FA7` bg / `#FFFFFF` text | Global text selection styling |
+| `--bg` | `#121211` | `#faf9f6` | Page background |
+| `--bg-raised` | `#1a1a19` | `#ffffff` | Cards |
+| `--fg` | `#f5f4f1` | `#151514` | Text |
+| `--muted` | `#a4a29d` | `#64625d` | Secondary text |
+| `--faint` | `#8e8c87` | `#6e6b66` | Meta text |
+| `--line` / `--line-strong` | `#262624` / `#3a3936` | `#e8e6e1` / `#d3d0ca` | Borders |
+| `--btn-bg` / `--btn-fg` | `#f5f4f1` / `#121211` | `#151514` / `#faf9f6` | Solid buttons |
 
-### 2.2 Typography Hierarchy
-- **Primary Sans Font:** `Plus Jakarta Sans`, sans-serif (Google Fonts: 400, 500, 700, 900).
-- **Secondary Monospace Font:** System Monospace (`font-mono` / ui-monospace, Menlo, Monaco, Consolas).
-- **Text Styles:**
-  - **Hero Display:** `text-[11vw] sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase leading-[1.1] md:leading-[1]`
-  - **Section Titles (Mono):** `text-xs uppercase tracking-widest text-foreground/70 font-mono` (`// Section Name`)
-  - **Component Headers:** `font-mono text-2xl md:text-3xl lg:text-4xl uppercase font-bold`
-  - **Body Text:** `font-sans text-base md:text-lg text-foreground/80 leading-relaxed`
-  - **Tags / Metadata:** `font-mono text-[10px] md:text-xs uppercase tracking-wider`
-
-### 2.3 Noise Texture (`.noise-bg`)
-An inline SVG fractal noise pseudo-element applied across sections:
-```css
-.noise-bg {
-  position: relative;
-}
-.noise-bg::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 50;
-  opacity: 0.25;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-}
-```
-
-### 2.4 Brutalist Shadows & Spring Physics
-- **Default Card Shadow:** `shadow-[4px_4px_0px_0px_rgba(17,17,17,1)]`
-- **Elevated Hover Shadow:** `hover:shadow-[8px_8px_0px_0px_rgba(17,17,17,1)]`
-- **Accent Hover Shadow:** `hover:shadow-[6px_6px_0px_0px_rgba(0,47,167,1)]`
-- **Spring Parameters (Framer Motion):** `type: "spring", stiffness: 300, damping: 24`
+- **Fonts:** Inter (400, 500, 600, 700) for text; JetBrains Mono (400, 500) via `--mono` for small technical labels. Loaded from Google Fonts with `display=swap`.
+- **Layout:** `.container` max width `68rem`; reading text max `40rem`; sticky header `64px` (`58px` under 680px).
+- **Shape:** cards `14px` radius, buttons and tags are pills (`999px`), card images `12px`.
+- **Motion:** easing `cubic-bezier(0.22, 1, 0.36, 1)`; short hover lifts; everything is switched off under `prefers-reduced-motion`.
+- **Breakpoints:** 860px (grids collapse to one column) and 680px (hamburger nav, full-width buttons).
 
 ---
 
-## 3. Structural Component Breakdown
+## 3. Page structure (`src/App.jsx`)
 
-### 3.1 Sticky Navigation (`src/components/Nav.jsx`)
-- **Container:** `fixed top-0 left-0 w-full z-[100] border-b border-foreground/10 bg-background/70 backdrop-blur-md`
-- **Height:** 80px (`h-20`).
-- **Branding:** Architectural Monogram (`<Logo size={24} />`) + `NAGA` in bold monospaced uppercase.
-- **Desktop Links:** `Home`, `Projects`, `About`, `Services`, `Contact` + `Let's Talk` primary button.
-- **Mobile Drawer:**
-  - Full viewport drawer (`h-[100dvh] fixed inset-0 z-[200] bg-background`).
-  - Animates from right (`x: '100%'` to `x: 0`) via Framer Motion.
-  - Dynamically locks body scroll (`document.body.style.overflow = 'hidden'`) while active.
-  - Placed outside `overflow-x-hidden` in `App.jsx` to prevent iOS/Android sticky clipping.
+One page, sections in this order:
 
-### 3.2 Hero Section (`src/components/Hero.jsx`)
-- **Layout:** Asymmetric split screen (60% Left / 40% Right) on desktop (`min-h-[100svh]`).
-- **Left 60%:**
-  - Staggered entrance animation for headline and copy.
-  - Big headline: `I BUILD IT. / I LAUNCH IT. / I HELP YOU / GROW IT.`
-  - Bio paragraph: "Hey, I'm Naga, a software developer and student builder..."
-- **Right 40%:**
-  - Solid International Klein Blue canvas (`bg-accent`).
-  - Monospace location timestamp: `LAGOS, NG / EST. 2023`.
+1. **Header:** logo + name, nav (Work, About, Builditt, Capabilities, Contact, Resume), theme toggle, mobile menu.
+2. **Hero:** availability status, headline, lead, three actions.
+3. **Work (`#work`):** three featured projects with phone mockups (`IPhone.jsx`), "See more projects" expander for the rest. Data: `src/data/projects.js`.
+4. **About (`#about`):** bio, "Right now" list (role, building, studying, certified, open to), core stack.
+5. **Builditt (`#builditt`):** tagline, services, business card front/back, WhatsApp and call buttons. Data: `src/data/builditt.js`; images in `public/builditt/`.
+6. **Capabilities (`#capabilities`):** four delivery cards from `CAPABILITIES`.
+7. **Contact (`#contact`):** email with copy button, WhatsApp, GitHub, LinkedIn, Google Play.
+8. **Footer:** copyright, shortcuts, back to top. Floating "back to top" button.
 
-### 3.3 Studio Capabilities & Engagement Bento Grid (`src/components/Services.jsx`)
-- **Layout:** 4-column responsive Bento Grid with symmetrical 2-column span cards (`md:col-span-2`).
-- **Interactive State:** Hover and focus reveal architectural breakdown, technical deliverables, engagement models, and contextual WhatsApp/Email CTAs.
-- **Positioning:** High-value software engineering and growth systems (Zero micro-prices).
-- **Capabilities Catalog:**
-  1. `[01] Mobile App Development`: iOS • Android • React Native (Native Kotlin Bridges, Offline Sync, Store Release).
-  2. `[02] Full-Stack Web & SaaS`: Next.js • Supabase • TypeScript (App Router, Supabase Auth/RLS, Paystack Webhooks, CAC/FIRS Compliance).
-  3. `[03] AI & Document Intelligence`: OCR • Multimodal AI • Gemini (On-Device OCR, Multimodal Pipelines, Automated DOCX/PDF Compilers).
-  4. `[04] Workflow & Data Automation`: Python • Edge Workers • Bots (Data Scrapers, Webhook Pipelines, Telegram/WhatsApp Bots, Automated ETL).
-  5. `[05] Growth & Acquisition Systems`: Funnels • Attribution Tracking (High-Conversion Funnels, Server-Side Tracking, ROAS Optimization).
-  6. `[06] End-to-End Product Launch`: 0-to-1 Studio Engineering (Web + Mobile Unified Build, Regulatory Compliance, Go-To-Market Funnel).
+**Keyboard shortcuts:** `T` theme, `W` work, `A` about, `C` contact, `R` resume.
 
-### 3.4 Selected Works Grid & Modal (`src/components/Work.jsx`)
-- **Layout:** 3-column responsive card grid with interactive hover lifts.
-- **Projects Data (Strictly Maintained):**
-  - **NCB Finance (`[01]`):** Invoicing and payments platform for Nigerian freelancers and CAC businesses. FIRS/NRS compliance, Paystack.
-  - **Vantage (`[02]`):** Minimalist job application tracker with SaaS aesthetic.
-  - **NairaLens (`[03]`):** Nigerian financial transparency platform (BNPL comparison, vendor legitimacy, remittance rates).
-  - **Classync (`[04]`):** Edtech PWA for university students with multi-role approval workflow.
-  - **Inkto (`[05]`):** AI legal document scanner and transcription platform (Gemini AI, Kotlin, React Native) built for a practicing Nigerian lawyer.
-- **Brutalist Modal Inspector:**
-  - Full backdrop blur (`bg-foreground/90 backdrop-blur-sm`).
-  - Framer motion spring entrance (`scale: 0.95 -> 1.0`).
-  - Locks body scroll on open.
-  - Dual action buttons: `Live Demo` and `GitHub`.
-
-### 3.5 The Builder Section (`src/components/About.jsx`)
-- **Main Column:**
-  - Name: `Efobi Francis Chibundo`.
-  - Professional narrative combining software engineering with product thinking.
-  - **Verified Proof Metric:** `₦80M+ Enterprise Lead Pipeline` (Architected and executed a high-conversion digital marketing campaign that successfully generated an ₦80M enterprise business opportunity).
-- **Sidebar Specs:**
-  - **Education:** B.Eng. Marine Engineering, Nigeria Maritime University (NMU), 2024–2029.
-  - **Certifications:** NIIT Web Development, NIIT Python Programming.
-  - **Location:** Live ping status indicator (Nigeria).
-
-### 3.6 Contact & Footer (`src/components/Contact.jsx`)
-- **Theme:** Inverted dark block (`bg-foreground text-background`).
-- **Heading:** `Let's Talk Code.`
-- **Direct Mail:** `hello@francisnaga.site`.
-- **Social Ecosystem:** GitHub, LinkedIn, TikTok (`@efobi_naga`), X/Twitter (`@francisnaga`).
-
-### 3.7 Floating Brutalist WhatsApp CTA (`src/App.jsx`)
-- Positioned `fixed bottom-6 right-6 md:bottom-12 md:right-12 z-50`.
-- Brutalist box shadow (`shadow-[4px_4px_0px_0px_rgba(17,17,17,1)]`).
-- Turns Klein Blue on hover with translation lift.
+**Single source of truth for contact details:** `src/lib/contact.js` (WhatsApp, call line, email, link builders). Update it there only.
 
 ---
 
-## 4. Engineering & Deployment Guidelines
+## 4. SEO & discoverability
 
-- **Framework:** React 19 + Vite 8.
-- **Styling:** Tailwind CSS 3.4 + PostCSS + Autoprefixer.
-- **Animation Engine:** Framer Motion 14.
-- **Icons:** React Icons 5 (`fa`, `fa6`, `bs`).
-- **Linting:** Oxlint (`npm run lint`).
-- **Deploy Pipeline:** Connected via GitHub to Vercel (`vercel.json` with SPA rewrites).
+- **Pre-rendering:** `npm run build` runs `vite build`, then `scripts/prerender.mjs` renders the whole app to HTML (`src/entry-server.jsx`) and injects it into `dist/index.html`. Crawlers, link previews and no-JS visitors see full content; the browser then hydrates it (`src/main.jsx`). Anything that touches `window` or `document` must stay inside effects or `useSyncExternalStore`, otherwise the build fails or hydration warns.
+- **Structured data** (`index.html`, JSON-LD): `Person` (Francis Naga, also known as Naga / Naga Labs, works for Builditt Limited), `Organization` + `ProfessionalService` (Builditt Limited, Nigeria), `WebSite`.
+- **Other files:** `public/sitemap.xml` (update `lastmod` when content changes), `public/robots.txt`, `public/llms.txt`, `public/site.webmanifest`.
+- **Naming:** the person is **Francis Naga** ("Naga"); the Google Play developer profile is **Naga Labs**; the company is **Builditt Limited** (short form Builditt).
+
+---
+
+## 5. Engineering
+
+- **Stack:** React 19, Vite 8, plain CSS (no Tailwind, no animation library, no icon library).
+- **Lint:** `npm run lint` (Oxlint). Keep it at zero warnings.
+- **Build:** `npm run build` (includes pre-render). Output in `dist/`.
+- **Deploy:** GitHub to Vercel (`vercel.json`: security headers, long cache for `/assets`, SPA rewrite).
+- **Security rule:** the repo must contain no obfuscated or minified code in config files, no `.vscode` auto-run tasks, and no lifecycle scripts. Review any change to `package.json` scripts, `vite.config.js` and `postcss.config.*`.

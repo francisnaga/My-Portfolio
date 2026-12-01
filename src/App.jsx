@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useRef, useSyncExternalStore } from 'react';
 import Logo from './components/Logo';
 import IPhone from './components/IPhone';
 import InktoWordmark from './components/InktoWordmark';
@@ -15,7 +15,7 @@ const NAV = [
 ];
 
 const NOW = [
-  { label: 'Role', value: 'CTO at Builditt' },
+  { label: 'Role', value: 'CTO at Builditt Limited' },
   { label: 'Building', value: 'Jetty, Inkto, CemGuard & InvoiceFlow' },
   { label: 'Studying', value: 'Marine Engineering, NMU' },
   { label: 'Certified', value: 'Python & Web Development, NIIT' },
@@ -40,6 +40,14 @@ const STACK_GROUPS = [
     items: 'Paystack Rails & Webhooks, WhatsApp Business Routing, PWA Offline-First, Vercel',
   },
 ];
+
+function subscribeTheme(onChange) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  return () => observer.disconnect();
+}
+const getTheme = () => document.documentElement.getAttribute('data-theme') || 'dark';
+const getServerTheme = () => 'dark';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -177,11 +185,8 @@ function ProjectFeature({ project, index }) {
 }
 
 export default function App() {
-  const [theme, setTheme] = useState(() =>
-    typeof document !== 'undefined'
-      ? document.documentElement.getAttribute('data-theme') || 'dark'
-      : 'dark'
-  );
+  // The theme lives on <html data-theme>. The server render assumes 'dark'; the client re-syncs after hydration.
+  const theme = useSyncExternalStore(subscribeTheme, getTheme, getServerTheme);
   const [isNavOpen, setIsNavOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [showMore, setShowMore] = useState(false);
@@ -190,7 +195,6 @@ export default function App() {
 
   const toggleTheme = useCallback(() => {
     const next = theme === 'dark' ? 'light' : 'dark';
-    setTheme(next);
     document.documentElement.setAttribute('data-theme', next);
     try {
       localStorage.setItem('theme', next);
@@ -567,7 +571,7 @@ export default function App() {
         {/* Builditt */}
         <section id="builditt" className="section container" aria-labelledby="builditt-title">
           <header className="section-head" data-reveal>
-            <h2 id="builditt-title" className="section-title">Builditt</h2>
+            <h2 id="builditt-title" className="section-title">Builditt Limited</h2>
             <p className="section-note">Where I work as CTO.</p>
           </header>
 
@@ -576,7 +580,7 @@ export default function App() {
               <p className="builditt-tagline">{BUILDITT.tagline}</p>
               <p className="builditt-summary">{BUILDITT.summary}</p>
 
-              <ul className="builditt-services" aria-label="Builditt services">
+              <ul className="builditt-services" aria-label="Builditt Limited services">
                 {BUILDITT.services.map((service) => (
                   <li key={service.title}>
                     <h3 className="builditt-service-title">{service.title}</h3>
@@ -611,7 +615,7 @@ export default function App() {
                   decoding="async"
                 />
               ))}
-              <figcaption className="sr-only">Builditt business card, front and back.</figcaption>
+              <figcaption className="sr-only">Builditt Limited business card, front and back.</figcaption>
             </figure>
           </div>
         </section>
@@ -695,7 +699,7 @@ export default function App() {
 
       <footer className="site-footer container">
         <div className="footer-left">
-          <span>&copy; {CURRENT_YEAR} Francis Naga · CTO, Builditt</span>
+          <span suppressHydrationWarning>&copy; {CURRENT_YEAR} Francis Naga · CTO, Builditt Limited</span>
           <span className="footer-hotkeys" aria-hidden="true">
             Shortcuts: <kbd>T</kbd> theme · <kbd>W</kbd> work · <kbd>R</kbd> resume · <kbd>C</kbd> contact
           </span>

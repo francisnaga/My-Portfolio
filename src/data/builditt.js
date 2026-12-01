@@ -1,10 +1,10 @@
 // Builditt: the company Naga serves as CTO. Keep wording in sync with the business card.
 export const BUILDITT = {
-  name: 'Builditt',
+  name: 'Builditt Limited',
   role: 'CTO',
   tagline: 'You imagine it. We Builditt.',
   summary:
-    'Builditt is a software company that turns ideas into working websites and apps. I lead the technology side: what we build, how we build it, and the team that ships it.',
+    'Builditt Limited is a Nigerian software company that builds websites and mobile apps for businesses. I lead the technology side: what we build, how we build it, and the team that ships it.',
   services: [
     {
       title: 'Website development',
@@ -23,12 +23,12 @@ export const BUILDITT = {
     {
       src: '/builditt/card-front.webp',
       src640: '/builditt/card-front-640.webp',
-      alt: 'Front of the Builditt business card: Builditt mark on a charcoal background with the tagline "You imagine it. We Builditt."',
+      alt: 'Front of the Builditt Limited business card: Builditt mark on a charcoal background with the tagline "You imagine it. We Builditt."',
     },
     {
       src: '/builditt/card-back.webp',
       src640: '/builditt/card-back-640.webp',
-      alt: 'Back of the Builditt business card: Naga, CTO, with WhatsApp, phone and email contact details and the three services.',
+      alt: 'Back of the Builditt Limited business card: Naga, CTO, with WhatsApp, phone and email contact details and the three services.',
     },
   ],
 };
