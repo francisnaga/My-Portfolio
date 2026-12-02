@@ -1,7 +1,10 @@
-import React, { useState, useEffect, useCallback, useRef, useSyncExternalStore } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Logo from './components/Logo';
 import IPhone from './components/IPhone';
 import InktoWordmark from './components/InktoWordmark';
+import ThemeToggle from './components/ThemeToggle';
+import { useTheme } from './lib/theme';
+import { projectPath } from './routes';
 import { FEATURED_PROJECTS, OTHER_PROJECTS, CAPABILITIES } from './data/projects';
 import { BUILDITT } from './data/builditt';
 import { whatsappLink, buildittLink, telLink, PHONE_DISPLAY, EMAIL } from './lib/contact';
@@ -40,14 +43,6 @@ const STACK_GROUPS = [
     items: 'Paystack Rails & Webhooks, WhatsApp Business Routing, PWA Offline-First, Vercel',
   },
 ];
-
-function subscribeTheme(onChange) {
-  const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  return () => observer.disconnect();
-}
-const getTheme = () => document.documentElement.getAttribute('data-theme') || 'dark';
-const getServerTheme = () => 'dark';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -149,6 +144,9 @@ function ProjectFeature({ project, index }) {
         <p className="project-stack">{project.stack.join('  ·  ')}</p>
 
         <div className="project-links">
+          <a href={projectPath(project.id)} className="btn btn-ghost">
+            Case study
+          </a>
           {project.links.map((link) => (
             <a
               key={link.url}
@@ -185,23 +183,13 @@ function ProjectFeature({ project, index }) {
 }
 
 export default function App() {
-  // The theme lives on <html data-theme>. The server render assumes 'dark'; the client re-syncs after hydration.
-  const theme = useSyncExternalStore(subscribeTheme, getTheme, getServerTheme);
+  const { theme, toggleTheme } = useTheme();
   const [isNavOpen, setIsNavOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [showMore, setShowMore] = useState(false);
   const { progress, active, showTop } = useScrollState();
   useReveal();
 
-  const toggleTheme = useCallback(() => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try {
-      localStorage.setItem('theme', next);
-    } catch {
-      // Storage can be unavailable in private mode; the toggle still works.
-    }
-  }, [theme]);
 
   useEffect(() => {
     if (!isNavOpen) return undefined;
@@ -304,23 +292,7 @@ export default function App() {
               </a>
             </nav>
 
-            <button
-              type="button"
-              className="icon-btn"
-              onClick={toggleTheme}
-              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            >
-              {theme === 'dark' ? (
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="4.5" />
-                  <path d="M12 1.5v2M12 20.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1.5 12h2M20.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" />
-                </svg>
-              ) : (
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                </svg>
-              )}
-            </button>
+            <ThemeToggle theme={theme} onToggle={toggleTheme} />
 
             <button
               type="button"
