@@ -15,8 +15,8 @@ const NAV = [
 ];
 
 const NOW = [
-  { label: 'Role', value: 'CTO at Builditt Limited' },
-  { label: 'Building', value: 'Jetty, Inkto, CemGuard & InvoiceFlow' },
+  { label: 'Role', value: 'CTO (Product & Frontend), Builditt Limited' },
+  { label: 'Building', value: 'Jetty, Inkto, CemGuard, Rota & InvoiceFlow' },
   { label: 'Studying', value: 'Marine Engineering, NMU' },
   { label: 'Certified', value: 'Python & Web Development, NIIT' },
   { label: 'Open to', value: 'Engineering contracts & freelance' },
@@ -276,9 +276,9 @@ export default function App() {
 
       <header className="site-header">
         <div className="header-inner">
-          <a href="#top" className="brand-link" aria-label="Francis Naga, back to top">
+          <a href="#top" className="brand-link" aria-label="Naga, back to top">
             <Logo size={30} className="brand-logo" />
-            <span className="brand-title">Francis Naga</span>
+            <span className="brand-title">Naga</span>
           </a>
 
           <div className="header-right">
@@ -367,7 +367,7 @@ export default function App() {
           </p>
 
           <h1 className="hero-title" data-reveal>
-            Hi, I&rsquo;m Francis.
+            Hi, I&rsquo;m Naga.
             <span className="hero-title-muted">I make software that feels simple.</span>
           </h1>
 
@@ -442,7 +442,7 @@ export default function App() {
               {OTHER_PROJECTS.map((item, idx) => (
                 <article key={item.id} className="other-card">
                   <div className="other-meta">
-                    <span className="other-index">{String(idx + 4).padStart(2, '0')}</span>
+                    <span className="other-index">{String(idx + FEATURED_PROJECTS.length + 1).padStart(2, '0')}</span>
                     <span className="other-tag">{item.category}</span>
                     <span className="other-year">{item.year}</span>
                   </div>
@@ -699,7 +699,7 @@ export default function App() {
 
       <footer className="site-footer container">
         <div className="footer-left">
-          <span suppressHydrationWarning>&copy; {CURRENT_YEAR} Francis Naga · CTO, Builditt Limited</span>
+          <span suppressHydrationWarning>&copy; {CURRENT_YEAR} Naga · CTO, Builditt Limited</span>
           <span className="footer-hotkeys" aria-hidden="true">
             Shortcuts: <kbd>T</kbd> theme · <kbd>W</kbd> work · <kbd>R</kbd> resume · <kbd>C</kbd> contact
           </span>

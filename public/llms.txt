@@ -10,6 +10,8 @@
 - [Inkto Android App](https://play.google.com/store/apps/details?id=com.inkto.app): Native Android document scanning and audio transcription utility built with Kotlin, Jetpack Compose, Room DB, and ML Kit OCR.
 - [CemGuard Industrial IoT](https://github.com/francisnaga/CemGuard): Predictive maintenance and reliability decision-support platform linking physics-engine digital twins to live sensor telemetry (Next.js 15, TypeScript, Recharts, Zustand).
 
+- [Rota](https://github.com/francisnaga/adesse): QR attendance app for universities (in development): rotating 15-second QR and typed codes, offline-first check-ins that sync later, per-course attendance (JavaScript, Supabase, PostgreSQL, Google Sign-In).
+
 ## Secondary Projects
 - [Recall](https://github.com/BuildItt-Inc/definam-pwa): Offline-first learning and engineering exam revision platform with active recall study decks (FastAPI, Python, Next.js PWA).
 - [InvoiceFlow (NCB)](https://github.com/francisnaga/INVOICEFLOW): Automated invoicing suite with Paystack integration and instant WhatsApp invoice delivery.

@@ -1,10 +1,10 @@
-// Builditt: the company Naga serves as CTO. Keep wording in sync with the business card.
+// Builditt: the company Naga is a founder and CTO (Product & Frontend) of. Keep wording in sync with the business card.
 export const BUILDITT = {
   name: 'Builditt Limited',
-  role: 'CTO',
+  role: 'CTO (Product & Frontend)',
   tagline: 'You imagine it. We Builditt.',
   summary:
-    'Builditt Limited is a Nigerian software company, based in Delta State, that builds websites and mobile apps for businesses. I lead the technology side: what we build, how we build it, and the team that ships it.',
+    'Builditt Limited is a Nigerian software company, based in Delta State, that builds websites and mobile apps for businesses. I\u2019m one of the company\u2019s CTOs, covering product and frontend, and I work alongside the rest of the founding team to ship what clients ask for.',
   services: [
     {
       title: 'Website development',

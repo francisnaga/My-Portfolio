@@ -1,6 +1,6 @@
 # Naga Portfolio: Design System & Site Spec
 
-> **Brand name:** Naga (Francis Naga). Company: **Builditt Limited** (CTO).
+> **Brand name:** Naga (shown as "Naga" in the header and hero; "Francis Naga" stays in SEO metadata). Company: **Builditt Limited** (CTO, Product & Frontend).
 > **Production URL:** https://www.francisnaga.site/
 > **Repository:** https://github.com/francisnaga/My-Portfolio
 > **Last updated:** December 2026
@@ -55,7 +55,7 @@ One page, sections in this order:
 
 1. **Header:** logo + name, nav (Work, About, Builditt, Capabilities, Contact, Resume), theme toggle, mobile menu.
 2. **Hero:** availability status, headline, lead, three actions.
-3. **Work (`#work`):** three featured projects with phone mockups (`IPhone.jsx`), "See more projects" expander for the rest. Data: `src/data/projects.js`.
+3. **Work (`#work`):** four featured projects (Jetty, Inkto, CemGuard, Rota) with phone screens (`IPhone.jsx`), "See more projects" expander for the rest. Data: `src/data/projects.js`.
 4. **About (`#about`):** bio, "Right now" list (role, building, studying, certified, open to), core stack.
 5. **Builditt (`#builditt`):** tagline, services, business card front/back, WhatsApp and call buttons. Data: `src/data/builditt.js`; images in `public/builditt/`.
 6. **Capabilities (`#capabilities`):** four delivery cards from `CAPABILITIES`.

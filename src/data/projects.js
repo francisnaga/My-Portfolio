@@ -111,6 +111,38 @@ export const FEATURED_PROJECTS = [
       },
     ],
   },
+  {
+    id: 'rota',
+    name: 'Rota',
+    status: 'In Development',
+    platform: 'Web · Android app in progress',
+    year: '2026',
+    summary:
+      'QR attendance for universities, built first for Nigeria Maritime University. Lecturers show a code, students scan it and are marked present, even on a bad campus network.',
+    built: [
+      'QR code and typed 6-digit fallback that both change every 15 seconds, so a screenshot is no use to a student who isn\u2019t in class',
+      'Offline-first scanning: check-ins are saved on the phone and sync when the student is back online',
+      'Per-course attendance across the semester, with Google sign-in and matric-number checks to stop one student signing for another',
+    ],
+    stack: ['JavaScript', 'Supabase', 'PostgreSQL (RLS)', 'Google Sign-In', 'Service Worker', 'Vercel'],
+    links: [
+      {
+        label: 'GitHub',
+        url: 'https://github.com/francisnaga/adesse',
+        primary: true,
+      },
+    ],
+    screens: [
+      {
+        src: '/projects/rota/rota-lecturer.webp',
+        alt: 'Rota lecturer screen: rotating QR code, typed code 482 917 and a live present count for MTH 101',
+      },
+      {
+        src: '/projects/rota/rota-student.webp',
+        alt: 'Rota student screen confirming "You\u2019re in" for MTH 101 after scanning the QR code',
+      },
+    ],
+  },
 ];
 
 export const OTHER_PROJECTS = [
