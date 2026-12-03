@@ -16,6 +16,7 @@
 - [Jetty case study](https://www.francisnaga.site/work/jetty): What Jetty is, who it serves and how it was built.
 - [Inkto case study](https://www.francisnaga.site/work/inkto): Native Android document scanning and voice transcription app.
 - [CemGuard case study](https://www.francisnaga.site/work/cemguard): Predictive maintenance decision-support platform.
+- [Rota case study](https://www.francisnaga.site/work/rota): QR attendance app for universities (in development).
 
 ## Secondary Projects
 - [Recall](https://github.com/BuildItt-Inc/definam-pwa): Offline-first learning and engineering exam revision platform with active recall study decks (FastAPI, Python, Next.js PWA).

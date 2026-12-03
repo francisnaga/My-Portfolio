@@ -60,7 +60,7 @@ One page, sections in this order:
 5. **Builditt (`#builditt`):** tagline, services, business card front/back, WhatsApp and call buttons. Data: `src/data/builditt.js`; images in `public/builditt/`.
 6. **Capabilities (`#capabilities`):** four delivery cards from `CAPABILITIES`.
 7. **Contact (`#contact`):** email with copy button, WhatsApp, GitHub, LinkedIn, Google Play.
-8. **Project pages (`/work/jetty`, `/work/inkto`, `/work/cemguard`):** one pre-rendered page per featured project (`src/pages/ProjectPage.jsx`) with breadcrumbs, audience, what was built, stack, links, screenshots and a Builditt call to action. Content comes from `FEATURED_PROJECTS` in `src/data/projects.js`; add a project there and it gets a page, a sitemap entry needs adding by hand.
+8. **Project pages (`/work/jetty`, `/work/inkto`, `/work/cemguard`, `/work/rota`):** one pre-rendered page per featured project (`src/pages/ProjectPage.jsx`) with breadcrumbs, audience, what was built, stack, links, screenshots and a Builditt call to action. Content comes from `FEATURED_PROJECTS` in `src/data/projects.js`; add a project there and it gets a page, a sitemap entry needs adding by hand.
 9. **Footer:** copyright, shortcuts, back to top. Floating "back to top" button.
 
 **Keyboard shortcuts:** `T` theme, `W` work, `A` about, `C` contact, `R` resume.

@@ -23,9 +23,9 @@ export default function ProjectPage({ project }) {
 
       <header className="site-header">
         <div className="header-inner">
-          <a href="/" className="brand-link" aria-label="Francis Naga, home">
+          <a href="/" className="brand-link" aria-label="Naga, home">
             <Logo size={30} className="brand-logo" />
-            <span className="brand-title">Francis Naga</span>
+            <span className="brand-title">Naga</span>
           </a>
           <div className="header-right">
             <nav className="nav-links" aria-label="Primary">
@@ -76,7 +76,7 @@ export default function ProjectPage({ project }) {
             <p className="project-stack">{project.stack.join('  ·  ')}</p>
 
             <p className="project-summary">
-              Designed and built by Francis Naga, CTO at Builditt Limited.
+              Designed and built by Naga, CTO (Product & Frontend) at Builditt Limited.
             </p>
 
             <div className="project-links">
@@ -132,7 +132,7 @@ export default function ProjectPage({ project }) {
 
       <footer className="site-footer container">
         <div className="footer-left">
-          <span suppressHydrationWarning>&copy; {CURRENT_YEAR} Francis Naga · CTO, Builditt Limited</span>
+          <span suppressHydrationWarning>&copy; {CURRENT_YEAR} Naga · CTO, Builditt Limited</span>
         </div>
         <a href="/" className="text-link footer-top">Back to portfolio</a>
       </footer>

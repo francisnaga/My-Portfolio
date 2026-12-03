@@ -132,6 +132,11 @@ export const FEATURED_PROJECTS = [
     status: 'In Development',
     platform: 'Web · Android app in progress',
     year: '2026',
+    headline: 'QR attendance for universities, built to work on a bad campus network',
+    audience: 'Lecturers and students at Nigerian universities, starting with Nigeria Maritime University',
+    metaDescription:
+      'Rota is an offline-first QR attendance app for universities, with rotating 15-second codes and per-course records, built by Francis Naga for Nigeria Maritime University.',
+    schema: { type: 'SoftwareSourceCode', repo: 'https://github.com/francisnaga/adesse', language: 'JavaScript' },
     summary:
       'QR attendance for universities, built first for Nigeria Maritime University. Lecturers show a code, students scan it and are marked present, even on a bad campus network.',
     built: [
