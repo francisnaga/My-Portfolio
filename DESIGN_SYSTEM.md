@@ -60,18 +60,20 @@ One page, sections in this order:
 5. **Builditt (`#builditt`):** tagline, services, business card front/back, WhatsApp and call buttons. Data: `src/data/builditt.js`; images in `public/builditt/`.
 6. **Capabilities (`#capabilities`):** four delivery cards from `CAPABILITIES`.
 7. **Contact (`#contact`):** email with copy button, WhatsApp, GitHub, LinkedIn, Google Play.
-8. **Footer:** copyright, shortcuts, back to top. Floating "back to top" button.
+8. **Project pages (`/work/jetty`, `/work/inkto`, `/work/cemguard`, `/work/rota`):** one pre-rendered page per featured project (`src/pages/ProjectPage.jsx`) with breadcrumbs, audience, what was built, stack, links, screenshots and a Builditt call to action. Content comes from `FEATURED_PROJECTS` in `src/data/projects.js`; add a project there and it gets a page, a sitemap entry needs adding by hand.
+9. **Footer:** copyright, shortcuts, back to top. Floating "back to top" button.
 
 **Keyboard shortcuts:** `T` theme, `W` work, `A` about, `C` contact, `R` resume.
 
-**Single source of truth for contact details:** `src/lib/contact.js` (WhatsApp, call line, email, link builders). Update it there only.
+**Single source of truth for rendered contact buttons:** `src/lib/contact.js` (WhatsApp, call line, email, link builders). When a contact value changes, also update the literal copies in `index.html` (JSON-LD `email` and `telephone`) and `public/llms.txt` (Company section).
 
 ---
 
 ## 4. SEO & discoverability
 
 - **Pre-rendering:** `npm run build` runs `vite build`, then `scripts/prerender.mjs` renders the whole app to HTML (`src/entry-server.jsx`) and injects it into `dist/index.html`. Crawlers, link previews and no-JS visitors see full content; the browser then hydrates it (`src/main.jsx`). Anything that touches `window` or `document` must stay inside effects or `useSyncExternalStore`, otherwise the build fails or hydration warns.
-- **Structured data** (`index.html`, JSON-LD): `Person` (Francis Naga, also known as Naga / Naga Labs, works for Builditt Limited), `Organization` + `ProfessionalService` (Builditt Limited, Nigeria), `WebSite`.
+- **Routing:** there is no client-side router. `src/routes.js` maps a path to a page; `scripts/prerender.mjs` writes one HTML file per path (`dist/index.html`, `dist/work/<id>/index.html`) with its own title, description, canonical URL and JSON-LD (`src/seo.js`). Links to project pages are normal links.
+- **Structured data** (`index.html`, JSON-LD): `Person` (Francis Naga, also known as Naga / Naga Labs, works for Builditt Limited), `Organization` + `ProfessionalService` (Builditt Limited, Delta State, Nigeria), `WebSite`; project pages add `MobileApplication` / `WebApplication` / `SoftwareSourceCode` and `BreadcrumbList`.
 - **Other files:** `public/sitemap.xml` (update `lastmod` when content changes), `public/robots.txt`, `public/llms.txt`, `public/site.webmanifest`.
 - **Naming:** the person is **Francis Naga** ("Naga"); the Google Play developer profile is **Naga Labs**; the company is **Builditt Limited** (short form Builditt).
 

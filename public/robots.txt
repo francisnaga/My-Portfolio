@@ -1,5 +1,28 @@
 # https://www.robotstxt.org/robotstxt.html
+# Everything is public and meant to be found, by search engines and AI assistants alike.
+
 User-agent: *
 Allow: /
+
+# AI search and assistant crawlers (listed explicitly so the intent is clear)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+# To opt out of AI model training only (search visibility is unaffected), uncomment:
+# User-agent: GPTBot
+# Disallow: /
+# User-agent: ClaudeBot
+# Disallow: /
+# User-agent: Google-Extended
+# Disallow: /
 
 Sitemap: https://www.francisnaga.site/sitemap.xml

@@ -12,6 +12,11 @@ export const FEATURED_PROJECTS = [
     status: 'Live in Production',
     platform: 'Web · Mobile First',
     year: '2026',
+    headline: 'Campus marketplace and housing directory for NMU students',
+    audience: 'Students at Nigeria Maritime University (Okerenkoko and Kurutie campuses)',
+    metaDescription:
+      'Jetty is a campus marketplace, student lodge directory and services platform for Nigeria Maritime University students, built by Francis Naga with Next.js and Supabase.',
+    schema: { type: 'WebApplication', category: 'LifestyleApplication', os: 'Web', url: 'https://jetty.francisnaga.site' },
     summary:
       'Campus marketplace, housing directory, and services platform built for Nigeria Maritime University students.',
     built: [
@@ -49,6 +54,11 @@ export const FEATURED_PROJECTS = [
     status: 'Live on Google Play',
     platform: 'Android · Native Kotlin',
     year: '2026',
+    headline: 'Document scanning and voice transcription for legal work, on Android',
+    audience: 'Lawyers and legal professionals in Nigeria',
+    metaDescription:
+      'Inkto is a native Android app that scans paper documents, transcribes voice notes and exports editable text to PDF and DOCX. Built by Francis Naga in Kotlin and Jetpack Compose.',
+    schema: { type: 'MobileApplication', category: 'BusinessApplication', os: 'Android', url: 'https://play.google.com/store/apps/details?id=com.inkto.app' },
     summary:
       'Mobile utility that scans physical documents, records voice dictation, and generates structured editable text.',
     built: [
@@ -85,6 +95,11 @@ export const FEATURED_PROJECTS = [
     status: 'Industrial IoT Prototype',
     platform: 'Web · Physics Simulation',
     year: '2026',
+    headline: 'Predictive maintenance decision-support for continuous-process plants',
+    audience: 'Reliability and maintenance engineers in heavy industry and marine engineering',
+    metaDescription:
+      'CemGuard is a predictive maintenance and reliability platform with physics-based digital twins and Weibull failure modelling, built by Francis Naga with Next.js and TypeScript.',
+    schema: { type: 'SoftwareSourceCode', repo: 'https://github.com/francisnaga/CemGuard', language: 'TypeScript' },
     summary:
       'Predictive maintenance and reliability decision-support platform for heavy continuous-process plants and marine engineering.',
     built: [
@@ -117,6 +132,11 @@ export const FEATURED_PROJECTS = [
     status: 'In Development',
     platform: 'Web · Android app in progress',
     year: '2026',
+    headline: 'QR attendance for universities, built to work on a bad campus network',
+    audience: 'Lecturers and students at Nigerian universities, starting with Nigeria Maritime University',
+    metaDescription:
+      'Rota is an offline-first QR attendance app for universities, with rotating 15-second codes and per-course records, built by Francis Naga for Nigeria Maritime University.',
+    schema: { type: 'SoftwareSourceCode', repo: 'https://github.com/francisnaga/adesse', language: 'JavaScript' },
     summary:
       'QR attendance for universities, built first for Nigeria Maritime University. Lecturers show a code, students scan it and are marked present, even on a bad campus network.',
     built: [

@@ -3,7 +3,7 @@
 > Personal portfolio and systems engineering showcase of Efobi Francis Chibundo (Francis Naga), software developer, CTO at Builditt, and marine engineering student based in Nigeria. Building focused digital products across web, mobile, and document automation.
 
 ## Company
-- Builditt Limited ("Builditt"): Nigerian software company building websites and apps, with product and team management. Francis ("Naga") is CTO. Tagline: "You imagine it. We Builditt." Contact: hello@francisnaga.site, WhatsApp +234 913 043 6032, calls +234 907 747 8061. Details: https://www.francisnaga.site/#builditt
+- Builditt Limited ("Builditt"): Nigerian software company building websites and apps, with product and team management. Francis ("Naga") is CTO (Product and Frontend). Tagline: "You imagine it. We Builditt." Contact: hello@francisnaga.site, WhatsApp +234 913 043 6032, calls +234 907 747 8061. Details: https://www.francisnaga.site/#builditt
 
 ## Verified Flagship Projects
 - [Jetty Campus Marketplace](https://jetty.francisnaga.site): Campus marketplace, student housing directory, and service booking platform built for Nigeria Maritime University students (Next.js, TypeScript, Tailwind CSS, Supabase).
@@ -11,6 +11,12 @@
 - [CemGuard Industrial IoT](https://github.com/francisnaga/CemGuard): Predictive maintenance and reliability decision-support platform linking physics-engine digital twins to live sensor telemetry (Next.js 15, TypeScript, Recharts, Zustand).
 
 - [Rota](https://github.com/francisnaga/adesse): QR attendance app for universities (in development): rotating 15-second QR and typed codes, offline-first check-ins that sync later, per-course attendance (JavaScript, Supabase, PostgreSQL, Google Sign-In).
+
+## Project Pages
+- [Jetty case study](https://www.francisnaga.site/work/jetty): What Jetty is, who it serves and how it was built.
+- [Inkto case study](https://www.francisnaga.site/work/inkto): Native Android document scanning and voice transcription app.
+- [CemGuard case study](https://www.francisnaga.site/work/cemguard): Predictive maintenance decision-support platform.
+- [Rota case study](https://www.francisnaga.site/work/rota): QR attendance app for universities (in development).
 
 ## Secondary Projects
 - [Recall](https://github.com/BuildItt-Inc/definam-pwa): Offline-first learning and engineering exam revision platform with active recall study decks (FastAPI, Python, Next.js PWA).

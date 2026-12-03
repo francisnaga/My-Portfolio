@@ -28,7 +28,7 @@ export const BUILDITT = {
     {
       src: '/builditt/card-back.webp',
       src640: '/builditt/card-back-640.webp',
-      alt: 'Back of the Builditt Limited business card: Naga, CTO, with WhatsApp, phone and email contact details and the three services.',
+      alt: 'Back of the Builditt Limited business card: Naga, CTO (Product & Frontend), with WhatsApp, phone and email contact details and the three services.',
     },
   ],
 };
