@@ -1,9 +1,13 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Logo from './components/Logo';
 import IPhone from './components/IPhone';
 import InktoWordmark from './components/InktoWordmark';
 import ThemeToggle from './components/ThemeToggle';
+import CommandButton from './components/CommandButton';
+import CommandMenu from './components/CommandMenu';
+import Toast from './components/Toast';
 import { useTheme } from './lib/theme';
+import { usePortfolioChrome } from './lib/usePortfolioChrome';
 import { projectPath } from './routes';
 import { FEATURED_PROJECTS, OTHER_PROJECTS, CAPABILITIES } from './data/projects';
 import { BUILDITT } from './data/builditt';
@@ -185,68 +189,31 @@ function ProjectFeature({ project, index }) {
 export default function App() {
   const { theme, toggleTheme } = useTheme();
   const [isNavOpen, setIsNavOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [showMore, setShowMore] = useState(false);
+  const burgerRef = useRef(null);
   const { progress, active, showTop } = useScrollState();
+  const {
+    isCmdOpen,
+    setIsCmdOpen,
+    copied,
+    toast,
+    shortcutLabel,
+    handleToggleTheme,
+    copyEmail,
+  } = usePortfolioChrome({ theme, toggleTheme });
   useReveal();
-
 
   useEffect(() => {
     if (!isNavOpen) return undefined;
-    const onKey = (e) => e.key === 'Escape' && setIsNavOpen(false);
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setIsNavOpen(false);
+        burgerRef.current?.focus();
+      }
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [isNavOpen]);
-
-  // Developer keyboard shortcuts
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      const tag = document.activeElement?.tagName?.toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || document.activeElement?.isContentEditable) {
-        return;
-      }
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-
-      const key = e.key.toLowerCase();
-      if (key === 't') {
-        e.preventDefault();
-        toggleTheme();
-      } else if (key === 'w') {
-        const el = document.getElementById('work');
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      } else if (key === 'a') {
-        const el = document.getElementById('about');
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      } else if (key === 'c') {
-        const el = document.getElementById('contact');
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      } else if (key === 'r') {
-        e.preventDefault();
-        window.open('/resume.pdf', '_blank', 'noopener,noreferrer');
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [toggleTheme]);
-
-  const copyTimerRef = useRef(null);
-
-  const copyEmail = useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-      setCopied(true);
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-      copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
-    } catch {
-      window.location.href = `mailto:${EMAIL}`;
-    }
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-    };
-  }, []);
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -292,9 +259,12 @@ export default function App() {
               </a>
             </nav>
 
-            <ThemeToggle theme={theme} onToggle={toggleTheme} />
+            <CommandButton onClick={() => setIsCmdOpen(true)} shortcutLabel={shortcutLabel} />
+
+            <ThemeToggle theme={theme} onToggle={handleToggleTheme} />
 
             <button
+              ref={burgerRef}
               type="button"
               className="icon-btn hamburger"
               onClick={() => setIsNavOpen((v) => !v)}
@@ -682,7 +652,7 @@ export default function App() {
         <div className="footer-left">
           <span suppressHydrationWarning>&copy; {CURRENT_YEAR} Naga · CTO, Builditt Limited</span>
           <span className="footer-hotkeys" aria-hidden="true">
-            Shortcuts: <kbd>T</kbd> theme · <kbd>W</kbd> work · <kbd>R</kbd> resume · <kbd>C</kbd> contact
+            Shortcuts: <kbd>{shortcutLabel}</kbd> menu · <kbd>T</kbd> theme · <kbd>W</kbd> work · <kbd>R</kbd> resume · <kbd>C</kbd> contact
           </span>
         </div>
         <button type="button" className="text-link footer-top" onClick={scrollToTop}>
@@ -701,6 +671,16 @@ export default function App() {
           <path d="M12 19V5M5 12l7-7 7 7" />
         </svg>
       </button>
+
+      <CommandMenu
+        isOpen={isCmdOpen}
+        onClose={() => setIsCmdOpen(false)}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
+        onCopyEmail={copyEmail}
+      />
+
+      <Toast message={toast} />
     </>
   );
 }

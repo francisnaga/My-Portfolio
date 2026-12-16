@@ -53,17 +53,17 @@ Static assets in `public/`: `favicon.svg`, `logo.svg`, `logo-white.svg`, `og-ima
 
 One page, sections in this order:
 
-1. **Header:** logo + name, nav (Work, About, Builditt, Capabilities, Contact, Resume), theme toggle, mobile menu.
+1. **Header:** logo + name, nav (Work, About, Builditt, Capabilities, Contact, Resume), command menu trigger (`Cmd/Ctrl+K`), theme toggle, mobile menu.
 2. **Hero:** availability status, headline, lead, three actions.
 3. **Work (`#work`):** four featured projects (Notes, Jetty, Inkto, CemGuard) with phone screens (`IPhone.jsx`), "See more projects" expander for the rest. Data: `src/data/projects.js`.
 4. **About (`#about`):** bio, "Right now" list (role, building, studying, certified, open to), core stack.
 5. **Builditt (`#builditt`):** tagline, services, business card front/back, WhatsApp and call buttons. Data: `src/data/builditt.js`; images in `public/builditt/`.
 6. **Capabilities (`#capabilities`):** four delivery cards from `CAPABILITIES`.
-7. **Contact (`#contact`):** email with copy button, WhatsApp, GitHub, LinkedIn, Google Play.
-8. **Project pages (`/work/notes`, `/work/jetty`, `/work/inkto`, `/work/cemguard`):** one pre-rendered page per featured project (`src/pages/ProjectPage.jsx`) with breadcrumbs, audience, what was built, stack, links, screenshots and a Builditt call to action. Content comes from `FEATURED_PROJECTS` in `src/data/projects.js`; add a project there and it gets a page, a sitemap entry needs adding by hand.
-9. **Footer:** copyright, shortcuts, back to top. Floating "back to top" button.
+7. **Contact (`#contact`):** email with copy button + live toast feedback, WhatsApp, GitHub, LinkedIn, Google Play.
+8. **Project pages (`/work/notes`, `/work/jetty`, `/work/inkto`, `/work/cemguard`):** one pre-rendered page per featured project (`src/pages/ProjectPage.jsx`) with breadcrumbs, audience, what was built, stack, interactive screen focus switcher, UI & system decisions, links, and a Builditt call to action. Content comes from `FEATURED_PROJECTS` in `src/data/projects.js`; add a project there and it gets a page, a sitemap entry needs adding by hand.
+9. **Footer & Quick Navigation:** copyright, shortcuts, back to top, floating "back to top" button, and shared `CommandMenu` (`Cmd/Ctrl+K` or `/`) + `Toast` live status feedback.
 
-**Keyboard shortcuts:** `T` theme, `W` work, `A` about, `C` contact, `R` resume.
+**Keyboard shortcuts:** `Cmd/Ctrl+K` or `/` command menu, `T` theme, `W` work, `A` about, `C` contact, `R` resume.
 
 **Single source of truth for rendered contact buttons:** `src/lib/contact.js` (WhatsApp, call line, email, link builders). When a contact value changes, also update the literal copies in `index.html` (JSON-LD `email` and `telephone`) and `public/llms.txt` (Company section).
 

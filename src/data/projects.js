@@ -32,12 +32,34 @@ export const FEATURED_PROJECTS = [
         primary: true,
       },
     ],
+    decisions: [
+      {
+        area: 'Rendering & Protection',
+        title: 'Canvas-only PDF reader paired with per-student server stamping',
+        detail:
+          'Renders pages strictly to canvas via PDF.js without exposing raw file URLs, while pdf-lib stamps the buyer’s name, phone, and email onto every page and scrubs PDF metadata on delivery.',
+      },
+      {
+        area: 'Mobile Ergonomics',
+        title: 'Editorial clarity and one-thumb controls on narrow viewports',
+        detail:
+          'Pairs readable serif course headings with hairline cards, sticky bottom navigation, and a floating pill pager sized for reliable touch targets on phones.',
+      },
+      {
+        area: 'Offline Resilience',
+        title: 'IndexedDB sync with single-device session enforcement',
+        detail:
+          'Caches purchased packs offline for revision during campus power or network drops, checks for silent content version updates, and invalidates older sessions when signed in elsewhere.',
+      },
+    ],
     screens: [
       {
+        label: 'Course catalogue',
         src: '/projects/notes/notes-landing.webp',
         alt: 'Notes home screen showing course catalogue, pricing in Naira, and free preview access for NMU courses',
       },
       {
+        label: 'Protected reader',
         src: '/projects/notes/notes-reader.webp',
         alt: 'Notes protected PDF preview reader for MEE 351 with PREVIEW watermark, Get the full course CTA, and page navigator',
       },
@@ -73,12 +95,28 @@ export const FEATURED_PROJECTS = [
         url: 'https://github.com/francisnaga/Island-Hub',
       },
     ],
+    decisions: [
+      {
+        area: 'Checkout Friction',
+        title: 'Zero-signup WhatsApp handoff to verified caretakers',
+        detail:
+          'Routes inquiries straight to verified lodge caretakers and student vendors via WhatsApp so urgent housing or laundry requests do not stall inside an extra chat inbox.',
+      },
+      {
+        area: 'Scannable Hierarchy',
+        title: 'Availability, price, and campus proximity first',
+        detail:
+          'Designs compact mobile listing cards around verification badges, pricing, and quick search filters tuned for spotty campus connectivity.',
+      },
+    ],
     screens: [
       {
+        label: 'Campus marketplace',
         src: '/projects/jetty/jetty-nmu-marketplace.webp',
         alt: 'Jetty live mobile marketplace screen with student listings and search',
       },
       {
+        label: 'Verified vendor',
         src: '/projects/jetty/jetty-nmu-vendor.webp',
         alt: 'Jetty verified vendor storefront with direct WhatsApp messaging button',
       },
@@ -115,12 +153,28 @@ export const FEATURED_PROJECTS = [
         url: 'https://github.com/francisnaga/Inkto-app',
       },
     ],
+    decisions: [
+      {
+        area: 'Offline Native Pipeline',
+        title: 'On-device scanning, OCR, and Room storage in Jetpack Compose',
+        detail:
+          'Runs document edge correction and OCR locally via ML Kit so lawyers can capture and search filings inside courtrooms with zero reception.',
+      },
+      {
+        area: 'Human Review UI',
+        title: 'Inline uncertainty review before PDF and DOCX export',
+        detail:
+          'Surfaces low-confidence speech transcription spans in context so legal professionals verify names and citations before exporting structured documents.',
+      },
+    ],
     screens: [
       {
+        label: 'Welcome flow',
         src: '/projects/inkto/inkto-welcome.webp',
         alt: 'Inkto welcome screen: The transcription engine for legal minds',
       },
       {
+        label: 'Transcription workspace',
         src: '/projects/inkto/inkto-workspace.webp',
         alt: 'Inkto workspace sign-in and note transcription view',
       },
@@ -152,12 +206,28 @@ export const FEATURED_PROJECTS = [
         primary: true,
       },
     ],
+    decisions: [
+      {
+        area: 'Visual Telemetry',
+        title: 'Sensor values bound directly into interactive equipment twins',
+        detail:
+          'Links mechanical stress readings and Weibull failure curves to 3D SVG plant visuals instead of forcing reliability teams to scan isolated rows of numbers.',
+      },
+      {
+        area: 'Risk Translation',
+        title: 'Technical failure probability paired with downtime exposure',
+        detail:
+          'Quantifies unplanned stoppage impact at ₦54M/hour alongside machine health metrics so engineers and plant leadership act from one shared view.',
+      },
+    ],
     screens: [
       {
+        label: 'Fleet health overview',
         src: '/projects/cemguard/cemguard-dashboard.webp',
         alt: 'CemGuard fleet health, OEE monitoring, and active risk telemetry',
       },
       {
+        label: 'Physics simulator',
         src: '/projects/cemguard/cemguard-simulator.webp',
         alt: 'CemGuard physics simulation engine, live mass flow, and throughput dynamics',
       },

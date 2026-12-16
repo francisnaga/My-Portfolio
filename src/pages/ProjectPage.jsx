@@ -1,8 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Logo from '../components/Logo';
 import IPhone from '../components/IPhone';
 import ThemeToggle from '../components/ThemeToggle';
+import CommandButton from '../components/CommandButton';
+import CommandMenu from '../components/CommandMenu';
+import Toast from '../components/Toast';
 import { useTheme } from '../lib/theme';
+import { usePortfolioChrome } from '../lib/usePortfolioChrome';
 import { FEATURED_PROJECTS } from '../data/projects';
 import { projectPath } from '../routes';
 import { buildittLink, EMAIL } from '../lib/contact';
@@ -12,8 +16,28 @@ const CURRENT_YEAR = new Date().getFullYear();
 /** Dedicated page for one featured project: /work/<id>. Pre-rendered at build time. */
 export default function ProjectPage({ project }) {
   const { theme, toggleTheme } = useTheme();
-  const [first, second] = project.screens || [];
+  const screens = project.screens || [];
+  const [first, second] = screens;
+  const [activeScreen, setActiveScreen] = useState(second ? 1 : 0);
   const others = FEATURED_PROJECTS.filter((p) => p.id !== project.id);
+
+  const {
+    isCmdOpen,
+    setIsCmdOpen,
+    copied,
+    toast,
+    shortcutLabel,
+    handleToggleTheme,
+    copyEmail,
+  } = usePortfolioChrome({ theme, toggleTheme, isProjectPage: true });
+
+  const onTabKeyDown = (e) => {
+    if (screens.length < 2) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      setActiveScreen((prev) => (prev === 0 ? 1 : 0));
+    }
+  };
 
   return (
     <>
@@ -33,7 +57,10 @@ export default function ProjectPage({ project }) {
               <a href="/#builditt" className="nav-link">Builditt</a>
               <a href="/#contact" className="nav-link">Contact</a>
             </nav>
-            <ThemeToggle theme={theme} onToggle={toggleTheme} />
+
+            <CommandButton onClick={() => setIsCmdOpen(true)} shortcutLabel={shortcutLabel} />
+
+            <ThemeToggle theme={theme} onToggle={handleToggleTheme} />
           </div>
         </div>
       </header>
@@ -96,12 +123,72 @@ export default function ProjectPage({ project }) {
           </div>
 
           {first && (
-            <div className="project-visual" aria-label={`${project.name} screenshots`}>
-              <IPhone src={first.src} alt={first.alt} className="phone-back" />
-              {second && <IPhone src={second.src} alt={second.alt} className="phone-front" />}
+            <div className="detail-visual-col">
+              <div
+                className="project-visual project-visual--interactive"
+                aria-label={`${project.name} screenshots`}
+              >
+                <IPhone
+                  src={first.src}
+                  alt={first.alt}
+                  className={activeScreen === 0 || !second ? 'phone-back phone-is-focused' : 'phone-back'}
+                />
+                {second && (
+                  <IPhone
+                    src={second.src}
+                    alt={second.alt}
+                    className={activeScreen === 1 ? 'phone-front phone-is-focused' : 'phone-front phone-is-back'}
+                  />
+                )}
+              </div>
+
+              {screens.length > 1 && (
+                <div className="screen-switcher">
+                  <div
+                    role="tablist"
+                    aria-label="Inspect screen"
+                    className="segmented-tabs"
+                    onKeyDown={onTabKeyDown}
+                  >
+                    {screens.map((screen, idx) => (
+                      <button
+                        key={screen.src}
+                        type="button"
+                        role="tab"
+                        aria-selected={activeScreen === idx}
+                        tabIndex={activeScreen === idx ? 0 : -1}
+                        className={`segmented-tab${activeScreen === idx ? ' is-active' : ''}`}
+                        onClick={() => setActiveScreen(idx)}
+                      >
+                        <span className="segmented-idx">{String(idx + 1).padStart(2, '0')}</span>
+                        <span>{screen.label || `Screen ${idx + 1}`}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <p className="screen-caption">{screens[activeScreen]?.alt}</p>
+                </div>
+              )}
             </div>
           )}
         </article>
+
+        {project.decisions && project.decisions.length > 0 && (
+          <section className="detail-decisions" aria-labelledby="decisions-title">
+            <h2 id="decisions-title" className="detail-heading">UI & System Decisions</h2>
+            <div className="decisions-grid">
+              {project.decisions.map((item, idx) => (
+                <article key={item.title} className="decision-card">
+                  <div className="decision-head">
+                    <span className="decision-num">{String(idx + 1).padStart(2, '0')}</span>
+                    <span className="decision-area">{item.area}</span>
+                  </div>
+                  <h3 className="decision-title">{item.title}</h3>
+                  <p className="decision-detail">{item.detail}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section className="detail-more" aria-labelledby="more-title">
           <h2 id="more-title" className="detail-heading">More work</h2>
@@ -125,7 +212,9 @@ export default function ProjectPage({ project }) {
             <a href={buildittLink()} target="_blank" rel="noopener noreferrer" className="btn btn-solid">
               Start a project <span aria-hidden="true">↗</span>
             </a>
-            <a href={`mailto:${EMAIL}`} className="btn btn-ghost">{EMAIL}</a>
+            <button type="button" onClick={copyEmail} className="btn btn-ghost">
+              {copied ? `Copied ${EMAIL}` : EMAIL}
+            </button>
           </div>
         </section>
       </main>
@@ -133,9 +222,23 @@ export default function ProjectPage({ project }) {
       <footer className="site-footer container">
         <div className="footer-left">
           <span suppressHydrationWarning>&copy; {CURRENT_YEAR} Naga · CTO, Builditt Limited</span>
+          <span className="footer-hotkeys" aria-hidden="true">
+            <kbd>{shortcutLabel}</kbd> menu · <kbd>T</kbd> theme · <kbd>R</kbd> resume
+          </span>
         </div>
         <a href="/" className="text-link footer-top">Back to portfolio</a>
       </footer>
+
+      <CommandMenu
+        isOpen={isCmdOpen}
+        onClose={() => setIsCmdOpen(false)}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
+        onCopyEmail={copyEmail}
+        isProjectPage
+      />
+
+      <Toast message={toast} />
     </>
   );
 }
