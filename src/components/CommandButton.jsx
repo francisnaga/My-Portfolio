@@ -3,13 +3,7 @@ import React from 'react';
 /** Compact monochrome header trigger for the Ctrl/Cmd+K command palette. */
 export default function CommandButton({ onClick, shortcutLabel }) {
   return (
-    <button
-      type="button"
-      className="cmd-trigger"
-      onClick={onClick}
-      aria-label="Open quick navigation menu"
-      title="Quick navigation (Ctrl/Cmd + K)"
-    >
+    <button type="button" className="cmd-trigger" onClick={onClick}>
       <svg
         width="14"
         height="14"
