@@ -74,20 +74,26 @@ function useReveal() {
   }, []);
 }
 
-/** Tracks scroll progress, the active section and whether to show "back to top". */
-function useScrollState() {
-  const [progress, setProgress] = useState(0);
+/** Tracks active section, shows "back to top", and drives the scroll bar only if native CSS scroll-timeline is unsupported. */
+function useScrollState(progressRef) {
   const [active, setActive] = useState('');
   const [showTop, setShowTop] = useState(false);
   const ticking = useRef(false);
 
   useEffect(() => {
     let rafId = 0;
+    const useNativeScrollTimeline = window.CSS?.supports?.('animation-timeline', 'scroll()');
+
     const update = () => {
       const doc = document.documentElement;
-      const max = doc.scrollHeight - window.innerHeight;
       const y = window.scrollY;
-      setProgress(max > 0 ? Math.min(1, y / max) : 0);
+
+      if (!useNativeScrollTimeline && progressRef.current) {
+        const max = doc.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(1, y / max) : 0;
+        progressRef.current.style.transform = `scaleX(${ratio})`;
+      }
+
       setShowTop(y > window.innerHeight * 0.9);
 
       let current = '';
@@ -98,12 +104,14 @@ function useScrollState() {
       setActive(current);
       ticking.current = false;
     };
+
     const onScroll = () => {
       if (!ticking.current) {
         ticking.current = true;
         rafId = window.requestAnimationFrame(update);
       }
     };
+
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
@@ -112,9 +120,9 @@ function useScrollState() {
       window.removeEventListener('resize', onScroll);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [progressRef]);
 
-  return { progress, active, showTop };
+  return { active, showTop };
 }
 
 function ProjectFeature({ project, index }) {
@@ -191,7 +199,8 @@ export default function App() {
   const [isNavOpen, setIsNavOpen] = useState(false);
   const [showMore, setShowMore] = useState(false);
   const burgerRef = useRef(null);
-  const { progress, active, showTop } = useScrollState();
+  const progressRef = useRef(null);
+  const { active, showTop } = useScrollState(progressRef);
   const {
     isCmdOpen,
     setIsCmdOpen,
@@ -224,8 +233,8 @@ export default function App() {
       </a>
 
       <div
+        ref={progressRef}
         className="scroll-progress"
-        style={{ transform: `scaleX(${progress})` }}
         aria-hidden="true"
       />
 

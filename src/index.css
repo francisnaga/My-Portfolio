@@ -61,8 +61,10 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
-@view-transition {
-  navigation: auto;
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 body {
@@ -161,6 +163,24 @@ main:focus {
   transform: scaleX(0);
   z-index: 120;
   pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress {
+      animation: grow-progress auto linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
 }
 
 /* ---------- Header ---------- */
@@ -379,7 +399,12 @@ main:focus {
   inset: 0;
   border-radius: 50%;
   background: var(--fg);
-  animation: pulse 2.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .status-dot::after {
+    animation: pulse 2.4s ease-out infinite;
+  }
 }
 
 @keyframes pulse {
@@ -1270,11 +1295,28 @@ main:focus {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition-duration: 0.01ms !important;
+  .mobile-nav {
+    animation: none;
+  }
+
+  .project-visual:hover .phone-back,
+  .project-visual:hover .phone-front,
+  .project-visual--interactive .phone-back.phone-is-focused,
+  .project-visual--interactive .phone-is-back,
+  .capability-card:hover,
+  .btn:active,
+  .cmd-trigger:active {
+    transform: none;
+  }
+
+  .to-top {
+    transform: none;
+    transition: opacity 0.15s ease;
+  }
+
+  .toast {
+    transform: translate(-50%, 0);
+    transition: opacity 0.15s ease;
   }
 
   [data-reveal] {
@@ -1411,44 +1453,91 @@ main:focus {
   border-radius: 5px;
 }
 
-.cmd-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: grid;
-  place-items: start center;
-  padding: clamp(4.5rem, 12vh, 8rem) 1rem 2rem;
-  background: rgba(12, 12, 11, 0.62);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  animation: cmdFade 0.18s var(--ease);
-}
-
-[data-theme='light'] .cmd-backdrop {
-  background: rgba(21, 21, 20, 0.28);
-}
-
-.cmd-dialog {
-  width: min(36rem, 100%);
+dialog.cmd-dialog {
+  margin: clamp(4.5rem, 12vh, 8rem) auto auto;
+  padding: 0;
+  width: min(36rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 6rem);
   background: var(--bg-raised);
+  color: var(--fg);
   border: 1px solid var(--line-strong);
   border-radius: 16px;
   box-shadow: var(--shadow);
   overflow: hidden;
-  animation: cmdRise 0.22s var(--ease);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.2s;
+  transition-timing-function: var(--ease);
+  transition-behavior: allow-discrete;
 }
 
-@keyframes cmdFade {
-  from {
+@media (prefers-reduced-motion: no-preference) {
+  dialog.cmd-dialog {
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.cmd-dialog {
+    transition-duration: 0.1s;
+  }
+}
+
+dialog.cmd-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.cmd-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(12, 12, 11, 0);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.2s;
+  transition-timing-function: var(--ease);
+  transition-behavior: allow-discrete;
+}
+
+dialog.cmd-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.cmd-dialog[open]:where(:not([data-closing])) {
     opacity: 0;
   }
 }
 
-@keyframes cmdRise {
-  from {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.985);
+@media (prefers-reduced-motion: no-preference) {
+  dialog.cmd-dialog[open]:where(:not([data-closing])) {
+    transform: translateY(0) scale(1);
   }
+
+  @starting-style {
+    dialog.cmd-dialog[open]:where(:not([data-closing])) {
+      transform: translateY(-8px) scale(0.98);
+    }
+  }
+}
+
+dialog.cmd-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgba(12, 12, 11, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+@starting-style {
+  dialog.cmd-dialog[open]:where(:not([data-closing]))::backdrop {
+    background-color: rgba(12, 12, 11, 0);
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+  }
+}
+
+[data-theme='light'] dialog.cmd-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgba(21, 21, 20, 0.28);
 }
 
 .cmd-input-wrap {
@@ -1637,6 +1726,7 @@ main:focus {
 }
 
 .segmented-tabs {
+  position: relative;
   display: inline-flex;
   padding: 0.25rem;
   border-radius: 999px;
@@ -1646,6 +1736,8 @@ main:focus {
 }
 
 .segmented-tab {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -1655,16 +1747,54 @@ main:focus {
   font-size: 0.82rem;
   font-weight: 500;
   color: var(--muted);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .segmented-tab:hover {
   color: var(--fg);
 }
 
-.segmented-tab.is-active {
+.segmented-tab[aria-selected='true'] {
   background: var(--btn-bg);
   color: var(--btn-fg);
+}
+
+@supports (position-anchor: --active-screen-tab) {
+  .segmented-tabs::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    position-anchor: --active-screen-tab;
+    inset-block: anchor(top) anchor(bottom);
+    inset-inline: anchor(left) anchor(right);
+    border-radius: 999px;
+    background: var(--btn-bg);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .segmented-tabs::before {
+      transition: inset 0.25s var(--ease);
+    }
+  }
+
+  .segmented-tab[aria-selected='true'] {
+    anchor-name: --active-screen-tab;
+    background: transparent;
+  }
+}
+
+@media (forced-colors: active) {
+  .segmented-tab[aria-selected='true'] {
+    outline: 2px solid CanvasText;
+    outline-offset: -2px;
+  }
+
+  @supports (position-anchor: --active-screen-tab) {
+    .segmented-tabs::before {
+      background: Highlight;
+    }
+  }
 }
 
 .segmented-idx {
@@ -1732,7 +1862,15 @@ main:focus {
 }
 
 @media (max-width: 680px) {
-  .cmd-trigger-label,
+  .cmd-trigger-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   .cmd-trigger .cmd-kbd {
     display: none;
   }
@@ -1746,7 +1884,7 @@ main:focus {
 }
 
 @media print {
-  .cmd-backdrop,
+  dialog.cmd-dialog,
   .toast,
   .cmd-trigger,
   .screen-switcher {
