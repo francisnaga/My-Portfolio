@@ -20,6 +20,7 @@
 
 ## Flagship Systems
 
+- [**Notes**](https://study.francisnaga.site) · Watermarked digital course notes and past-question storefront with a canvas-only PDF reader, offline sync, and Paystack checkout.
 - [**Jetty**](https://jetty.francisnaga.site) · Campus marketplace, verified off-campus student accommodation directory, and student services platform for Nigeria Maritime University.
 - [**Inkto**](https://play.google.com/store/apps/details?id=com.inkto.app) · Native Android legal transcription and document scanning engine on Google Play.
 - [**CemGuard**](https://github.com/francisnaga/CemGuard) · Predictive maintenance and reliability decision-support platform with physics-based digital twins.

@@ -1,11 +1,48 @@
 /**
  * Projects shown on the portfolio.
  *
- * 3 Main Flagship Projects (Featured Tier with full live device mockups)
+ * 4 Flagship Projects (Featured Tier with full live device mockups)
  * + Secondary Archive (Expandable "See More Work" grid).
  */
 
 export const FEATURED_PROJECTS = [
+  {
+    id: 'notes',
+    name: 'Notes',
+    status: 'Live · Paid Platform',
+    platform: 'Web · Protected PWA',
+    year: '2026',
+    headline: 'Paid, copy-protected course notes and past questions for NMU students',
+    audience: 'Engineering students at Nigeria Maritime University (100 to 500 Level)',
+    metaDescription:
+      'Notes (study.francisnaga.site) is a paid exam-prep platform for Nigeria Maritime University students with one-time Paystack checkout, server-stamped per-student PDF watermarks, single-device sessions, and offline reading, built by Francis Naga.',
+    schema: { type: 'WebApplication', category: 'EducationalApplication', os: 'Web', url: 'https://study.francisnaga.site' },
+    summary:
+      'Paid exam-prep course packs and worked past questions for Nigeria Maritime University students, with free 3-page previews, one-time Paystack checkout, and copy-protected reading.',
+    built: [
+      'One-time per-course Paystack checkout with idempotent webhooks, instant receipts, and 3-page free previews before signup',
+      'Server-side PDF stamping (pdf-lib) writing each buyer\u2019s name, phone, and email onto every page with scrubbed metadata and canvas-only rendering',
+      'Single-device session enforcement, auto-detected course contents, topic search, and offline IndexedDB reading with automatic version updates',
+    ],
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Supabase', 'Paystack', 'PDF.js', 'pdf-lib'],
+    links: [
+      {
+        label: 'Visit Notes',
+        url: 'https://study.francisnaga.site',
+        primary: true,
+      },
+    ],
+    screens: [
+      {
+        src: '/projects/notes/notes-landing.webp',
+        alt: 'Notes home screen showing course catalogue, pricing in Naira, and free preview access for NMU courses',
+      },
+      {
+        src: '/projects/notes/notes-reader.webp',
+        alt: 'Notes protected PDF preview reader for MEE 351 with PREVIEW watermark, Get the full course CTA, and page navigator',
+      },
+    ],
+  },
   {
     id: 'jetty',
     name: 'Jetty',
@@ -126,46 +163,26 @@ export const FEATURED_PROJECTS = [
       },
     ],
   },
+];
+
+export const OTHER_PROJECTS = [
   {
     id: 'rota',
     name: 'Rota',
-    status: 'In Development',
-    platform: 'Web · Android app in progress',
+    category: 'Campus Utility',
     year: '2026',
-    headline: 'QR attendance for universities, built to work on a bad campus network',
-    audience: 'Lecturers and students at Nigerian universities, starting with Nigeria Maritime University',
-    metaDescription:
-      'Rota is an offline-first QR attendance app for universities, with rotating 15-second codes and per-course records, built by Francis Naga for Nigeria Maritime University.',
-    schema: { type: 'SoftwareSourceCode', repo: 'https://github.com/francisnaga/adesse', language: 'JavaScript' },
     summary:
-      'QR attendance for universities, built first for Nigeria Maritime University. Lecturers show a code, students scan it and are marked present, even on a bad campus network.',
-    built: [
-      'QR code and typed 6-digit fallback that both change every 15 seconds, so a screenshot is no use to a student who isn\u2019t in class',
-      'Offline-first scanning: check-ins are saved on the phone and sync when the student is back online',
-      'Per-course attendance across the semester, with Google sign-in and matric-number checks to stop one student signing for another',
-    ],
-    stack: ['JavaScript', 'Supabase', 'PostgreSQL (RLS)', 'Google Sign-In', 'Service Worker', 'Vercel'],
+      'Offline-first QR attendance app for universities, with rotating 15-second QR and 6-digit fallback codes built for weak campus networks.',
+    highlights:
+      'Queue-backed offline check-ins that sync when back online, Google Sign-In, and per-course semester records.',
+    stack: ['JavaScript', 'Supabase', 'PostgreSQL (RLS)', 'Service Worker', 'Vercel'],
     links: [
       {
         label: 'GitHub',
         url: 'https://github.com/francisnaga/adesse',
-        primary: true,
-      },
-    ],
-    screens: [
-      {
-        src: '/projects/rota/rota-lecturer.webp',
-        alt: 'Rota lecturer screen: rotating QR code, typed code 482 917 and a live present count for MTH 101',
-      },
-      {
-        src: '/projects/rota/rota-student.webp',
-        alt: 'Rota student screen confirming "You\u2019re in" for MTH 101 after scanning the QR code',
       },
     ],
   },
-];
-
-export const OTHER_PROJECTS = [
   {
     id: 'invoiceflow',
     name: 'InvoiceFlow (NCB)',

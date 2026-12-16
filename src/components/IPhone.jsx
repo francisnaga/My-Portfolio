@@ -16,6 +16,8 @@ export default function IPhone({
       <img
         src={src}
         alt={alt}
+        width={472}
+        height={1024}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
         className="device-img"

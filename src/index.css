@@ -579,10 +579,10 @@ main:focus {
   position: relative;
   width: clamp(245px, 23vw, 290px);
   flex-shrink: 0;
-  border-radius: 28px;
+  border-radius: 34px;
   overflow: hidden;
   background: var(--bg-raised);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
     0 24px 48px -12px rgba(0, 0, 0, 0.55),
     0 8px 18px -6px rgba(0, 0, 0, 0.35);
@@ -591,7 +591,7 @@ main:focus {
 
 [data-theme='light'] .device-frame,
 [data-theme='light'] .iphone {
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.12);
   box-shadow:
     0 24px 48px -12px rgba(30, 25, 20, 0.16),
     0 8px 18px -6px rgba(30, 25, 20, 0.1);
@@ -605,6 +605,7 @@ main:focus {
   height: auto;
   aspect-ratio: 472 / 1024;
   object-fit: cover;
+  object-position: top center;
 }
 
 /* Expandable Archive ("See More Projects") */
@@ -1225,8 +1226,8 @@ main:focus {
 
   .device-frame,
   .project-visual .iphone {
-    border-radius: 20px;
-    width: clamp(145px, 42vw, 190px);
+    border-radius: 24px;
+    width: clamp(148px, 42vw, 190px);
   }
 
   .phone-front {

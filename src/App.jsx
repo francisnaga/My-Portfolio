@@ -19,7 +19,7 @@ const NAV = [
 
 const NOW = [
   { label: 'Role', value: 'CTO (Product & Frontend), Builditt Limited' },
-  { label: 'Building', value: 'Jetty, Inkto, CemGuard, Rota & InvoiceFlow' },
+  { label: 'Building', value: 'Notes, Jetty, Inkto, CemGuard & InvoiceFlow' },
   { label: 'Studying', value: 'Marine Engineering, NMU' },
   { label: 'Certified', value: 'Python & Web Development, NIIT' },
   { label: 'Open to', value: 'Engineering contracts & freelance' },
@@ -40,7 +40,7 @@ const STACK_GROUPS = [
   },
   {
     domain: 'Integrations',
-    items: 'Paystack Rails & Webhooks, WhatsApp Business Routing, PWA Offline-First, Vercel',
+    items: 'Paystack Rails & Webhooks, PDF.js / pdf-lib, WhatsApp Routing, PWA Offline-First, Vercel',
   },
 ];
 
@@ -469,8 +469,17 @@ export default function App() {
                 software developer who builds clean, reliable systems for mobile and web.
               </p>
               <p>
-                I focus on focused tools that solve practical frictions, from legal document
-                transcription with{' '}
+                I focus on focused tools that solve practical frictions, from paid exam-prep course
+                packs with{' '}
+                <a
+                  href="https://study.francisnaga.site"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-link"
+                >
+                  Notes
+                </a>{' '}
+                and legal document transcription with{' '}
                 <a
                   href="https://play.google.com/store/apps/details?id=com.inkto.app"
                   target="_blank"
