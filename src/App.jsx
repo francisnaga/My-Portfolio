@@ -22,29 +22,29 @@ const NAV = [
 ];
 
 const NOW = [
-  { label: 'Role', value: 'CTO (Product & Frontend), Builditt Limited' },
-  { label: 'Building', value: 'Notes, Jetty, Inkto, CemGuard & InvoiceFlow' },
+  { label: 'Role', value: 'Product & frontend, Builditt Limited' },
+  { label: 'Building', value: 'Education, campus tools & software products' },
   { label: 'Studying', value: 'Marine Engineering, NMU' },
-  { label: 'Certified', value: 'Python & Web Development, NIIT' },
-  { label: 'Open to', value: 'Engineering contracts & freelance' },
+  { label: 'Certified', value: 'Web Development & Python, NIIT' },
+  { label: 'Open to', value: 'Junior, freelance & contract work' },
 ];
 
 const STACK_GROUPS = [
   {
-    domain: 'Mobile',
-    items: 'Kotlin, Jetpack Compose, Android SDK, Room DB, ML Kit (On-Device OCR)',
-  },
-  {
     domain: 'Frontend',
-    items: 'Next.js 16 / 15, React 19, TypeScript, Tailwind CSS v4, Framer Motion, Zustand',
+    items: 'React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS',
   },
   {
     domain: 'Backend & Data',
-    items: 'Supabase (PostgreSQL, RLS), Python, FastAPI, Node.js, REST APIs',
+    items: 'Node.js, Express, Prisma, Supabase, PostgreSQL, MySQL, Python',
   },
   {
-    domain: 'Integrations',
-    items: 'Paystack Rails & Webhooks, PDF.js / pdf-lib, WhatsApp Routing, PWA Offline-First, Vercel',
+    domain: 'Mobile',
+    items: 'Capacitor, Android, ML Kit integrations',
+  },
+  {
+    domain: 'Tools & Integrations',
+    items: 'Git, GitHub, Vercel, Paystack, Canva, Framer Motion',
   },
 ];
 
