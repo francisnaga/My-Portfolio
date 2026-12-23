@@ -314,18 +314,18 @@ export default function App() {
         <section id="top" className="hero container" aria-label="Introduction">
           <p className="hero-status" data-reveal>
             <span className="status-dot" aria-hidden="true" />
-            Available for new projects
+            Open to junior, freelance & contract work
           </p>
 
           <h1 className="hero-title" data-reveal>
             I&rsquo;m Naga.
-            <span className="hero-title-muted">I build useful things.</span>
+            <span className="hero-title-muted">I build software for real-world problems.</span>
           </h1>
 
           <p className="hero-lead" data-reveal>
-            Developer and product builder working across web, mobile, and engineering. I take
-            practical problems from rough idea to working software, with a focus on clear interfaces
-            and systems people can actually use.
+            Software developer and product builder working across web and Android. I turn practical
+            problems into working products, with careful attention to the interface, the underlying
+            system, and the conditions people use them in.
           </p>
 
           <div className="hero-actions" data-reveal>
@@ -352,7 +352,7 @@ export default function App() {
         <section id="work" className="section container" aria-labelledby="work-title">
           <header className="section-head" data-reveal>
             <h2 id="work-title" className="section-title">Selected work</h2>
-            <p className="section-note">Things I&rsquo;ve designed, built and shipped.</p>
+            <p className="section-note">A selection of products, prototypes and practical experiments.</p>
           </header>
 
           {FEATURED_PROJECTS.map((project, i) => (
@@ -587,7 +587,7 @@ export default function App() {
           <header className="section-head" data-reveal>
             <h2 id="capabilities-title" className="section-title">What I work across</h2>
             <p className="section-sub">
-              Product thinking, interface design, and implementation — from the first working version to launch.
+              From understanding the problem to designing the interface and building the software.
             </p>
           </header>
 

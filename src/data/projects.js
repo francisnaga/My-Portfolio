@@ -343,27 +343,27 @@ export const OTHER_PROJECTS = [
 export const CAPABILITIES = [
   {
     num: '01',
-    title: 'Production Software Engineering',
-    desc: 'Native Android applications (Kotlin, Jetpack Compose, Room DB, ML Kit) and high-performance full-stack web platforms (Next.js 16, React 19, TypeScript, Supabase). Engineered for sub-second load times and production reliability.',
-    tags: ['Android Native', 'Next.js 16', 'TypeScript', 'Supabase', 'Room DB', 'Turbopack'],
+    title: 'Web & Mobile Development',
+    desc: 'Building responsive web platforms and Android applications, from interface implementation through backend integration, data modelling and deployment.',
+    tags: ['React', 'Next.js', 'TypeScript', 'Node.js', 'Supabase', 'Kotlin'],
   },
   {
     num: '02',
-    title: 'Brand Identity & Visual Packaging',
-    desc: 'Distinctive brand marks, bespoke logos, design tokens, typography systems, and marketing collateral. Creating cohesive, high-trust visual packaging that makes emerging businesses look established, premium, and authoritative.',
-    tags: ['Logo Design', 'Visual Systems', 'Design Tokens', 'Brand Packaging', 'Figma'],
+    title: 'Product Design & UX',
+    desc: 'Turning an unclear brief into a usable product: mapping the core flow, shaping the interface, reducing friction and making sensible trade-offs for the people using it.',
+    tags: ['Product Thinking', 'UI Design', 'Responsive Design', 'Figma', 'Prototyping'],
   },
   {
     num: '03',
-    title: 'Search & Local Discovery',
-    desc: 'Technical SEO, structured JSON-LD schema markup, Google Search Console indexing, and verified Google Business Profile infrastructure designed to dominate local search results and Google Maps.',
-    tags: ['Google Business Profile', 'Technical SEO', 'Schema Markup', 'Search Console', 'Local SEO'],
+    title: 'Backend & Integrations',
+    desc: 'Connecting interfaces to reliable services, databases and third-party tools, including payment flows, authentication, file handling and operational workflows.',
+    tags: ['PostgreSQL', 'Prisma', 'REST APIs', 'Paystack', 'Webhooks', 'Python'],
   },
   {
     num: '04',
-    title: 'Customer Acquisition & Ad Funnels',
-    desc: 'Direct-response paid advertising campaigns (Meta & Google Ads), conversion-focused landing pages, server-side CAPI tracking, and automated WhatsApp sales qualification pipelines built to drive revenue, not vanity traffic.',
-    tags: ['Meta & Google Ads', 'Conversion Funnels', 'WhatsApp Routing', 'Ad Attribution', 'CRO'],
+    title: 'Automation & Technical Delivery',
+    desc: 'Reducing repetitive work and getting products ready to ship through practical automation, deployment, technical SEO basics and maintainable implementation.',
+    tags: ['Python', 'Git & GitHub', 'Vercel', 'Technical SEO', 'Workflow Automation'],
   },
 ];
 
