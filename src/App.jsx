@@ -258,11 +258,11 @@ export default function App() {
                 </a>
               ))}
               <a
-                href="/resume.pdf"
+                href="/resume.html"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="nav-link nav-resume"
-                title="View Resume (PDF)"
+                title="View Resume"
               >
                 Resume <span aria-hidden="true">↗</span>
               </a>
@@ -297,7 +297,7 @@ export default function App() {
               </a>
             ))}
             <a
-              href="/resume.pdf"
+              href="/resume.html"
               target="_blank"
               rel="noopener noreferrer"
               className="mobile-nav-link"
@@ -334,7 +334,7 @@ export default function App() {
               <span aria-hidden="true">↓</span>
             </a>
             <a
-              href="/resume.pdf"
+              href="/resume.html"
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-ghost"
@@ -518,7 +518,7 @@ export default function App() {
 
               <div className="about-resume-wrap">
                 <a
-                  href="/resume.pdf"
+                  href="/resume.html"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-ghost resume-btn"
