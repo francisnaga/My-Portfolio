@@ -2258,8 +2258,15 @@ body,
   max-width: 100%;
 }
 
-body {
-  overflow-x: hidden;
+/* Clip decorative bleed at the document viewport, not just the body.
+   This prevents iOS Safari from exposing horizontal page panning. */
+html {
+  overflow-x: clip;
+}
+
+body,
+#root {
+  overflow-x: clip;
 }
 
 main,
