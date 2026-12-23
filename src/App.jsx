@@ -22,29 +22,29 @@ const NAV = [
 ];
 
 const NOW = [
-  { label: 'Role', value: 'CTO (Product & Frontend), Builditt Limited' },
-  { label: 'Building', value: 'Notes, Jetty, Inkto, CemGuard & InvoiceFlow' },
+  { label: 'Role', value: 'Product & frontend, Builditt Limited' },
+  { label: 'Building', value: 'Education, campus tools & software products' },
   { label: 'Studying', value: 'Marine Engineering, NMU' },
-  { label: 'Certified', value: 'Python & Web Development, NIIT' },
-  { label: 'Open to', value: 'Engineering contracts & freelance' },
+  { label: 'Certified', value: 'Web Development & Python, NIIT' },
+  { label: 'Open to', value: 'Junior, freelance & contract work' },
 ];
 
 const STACK_GROUPS = [
   {
-    domain: 'Mobile',
-    items: 'Kotlin, Jetpack Compose, Android SDK, Room DB, ML Kit (On-Device OCR)',
-  },
-  {
     domain: 'Frontend',
-    items: 'Next.js 16 / 15, React 19, TypeScript, Tailwind CSS v4, Framer Motion, Zustand',
+    items: 'React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS',
   },
   {
     domain: 'Backend & Data',
-    items: 'Supabase (PostgreSQL, RLS), Python, FastAPI, Node.js, REST APIs',
+    items: 'Node.js, Express, Prisma, Supabase, PostgreSQL, MySQL, Python',
   },
   {
-    domain: 'Integrations',
-    items: 'Paystack Rails & Webhooks, PDF.js / pdf-lib, WhatsApp Routing, PWA Offline-First, Vercel',
+    domain: 'Mobile',
+    items: 'Capacitor, Android, ML Kit integrations',
+  },
+  {
+    domain: 'Tools & Integrations',
+    items: 'Git, GitHub, Vercel, Paystack, Canva, Framer Motion',
   },
 ];
 
@@ -318,14 +318,14 @@ export default function App() {
           </p>
 
           <h1 className="hero-title" data-reveal>
-            Hi, I&rsquo;m Naga.
-            <span className="hero-title-muted">I make software that feels simple.</span>
+            I&rsquo;m Naga.
+            <span className="hero-title-muted">I build useful things.</span>
           </h1>
 
           <p className="hero-lead" data-reveal>
-            I build focused mobile utilities, responsive web applications, and automated document
-            systems. I don&rsquo;t use bloated templates or page builders. Just raw code that loads
-            fast and gets the job done.
+            Developer and product builder working across web, mobile, and engineering. I take
+            practical problems from rough idea to working software, with a focus on clear interfaces
+            and systems people can actually use.
           </p>
 
           <div className="hero-actions" data-reveal>
@@ -444,12 +444,14 @@ export default function App() {
           <div className="about-grid">
             <div className="about-copy" data-reveal>
               <p>
-                I&rsquo;m a Marine Engineering student at Nigeria Maritime University and NIIT-certified
-                software developer who builds clean, reliable systems for mobile and web.
+                I&rsquo;m a Marine Engineering student at Nigeria Maritime University and a software
+                developer certified in Web Development and Python by NIIT. I work across product
+                design and software engineering, mostly building for the web and Android.
               </p>
               <p>
-                I focus on focused tools that solve practical frictions, from paid exam-prep course
-                packs with{' '}
+                Most of my work starts with a practical problem: helping students study, making
+                campus services easier to find, or reducing repetitive work. Projects include
+                exam-prep course packs with{' '}
                 <a
                   href="https://study.francisnaga.site"
                   target="_blank"
@@ -488,8 +490,8 @@ export default function App() {
                 .
               </p>
               <p>
-                If you care about software that feels fast, honest, and calm to use, we&rsquo;ll
-                probably get along.
+                I care about useful details: a clear interface, sensible trade-offs, and software
+                that keeps working when conditions aren&rsquo;t ideal.
               </p>
             </div>
 
@@ -583,9 +585,9 @@ export default function App() {
         {/* Capabilities / Delivery */}
         <section id="capabilities" className="section capabilities container" aria-labelledby="capabilities-title">
           <header className="section-head" data-reveal>
-            <h2 id="capabilities-title" className="section-title">End-to-end product delivery</h2>
+            <h2 id="capabilities-title" className="section-title">What I work across</h2>
             <p className="section-sub">
-              From early brand identity and visual systems to production engineering and customer acquisition.
+              Product thinking, interface design, and implementation — from the first working version to launch.
             </p>
           </header>
 
@@ -610,12 +612,11 @@ export default function App() {
         {/* Contact */}
         <section id="contact" className="section contact container" aria-labelledby="contact-title">
           <h2 id="contact-title" className="contact-title" data-reveal>
-            Have an idea?
-            <span className="hero-title-muted">Let&rsquo;s build it together.</span>
+            Working on something?
+            <span className="hero-title-muted">Let&rsquo;s talk.</span>
           </h2>
           <p className="contact-lead" data-reveal>
-            Tell me what you&rsquo;re working on, what&rsquo;s getting in the way, or just say
-            hi. No forms, no gatekeeping, just me.
+            Share the problem, the idea, or the work you need done. I read every message.
           </p>
 
           <div className="contact-email" data-reveal>
