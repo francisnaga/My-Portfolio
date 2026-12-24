@@ -1,7 +1,7 @@
 /**
  * Projects shown on the portfolio.
  *
- * 4 Flagship Projects (Featured Tier with full live device mockups)
+ * 5 Flagship Projects (Featured Tier with full live device mockups)
  * + Secondary Archive (Expandable "See More Work" grid).
  */
 
@@ -231,6 +231,48 @@ export const FEATURED_PROJECTS = [
         src: '/projects/cemguard/cemguard-simulator.webp',
         alt: 'CemGuard physics simulation engine, live mass flow, and throughput dynamics',
       },
+    ],
+  },
+  {
+    id: 'docproof',
+    name: 'docproof',
+    status: 'Prototype · Live',
+    platform: 'AI Agent · MCP Server',
+    year: '2026',
+    headline: 'Facts from legal documents, each with the line that supports it',
+    audience: 'Developers and legal-tech teams working with Nigerian legal documents',
+    metaDescription:
+      'docproof is a prototype AI agent that extracts facts from legal documents with a source quote for each, with an evaluation suite and an MCP server. Built by Francis Naga with AI assistance.',
+    schema: { type: 'WebApplication', category: 'DeveloperApplication', os: 'Web', url: 'https://docproof.francisnaga.site' },
+    summary:
+      'An agent that reads a legal document and shows its working. Plain code rejects any fact its quote does not support.',
+    built: [
+      'Agent loop that picks its own next step, with a deterministic check on every fact it proposes',
+      'Evaluation suite on 12 invented documents: 11 fully correct for the agent, 10 for a single model call, one trial each',
+      'Public MCP server using pattern rules only, listed in the official MCP Registry',
+    ],
+    stack: ['Python', 'FastMCP', 'FastAPI', 'Gemini', 'GitHub Actions', 'Vercel'],
+    links: [
+      { label: 'View docproof', url: 'https://docproof.francisnaga.site', primary: true },
+      { label: 'GitHub', url: 'https://github.com/francisnaga/docproof' },
+    ],
+    decisions: [
+      {
+        area: 'Trust',
+        title: 'The model suggests, code decides',
+        detail:
+          'A fact is kept only if its quote is in the document and supports the value. This stops invented figures, though not a misleading figure that really is in the text.',
+      },
+      {
+        area: 'Measurement',
+        title: 'The agent is tested against simpler methods',
+        detail:
+          'Pattern rules, one model call and the agent run on the same documents. The agent leads by one document, which is too small a gap to call a win.',
+      },
+    ],
+    screens: [
+      { label: 'Overview', src: '/projects/docproof/docproof-home.webp', alt: 'docproof project page explaining how the agent checks each fact' },
+      { label: 'Sample document', src: '/projects/docproof/docproof-sample.webp', alt: 'docproof sample legal document with extracted facts' },
     ],
   },
 ];
