@@ -1,7 +1,7 @@
 /**
  * Projects shown on the portfolio.
  *
- * 5 Flagship Projects (Featured Tier with full live device mockups)
+ * 4 Flagship Projects (Featured Tier with full live device mockups)
  * + Secondary Archive (Expandable "See More Work" grid).
  */
 
@@ -66,60 +66,45 @@ export const FEATURED_PROJECTS = [
     ],
   },
   {
-    id: 'jetty',
-    name: 'Jetty',
-    status: 'Live in Production',
-    platform: 'Web · Mobile First',
+    id: 'docproof',
+    name: 'docproof',
+    status: 'Prototype · Live',
+    platform: 'AI Agent · MCP Server',
     year: '2026',
-    headline: 'Campus marketplace and housing directory for NMU students',
-    audience: 'Students at Nigeria Maritime University (Okerenkoko and Kurutie campuses)',
+    headline: 'Facts from legal documents, each with the line that supports it',
+    audience: 'Developers and legal-tech teams working with Nigerian legal documents',
     metaDescription:
-      'Jetty is a campus marketplace, student lodge directory and services platform for Nigeria Maritime University students, built by Francis Naga with Next.js and Supabase.',
-    schema: { type: 'WebApplication', category: 'LifestyleApplication', os: 'Web', url: 'https://jetty.francisnaga.site' },
+      'docproof is a prototype AI agent that extracts facts from legal documents with a source quote for each, with an evaluation suite and an MCP server. Built by Francis Naga with AI assistance.',
+    schema: { type: 'WebApplication', category: 'DeveloperApplication', os: 'Web', url: 'https://docproof.francisnaga.site' },
     summary:
-      'Campus marketplace, housing directory, and services platform built for Nigeria Maritime University students.',
+      'An agent that reads a legal document and shows its working. Plain code rejects any fact its quote does not support.',
     built: [
-      'Off-campus student lodge directory with direct caretaker WhatsApp verification',
-      'Student marketplace for cadet action rigs, boots, and hostel supplies',
-      'Campus service booking for uniform alterations, laundry, and grooming',
+      'Agent loop that picks its own next step, with a deterministic check on every fact it proposes',
+      'Evaluation suite on 12 invented documents: 11 fully correct for the agent, 10 for a single model call, one trial each',
+      'Public MCP server using pattern rules only, listed in the official MCP Registry',
     ],
-    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase'],
+    stack: ['Python', 'FastMCP', 'FastAPI', 'Gemini', 'GitHub Actions', 'Vercel'],
     links: [
-      {
-        label: 'Visit Jetty',
-        url: 'https://jetty.francisnaga.site',
-        primary: true,
-      },
-      {
-        label: 'GitHub',
-        url: 'https://github.com/francisnaga/Island-Hub',
-      },
+      { label: 'View docproof', url: 'https://docproof.francisnaga.site', primary: true },
+      { label: 'GitHub', url: 'https://github.com/francisnaga/docproof' },
     ],
     decisions: [
       {
-        area: 'Checkout Friction',
-        title: 'Zero-signup WhatsApp handoff to verified caretakers',
+        area: 'Trust',
+        title: 'The model suggests, code decides',
         detail:
-          'Routes inquiries straight to verified lodge caretakers and student vendors via WhatsApp so urgent housing or laundry requests do not stall inside an extra chat inbox.',
+          'A fact is kept only if its quote is in the document and supports the value. This stops invented figures, though not a misleading figure that really is in the text.',
       },
       {
-        area: 'Scannable Hierarchy',
-        title: 'Availability, price, and campus proximity first',
+        area: 'Measurement',
+        title: 'The agent is tested against simpler methods',
         detail:
-          'Designs compact mobile listing cards around verification badges, pricing, and quick search filters tuned for spotty campus connectivity.',
+          'Pattern rules, one model call and the agent run on the same documents. The agent leads by one document, which is too small a gap to call a win.',
       },
     ],
     screens: [
-      {
-        label: 'Campus marketplace',
-        src: '/projects/jetty/jetty-nmu-marketplace.webp',
-        alt: 'Jetty live mobile marketplace screen with student listings and search',
-      },
-      {
-        label: 'Verified vendor',
-        src: '/projects/jetty/jetty-nmu-vendor.webp',
-        alt: 'Jetty verified vendor storefront with direct WhatsApp messaging button',
-      },
+      { label: 'Overview', src: '/projects/docproof/docproof-home.webp', alt: 'docproof project page explaining how the agent checks each fact' },
+      { label: 'Sample document', src: '/projects/docproof/docproof-sample.webp', alt: 'docproof sample legal document with extracted facts' },
     ],
   },
   {
@@ -233,51 +218,30 @@ export const FEATURED_PROJECTS = [
       },
     ],
   },
-  {
-    id: 'docproof',
-    name: 'docproof',
-    status: 'Prototype · Live',
-    platform: 'AI Agent · MCP Server',
-    year: '2026',
-    headline: 'Facts from legal documents, each with the line that supports it',
-    audience: 'Developers and legal-tech teams working with Nigerian legal documents',
-    metaDescription:
-      'docproof is a prototype AI agent that extracts facts from legal documents with a source quote for each, with an evaluation suite and an MCP server. Built by Francis Naga with AI assistance.',
-    schema: { type: 'WebApplication', category: 'DeveloperApplication', os: 'Web', url: 'https://docproof.francisnaga.site' },
-    summary:
-      'An agent that reads a legal document and shows its working. Plain code rejects any fact its quote does not support.',
-    built: [
-      'Agent loop that picks its own next step, with a deterministic check on every fact it proposes',
-      'Evaluation suite on 12 invented documents: 11 fully correct for the agent, 10 for a single model call, one trial each',
-      'Public MCP server using pattern rules only, listed in the official MCP Registry',
-    ],
-    stack: ['Python', 'FastMCP', 'FastAPI', 'Gemini', 'GitHub Actions', 'Vercel'],
-    links: [
-      { label: 'View docproof', url: 'https://docproof.francisnaga.site', primary: true },
-      { label: 'GitHub', url: 'https://github.com/francisnaga/docproof' },
-    ],
-    decisions: [
-      {
-        area: 'Trust',
-        title: 'The model suggests, code decides',
-        detail:
-          'A fact is kept only if its quote is in the document and supports the value. This stops invented figures, though not a misleading figure that really is in the text.',
-      },
-      {
-        area: 'Measurement',
-        title: 'The agent is tested against simpler methods',
-        detail:
-          'Pattern rules, one model call and the agent run on the same documents. The agent leads by one document, which is too small a gap to call a win.',
-      },
-    ],
-    screens: [
-      { label: 'Overview', src: '/projects/docproof/docproof-home.webp', alt: 'docproof project page explaining how the agent checks each fact' },
-      { label: 'Sample document', src: '/projects/docproof/docproof-sample.webp', alt: 'docproof sample legal document with extracted facts' },
-    ],
-  },
 ];
 
 export const OTHER_PROJECTS = [
+  {
+    id: 'jetty',
+    name: 'Jetty',
+    category: 'Campus Marketplace',
+    year: '2026',
+    summary:
+      'Campus marketplace, housing directory, and services platform built for Nigeria Maritime University students.',
+    highlights:
+      'Student lodge directory, marketplace and service booking, with a direct WhatsApp handoff to caretakers and vendors.',
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase'],
+    links: [
+      {
+        label: 'Visit Jetty',
+        url: 'https://jetty.francisnaga.site',
+      },
+      {
+        label: 'GitHub',
+        url: 'https://github.com/francisnaga/Island-Hub',
+      },
+    ],
+  },
   {
     id: 'rota',
     name: 'Rota',

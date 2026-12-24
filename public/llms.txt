@@ -7,17 +7,18 @@
 
 ## Verified Flagship Projects
 - [Notes](https://study.francisnaga.site): Paid, copy-protected course notes and past questions platform for Nigeria Maritime University students with Paystack checkout, server-stamped per-student PDF watermarks, single-device sessions, and offline reading (Next.js 16, React 19, TypeScript, Supabase, Paystack, PDF.js, pdf-lib).
-- [Jetty Campus Marketplace](https://jetty.francisnaga.site): Campus marketplace, student housing directory, and service booking platform built for Nigeria Maritime University students (Next.js, TypeScript, Tailwind CSS, Supabase).
+- [docproof](https://docproof.francisnaga.site): Prototype AI agent that extracts facts from legal documents with a source quote for each, with evals and an MCP server (Python, FastMCP, Gemini).
 - [Inkto Android App](https://play.google.com/store/apps/details?id=com.inkto.app): Native Android document scanning and audio transcription utility built with Kotlin, Jetpack Compose, Room DB, and ML Kit OCR.
 - [CemGuard Industrial IoT](https://github.com/francisnaga/CemGuard): Predictive maintenance and reliability decision-support platform linking physics-engine digital twins to live sensor telemetry (Next.js 15, TypeScript, Recharts, Zustand).
 
 ## Project Pages
 - [Notes case study](https://www.francisnaga.site/work/notes): Paid, watermarked exam-prep course packs and protected reader for NMU students.
-- [Jetty case study](https://www.francisnaga.site/work/jetty): What Jetty is, who it serves and how it was built.
+- [docproof case study](https://www.francisnaga.site/work/docproof): Prototype AI agent for facts from legal documents.
 - [Inkto case study](https://www.francisnaga.site/work/inkto): Native Android document scanning and voice transcription app.
 - [CemGuard case study](https://www.francisnaga.site/work/cemguard): Predictive maintenance decision-support platform.
 
 ## Secondary Projects
+- [Jetty Campus Marketplace](https://jetty.francisnaga.site): Campus marketplace, student housing directory, and service booking platform built for Nigeria Maritime University students (Next.js, TypeScript, Tailwind CSS, Supabase).
 - [Rota](https://github.com/francisnaga/adesse): Offline-first QR attendance app for universities with rotating 15-second QR and 6-digit codes and per-course records (JavaScript, Supabase, PostgreSQL, Service Worker).
 - [InvoiceFlow (NCB)](https://github.com/francisnaga/INVOICEFLOW): Automated invoicing suite with Paystack integration and instant WhatsApp invoice delivery.
 - [CivicTrack](https://github.com/francisnaga): Smart municipal complaint and issue reporting platform with geotagged infrastructure tracking.
