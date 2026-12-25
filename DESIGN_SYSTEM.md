@@ -11,7 +11,7 @@ This document describes the site as it is built today. If the code and this file
 
 ## 1. Identity
 
-- **Voice:** calm, direct, practical. Focused tools and products, no buzzwords, no template talk.
+- **Voice:** reserved and concrete. Show the work; no selling, no self-praise. Focused tools and products, no buzzwords, no template talk.
 - **Look:** minimal, warm neutrals, generous whitespace, soft rounded cards and pill buttons. Content first; no decorative effects beyond subtle hover and reveal states.
 - **Themes:** dark and light, both supported. The first visit follows the OS setting (`prefers-color-scheme`); the toggle (or the `T` key) saves the choice in `localStorage`. An inline script in `index.html` sets `data-theme` on `<html>` before paint to avoid a flash.
 
@@ -53,17 +53,14 @@ Static assets in `public/`: `favicon.svg`, `logo.svg`, `logo-white.svg`, `og-ima
 
 One page, sections in this order:
 
-1. **Header:** logo + name, nav (Work, About, Builditt, Capabilities, Contact, Resume), command menu trigger (`Cmd/Ctrl+K`), theme toggle, mobile menu.
-2. **Hero:** availability status, headline, lead, three actions.
-3. **Work (`#work`):** four featured projects (Notes, Jetty, Inkto, CemGuard) with phone screens (`IPhone.jsx`), "See more projects" expander for the rest. Data: `src/data/projects.js`.
-4. **About (`#about`):** bio, "Right now" list (role, building, studying, certified, open to), core stack.
-5. **Builditt (`#builditt`):** tagline, services, business card front/back, WhatsApp and call buttons. Data: `src/data/builditt.js`; images in `public/builditt/`.
-6. **Capabilities (`#capabilities`):** four delivery cards from `CAPABILITIES`.
-7. **Contact (`#contact`):** email with copy button + live toast feedback, WhatsApp, GitHub, LinkedIn, Google Play.
-8. **Project pages (`/work/notes`, `/work/jetty`, `/work/inkto`, `/work/cemguard`):** one pre-rendered page per featured project (`src/pages/ProjectPage.jsx`) with breadcrumbs, audience, what was built, stack, interactive screen focus switcher, UI & system decisions, links, and a Builditt call to action. Content comes from `FEATURED_PROJECTS` in `src/data/projects.js`; add a project there and it gets a page, a sitemap entry needs adding by hand.
-9. **Footer & Quick Navigation:** copyright, shortcuts, back to top, floating "back to top" button, and shared `CommandMenu` (`Cmd/Ctrl+K` or `/`) + `Toast` live status feedback.
+1. **Header:** logo + name, nav (Work, Drawings, About, Contact, Resume), command menu, theme toggle, mobile menu.
+2. **Hero:** headline, one-line lead, two actions.
+3. **Work (`#work`):** featured projects show the problem and one decision; full detail lives on `/work/<id>`.
+4. **Drawings (`#drawings`):** from `src/data/drawings.js`; hidden while the list is empty.
+5. **About (`#about`):** short bio, "Right now" list, tools.
+6. **Contact (`#contact`):** email, WhatsApp, GitHub, LinkedIn, Google Play. The only availability line.
 
-**Keyboard shortcuts:** `Cmd/Ctrl+K` or `/` command menu, `T` theme, `W` work, `A` about, `C` contact, `R` resume.
+**Keyboard shortcuts:** `Cmd/Ctrl+K` or `/` command menu, `T` theme, `W` work, `D` drawings, `A` about, `C` contact, `R` resume.
 
 **Single source of truth for rendered contact buttons:** `src/lib/contact.js` (WhatsApp, call line, email, link builders). When a contact value changes, also update the literal copies in `index.html` (JSON-LD `email` and `telephone`) and `public/llms.txt` (Company section).
 
