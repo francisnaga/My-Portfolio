@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { FEATURED_PROJECTS } from '../data/projects';
 import { projectPath } from '../routes';
-import { EMAIL, buildittLink } from '../lib/contact';
+import { EMAIL } from '../lib/contact';
+import { DRAWINGS } from '../data/drawings';
 
 let cachedDisplayTransitionSupport;
 function canTransitionDisplay() {
@@ -56,9 +57,8 @@ export default function CommandMenu({
 
     const sectionItems = [
       { id: 'sec-work', label: 'Selected work', hash: '#work', hint: 'W' },
-      { id: 'sec-about', label: 'About & Stack', hash: '#about', hint: 'A' },
-      { id: 'sec-builditt', label: 'Builditt Limited', hash: '#builditt' },
-      { id: 'sec-capabilities', label: 'Capabilities', hash: '#capabilities' },
+      ...(DRAWINGS.length ? [{ id: 'sec-drawings', label: 'Drawings', hash: '#drawings', hint: 'D' }] : []),
+      { id: 'sec-about', label: 'About', hash: '#about', hint: 'A' },
       { id: 'sec-contact', label: 'Contact', hash: '#contact', hint: 'C' },
     ].map((sec) => ({
       id: sec.id,
@@ -102,14 +102,6 @@ export default function CommandMenu({
         meta: 'PDF',
         keywords: 'resume cv pdf experience',
         run: () => window.open('/resume.pdf', '_blank', 'noopener,noreferrer'),
-      },
-      {
-        id: 'act-builditt',
-        group: 'Actions',
-        label: 'Message Builditt on WhatsApp',
-        meta: 'External',
-        keywords: 'whatsapp builditt hire contract project',
-        run: () => window.open(buildittLink(), '_blank', 'noopener,noreferrer'),
       },
     ];
 

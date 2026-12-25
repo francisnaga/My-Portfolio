@@ -8,6 +8,11 @@
 export const FEATURED_PROJECTS = [
   {
     id: 'notes',
+    problem: 'Students need past questions that still open when campus power or network drops, without the files being passed around freely.',
+    decision: {
+      title: 'Stamp every page with the buyer',
+      detail: 'Pages render to canvas only, and each copy carries the buyer\u2019s name, phone and email.',
+    },
     name: 'Notes',
     status: 'Live · Paid Platform',
     platform: 'Web · Protected PWA',
@@ -67,6 +72,11 @@ export const FEATURED_PROJECTS = [
   },
   {
     id: 'docproof',
+    problem: 'An AI reading a legal document can state a figure the document never said.',
+    decision: {
+      title: 'The model suggests, code decides',
+      detail: 'A fact is kept only if its quote is in the document and supports the value.',
+    },
     name: 'docproof',
     status: 'Prototype · Live',
     platform: 'AI Agent · MCP Server',
@@ -109,6 +119,11 @@ export const FEATURED_PROJECTS = [
   },
   {
     id: 'inkto',
+    problem: 'Lawyers need to turn paper and voice notes into text they can trust, including where there is no reception.',
+    decision: {
+      title: 'Show where the machine is unsure',
+      detail: 'Low-confidence speech is flagged in place, so names and citations get checked before export.',
+    },
     name: 'Inkto',
     wordmark: 'inkto',
     status: 'Live on Google Play',
@@ -132,10 +147,6 @@ export const FEATURED_PROJECTS = [
         label: 'Get on Google Play',
         url: 'https://play.google.com/store/apps/details?id=com.inkto.app',
         primary: true,
-      },
-      {
-        label: 'GitHub',
-        url: 'https://github.com/francisnaga/Inkto-app',
       },
     ],
     decisions: [
@@ -167,29 +178,29 @@ export const FEATURED_PROJECTS = [
   },
   {
     id: 'cemguard',
+    problem: 'Rows of sensor readings don\u2019t tell a plant team what is failing or what it will cost.',
+    decision: {
+      title: 'Put the readings on the machine itself',
+      detail: 'Simulated stress readings and Weibull failure curves drive a visual of the equipment.',
+    },
     name: 'CemGuard',
-    status: 'Industrial IoT Prototype',
+    status: 'Prototype · Simulated data',
     platform: 'Web · Physics Simulation',
     year: '2026',
     headline: 'Predictive maintenance decision-support for continuous-process plants',
     audience: 'Reliability and maintenance engineers in heavy industry and marine engineering',
     metaDescription:
       'CemGuard is a predictive maintenance and reliability platform with physics-based digital twins and Weibull failure modelling, built by Francis Naga with Next.js and TypeScript.',
-    schema: { type: 'SoftwareSourceCode', repo: 'https://github.com/francisnaga/CemGuard', language: 'TypeScript' },
+    schema: { type: 'SoftwareSourceCode', language: 'TypeScript' },
     summary:
       'Predictive maintenance and reliability decision-support platform for heavy continuous-process plants and marine engineering.',
     built: [
-      'Physics-engine driven 3D SVG digital twins mathematically bound to live sensor telemetry',
+      'Physics-engine driven 3D SVG digital twins mathematically bound to simulated sensor telemetry',
       'Weibull failure distribution modeling linking mechanical stress to failure probability',
-      'Dynamic financial risk translation quantifying plant downtime exposure at ₦54M/hour',
+      'Dynamic financial risk translation quantifying plant downtime exposure at a modelled ₦54M/hour',
     ],
     stack: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'Recharts', 'Zustand', 'Supabase'],
     links: [
-      {
-        label: 'GitHub',
-        url: 'https://github.com/francisnaga/CemGuard',
-        primary: true,
-      },
     ],
     decisions: [
       {
@@ -202,7 +213,7 @@ export const FEATURED_PROJECTS = [
         area: 'Risk Translation',
         title: 'Technical failure probability paired with downtime exposure',
         detail:
-          'Quantifies unplanned stoppage impact at ₦54M/hour alongside machine health metrics so engineers and plant leadership act from one shared view.',
+          'Models unplanned stoppage impact at ₦54M/hour alongside machine health metrics so engineers and plant leadership act from one shared view.',
       },
     ],
     screens: [
@@ -236,10 +247,6 @@ export const OTHER_PROJECTS = [
         label: 'Visit Jetty',
         url: 'https://jetty.francisnaga.site',
       },
-      {
-        label: 'GitHub',
-        url: 'https://github.com/francisnaga/Island-Hub',
-      },
     ],
   },
   {
@@ -253,10 +260,6 @@ export const OTHER_PROJECTS = [
       'Queue-backed offline check-ins that sync when back online, Google Sign-In, and per-course semester records.',
     stack: ['JavaScript', 'Supabase', 'PostgreSQL (RLS)', 'Service Worker', 'Vercel'],
     links: [
-      {
-        label: 'GitHub',
-        url: 'https://github.com/francisnaga/adesse',
-      },
     ],
   },
   {
@@ -270,27 +273,6 @@ export const OTHER_PROJECTS = [
       'Integrated Paystack checkout, automated VAT/WHT tax compliance, and instant WhatsApp invoice delivery.',
     stack: ['Next.js', 'TypeScript', 'Paystack API', 'Tailwind CSS'],
     links: [
-      {
-        label: 'GitHub',
-        url: 'https://github.com/francisnaga/INVOICEFLOW',
-      },
-    ],
-  },
-  {
-    id: 'civictrack',
-    name: 'CivicTrack',
-    category: 'Civic Tech & Public Works',
-    year: '2026',
-    summary:
-      'Smart municipal complaint and issue reporting platform connecting citizens directly with response teams.',
-    highlights:
-      'Geotagged infrastructure issue submission, automated severity ranking, and public resolution timelines.',
-    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase'],
-    links: [
-      {
-        label: 'Source Code',
-        url: 'https://github.com/francisnaga',
-      },
     ],
   },
   {
@@ -304,27 +286,6 @@ export const OTHER_PROJECTS = [
       'FastAPI backend with Next.js PWA, active recall revision decks, and client-side caching for low-connectivity environments.',
     stack: ['Next.js PWA', 'FastAPI', 'Python', 'PostgreSQL'],
     links: [
-      {
-        label: 'GitHub',
-        url: 'https://github.com/BuildItt-Inc/definam-pwa',
-      },
-    ],
-  },
-  {
-    id: 'metamask-sim',
-    name: 'Metamask Simulator',
-    category: 'Web3 & Simulation',
-    year: '2026',
-    summary:
-      'Mobile-first crypto wallet simulator with multi-chain asset and treasury management.',
-    highlights:
-      'Multi-chain wallet address generator, ERC-20 internal transfer sandbox, and realistic gas fee estimation.',
-    stack: ['React', 'TypeScript', 'Tailwind CSS'],
-    links: [
-      {
-        label: 'GitHub',
-        url: 'https://github.com/francisnaga/Metamask-Simulator',
-      },
     ],
   },
   {
@@ -338,38 +299,7 @@ export const OTHER_PROJECTS = [
       'Offline semester syllabus organizer, GPA calculator, and course material distribution repository.',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
     links: [
-      {
-        label: 'GitHub',
-        url: 'https://github.com/francisnaga/Coursemate',
-      },
     ],
-  },
-];
-
-export const CAPABILITIES = [
-  {
-    num: '01',
-    title: 'Web & Mobile Development',
-    desc: 'Building responsive web platforms and Android applications, from interface implementation through backend integration, data modelling and deployment.',
-    tags: ['React', 'Next.js', 'TypeScript', 'Node.js', 'Supabase', 'Kotlin'],
-  },
-  {
-    num: '02',
-    title: 'Product Design & UX',
-    desc: 'Turning an unclear brief into a usable product: mapping the core flow, shaping the interface, reducing friction and making sensible trade-offs for the people using it.',
-    tags: ['Product Thinking', 'UI Design', 'Responsive Design', 'Figma', 'Prototyping'],
-  },
-  {
-    num: '03',
-    title: 'Backend & Integrations',
-    desc: 'Connecting interfaces to reliable services, databases and third-party tools, including payment flows, authentication, file handling and operational workflows.',
-    tags: ['PostgreSQL', 'Prisma', 'REST APIs', 'Paystack', 'Webhooks', 'Python'],
-  },
-  {
-    num: '04',
-    title: 'Automation & Technical Delivery',
-    desc: 'Reducing repetitive work and getting products ready to ship through practical automation, deployment, technical SEO basics and maintainable implementation.',
-    tags: ['Python', 'Git & GitHub', 'Vercel', 'Technical SEO', 'Workflow Automation'],
   },
 ];
 
