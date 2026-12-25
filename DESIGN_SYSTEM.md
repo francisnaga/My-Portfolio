@@ -58,7 +58,7 @@ One page, sections in this order:
 2. **Hero:** headline, one-line lead, two actions.
 3. **Work (`#work`):** featured projects show the problem and one decision; full detail lives on `/work/<id>`.
 4. **Drawings (`#drawings`):** from `src/data/drawings.js`; hidden while the list is empty.
-5. **Story (`#about`):** five sketchbook chapters (`Story.jsx`, `StoryDrawings.jsx`), then "Right now" and tools. Only true facts; no invented memories.
+5. **Story (`#about`):** seven sketchbook chapters (`Story.jsx`, `StoryDrawings.jsx`), then "Right now" and tools. Only Francis’s own memories and true facts; nothing invented.
 
 Each featured project has a small "try the decision" illustration (`TryIt.jsx`), labelled as such, using invented data. `Pencil.jsx` lets a visitor draw on their own copy of the page.
 6. **Contact (`#contact`):** email, WhatsApp, GitHub, LinkedIn, Google Play. The only availability line.

@@ -9,6 +9,44 @@ const stroke = (delay = 0, extra = '') => ({
   style: { '--d': `${delay}s` },
 });
 
+function House() {
+  return (
+    <>
+      <path d="M104 170 L106 292 L284 288 L282 168" {...stroke(0)} />
+      <path d="M86 178 L192 82 L304 172 L86 178" {...stroke(0.35)} />
+      <path d="M246 122 L245 88 L270 87 L271 144" {...stroke(0.7)} />
+      <path d="M176 290 L175 222 L214 221 L215 289 M204 258 L207 258" {...stroke(0.9)} />
+      <path d="M124 200 L160 199 L161 234 L125 235 Z M142 200 L143 234 M125 217 L160 216" {...stroke(1.2, 'soft')} />
+      <path d="M230 198 L266 197 L267 232 L231 233 Z M248 198 L249 232 M231 215 L266 214" {...stroke(1.4, 'soft')} />
+      <path d="M256 74 C244 62 270 56 260 44 C252 34 274 28 272 18" {...stroke(1.6, 'soft')} />
+      <path d="M40 294 C120 286 250 298 366 288" {...stroke(1.8)} />
+      <path d="M52 292 L58 276 L62 292 L70 278 L72 292 M316 290 L322 272 L328 290 L336 276 L338 290" {...stroke(2, 'soft')} />
+      <circle cx="338" cy="66" r="24" {...stroke(2.2, 'biro')} />
+      <path d="M338 30 L338 16 M338 102 L338 116 M302 66 L288 66 M374 66 L386 66 M313 41 L303 31 M363 91 L373 101 M313 91 L303 101 M363 41 L373 31" {...stroke(2.5, 'biro')} />
+      <text x="142" y="328" className="print">our house</text>
+    </>
+  );
+}
+
+function OldComputer() {
+  return (
+    <>
+      <path d="M84 50 L318 46 L322 236 L88 240 Z" {...stroke(0)} />
+      <path d="M106 70 L296 67 L299 212 L109 215 Z" {...stroke(0.3, 'soft')} />
+      <path d="M172 240 L166 266 L238 264 L232 239" {...stroke(0.55)} />
+      <path d="M92 282 L310 278 L332 326 L70 330 Z" {...stroke(0.75)} />
+      <path d="M102 296 L306 292 M92 312 L318 308" {...stroke(1, 'faintest')} />
+      <path d="M108 100 L297 97 M108 130 L297 127 M109 160 L298 157 M109 188 L298 185 M202 69 L205 213" {...stroke(1.2, 'faintest')} />
+      <text x="120" y="120" className="print">ada obi</text>
+      <text x="218" y="118" className="print">Ada Obi</text>
+      <text x="120" y="150" className="print">emeka</text>
+      <text x="218" y="148" className="print">Emeka</text>
+      <path d="M160 180 C180 200 214 198 236 170" {...stroke(1.7, 'biro')} />
+      <path d="M224 172 L238 168 L237 183" {...stroke(2.1, 'biro')} />
+    </>
+  );
+}
+
 function ExerciseBook() {
   return (
     <>
@@ -47,7 +85,11 @@ function Propeller() {
       <path d="M178 196 L192 210 M182 188 L204 210 M190 185 L214 207" {...stroke(1.8, 'soft')} />
       <path d="M66 180 C66 106 126 46 200 46" {...stroke(2, 'biro')} />
       <path d="M186 38 L202 46 L188 58" {...stroke(2.5, 'biro')} />
-      <text x="34" y="38" className="print">turns this way</text>
+      <path d="M289 297 L348 295 L349 325 L290 327 Z M348 304 L356 304 L356 317 L349 317" {...stroke(2.6)} />
+      <path d="M300 311 L312 311 M306 305 L306 317 M328 311 L340 311" {...stroke(2.8, 'soft')} />
+      <path d="M228 194 C262 226 238 292 289 312" {...stroke(3, 'biro')} />
+      <text x="34" y="38" className="print">from a dead fan</text>
+      <text x="272" y="284" className="print">not my battery</text>
     </>
   );
 }
@@ -63,6 +105,7 @@ function Terminal() {
       <path d="M176 109 L216 108 M208 153 L258 152" {...stroke(1.5, 'soft')} />
       <path d="M124 176 C130 158 276 152 278 172 C280 192 136 198 128 178" {...stroke(1.9, 'biro')} />
       <path d="M286 190 L296 202 L318 172" {...stroke(2.4, 'biro')} />
+      <text x="78" y="52" className="print">music player, attempt one</text>
     </>
   );
 }
@@ -103,7 +146,7 @@ function PencilStudy() {
   );
 }
 
-const DRAWN = { name: ExerciseBook, engine: Propeller, code: Terminal, build: Builds, pencil: PencilStudy };
+const DRAWN = { house: House, mum: OldComputer, name: ExerciseBook, engine: Propeller, code: Terminal, build: Builds, pencil: PencilStudy };
 
 export default function StoryDrawing({ id, label, className = '' }) {
   const Shape = DRAWN[id];

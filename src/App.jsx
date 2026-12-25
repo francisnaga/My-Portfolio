@@ -432,7 +432,7 @@ export default function App() {
         <section id="about" className="section container" aria-labelledby="about-title">
           <header className="section-head">
             <h2 id="about-title" className="section-title">The story so far</h2>
-            <p className="section-note">Five pages. The rest is still being drawn.</p>
+            <p className="section-note">Seven pages. The rest is still being drawn.</p>
           </header>
 
           <Story />
