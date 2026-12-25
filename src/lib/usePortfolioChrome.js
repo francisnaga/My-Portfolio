@@ -7,7 +7,7 @@ const getClientShortcut = () =>
 const getServerShortcut = () => 'Ctrl K';
 
 /** Shared chrome state: Cmd/Ctrl+K palette, keyboard shortcuts, clipboard copy, and live toast. */
-export function usePortfolioChrome({ theme, toggleTheme, isProjectPage = false }) {
+export function usePortfolioChrome({ theme, toggleTheme, isProjectPage = false, onPencil }) {
   const [isCmdOpen, setIsCmdOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [toast, setToast] = useState('');
@@ -78,6 +78,9 @@ export function usePortfolioChrome({ theme, toggleTheme, isProjectPage = false }
         document.getElementById('drawings')?.scrollIntoView({ behavior: 'smooth' });
       } else if (!isProjectPage && key === 'a') {
         document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+      } else if (key === 'p' && onPencil) {
+        e.preventDefault();
+        onPencil();
       } else if (!isProjectPage && key === 'c') {
         document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
       }
@@ -85,7 +88,7 @@ export function usePortfolioChrome({ theme, toggleTheme, isProjectPage = false }
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isCmdOpen, handleToggleTheme, isProjectPage]);
+  }, [isCmdOpen, handleToggleTheme, isProjectPage, onPencil]);
 
   return {
     isCmdOpen,

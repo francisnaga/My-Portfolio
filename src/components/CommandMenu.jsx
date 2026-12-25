@@ -31,6 +31,7 @@ export default function CommandMenu({
   theme,
   onToggleTheme,
   onCopyEmail,
+  onPencil,
   isProjectPage = false,
 }) {
   const [query, setQuery] = useState('');
@@ -94,6 +95,17 @@ export default function CommandMenu({
         keywords: 'email mail contact copy clipboard',
         run: () => onCopyEmail(),
       },
+      ...(onPencil
+        ? [{
+            id: 'act-pencil',
+            group: 'Actions',
+            label: 'Pick up the pencil',
+            hint: 'P',
+            meta: 'Draw on the page',
+            keywords: 'pencil draw doodle sketch',
+            run: () => onPencil(),
+          }]
+        : []),
       {
         id: 'act-resume',
         group: 'Actions',
@@ -106,7 +118,7 @@ export default function CommandMenu({
     ];
 
     return [...projectItems, ...sectionItems, ...actionItems];
-  }, [theme, onToggleTheme, onCopyEmail, isProjectPage]);
+  }, [theme, onToggleTheme, onCopyEmail, onPencil, isProjectPage]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

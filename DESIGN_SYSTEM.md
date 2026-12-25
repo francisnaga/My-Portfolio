@@ -12,7 +12,8 @@ This document describes the site as it is built today. If the code and this file
 ## 1. Identity
 
 - **Voice:** reserved and concrete. Show the work; no selling, no self-praise. Focused tools and products, no buzzwords, no template talk.
-- **Look:** minimal, warm neutrals, generous whitespace, soft rounded cards and pill buttons. Content first; no decorative effects beyond subtle hover and reveal states.
+- **Look:** near-black (or paper-white) with one blue accent, generous whitespace, thin rules. Content first; no glows.
+- **Sketchbook rule (`src/story.css`):** graphite (`--graphite`) is for drawings, blue biro (`--accent`) is for anything handwritten. Motion draws a line or answers a click; all drawings are complete without JavaScript and under reduced motion.
 - **Themes:** dark and light, both supported. The first visit follows the OS setting (`prefers-color-scheme`); the toggle (or the `T` key) saves the choice in `localStorage`. An inline script in `index.html` sets `data-theme` on `<html>` before paint to avoid a flash.
 
 ### Logo
@@ -57,10 +58,12 @@ One page, sections in this order:
 2. **Hero:** headline, one-line lead, two actions.
 3. **Work (`#work`):** featured projects show the problem and one decision; full detail lives on `/work/<id>`.
 4. **Drawings (`#drawings`):** from `src/data/drawings.js`; hidden while the list is empty.
-5. **About (`#about`):** short bio, "Right now" list, tools.
+5. **Story (`#about`):** five sketchbook chapters (`Story.jsx`, `StoryDrawings.jsx`), then "Right now" and tools. Only true facts; no invented memories.
+
+Each featured project has a small "try the decision" illustration (`TryIt.jsx`), labelled as such, using invented data. `Pencil.jsx` lets a visitor draw on their own copy of the page.
 6. **Contact (`#contact`):** email, WhatsApp, GitHub, LinkedIn, Google Play. The only availability line.
 
-**Keyboard shortcuts:** `Cmd/Ctrl+K` or `/` command menu, `T` theme, `W` work, `D` drawings, `A` about, `C` contact, `R` resume.
+**Keyboard shortcuts:** `Cmd/Ctrl+K` or `/` command menu, `T` theme, `W` work, `D` drawings, `A` story, `C` contact, `R` resume, `P` pencil (`Esc` puts it down).
 
 **Single source of truth for rendered contact buttons:** `src/lib/contact.js` (WhatsApp, call line, email, link builders). When a contact value changes, also update the literal copies in `index.html` (JSON-LD `email` and `telephone`) and `public/llms.txt` (Company section).
 
