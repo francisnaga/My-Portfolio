@@ -74,6 +74,8 @@ export function usePortfolioChrome({ theme, toggleTheme, isProjectPage = false }
         window.open('/resume.pdf', '_blank', 'noopener,noreferrer');
       } else if (!isProjectPage && key === 'w') {
         document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+      } else if (!isProjectPage && key === 'd') {
+        document.getElementById('drawings')?.scrollIntoView({ behavior: 'smooth' });
       } else if (!isProjectPage && key === 'a') {
         document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
       } else if (!isProjectPage && key === 'c') {

@@ -9,7 +9,6 @@ import { useTheme } from '../lib/theme';
 import { usePortfolioChrome } from '../lib/usePortfolioChrome';
 import { FEATURED_PROJECTS } from '../data/projects';
 import { projectPath } from '../routes';
-import { buildittLink, EMAIL } from '../lib/contact';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -24,7 +23,6 @@ export default function ProjectPage({ project }) {
   const {
     isCmdOpen,
     setIsCmdOpen,
-    copied,
     toast,
     shortcutLabel,
     handleToggleTheme,
@@ -54,7 +52,6 @@ export default function ProjectPage({ project }) {
           <div className="header-right">
             <nav className="nav-links" aria-label="Primary">
               <a href="/#work" className="nav-link">All work</a>
-              <a href="/#builditt" className="nav-link">Builditt</a>
               <a href="/#contact" className="nav-link">Contact</a>
             </nav>
 
@@ -89,6 +86,9 @@ export default function ProjectPage({ project }) {
             <p className="detail-headline">{project.headline}</p>
             <p className="project-summary">{project.summary}</p>
 
+            <h2 className="detail-heading">The problem</h2>
+            <p className="project-summary">{project.problem}</p>
+
             <h2 className="detail-heading">Who it&rsquo;s for</h2>
             <p className="project-summary">{project.audience}</p>
 
@@ -103,7 +103,7 @@ export default function ProjectPage({ project }) {
             <p className="project-stack">{project.stack.join('  ·  ')}</p>
 
             <p className="project-summary">
-              Designed and built by Naga, CTO (Product & Frontend) at Builditt Limited.
+              Designed and built by Naga.
             </p>
 
             <div className="project-links">
@@ -202,26 +202,11 @@ export default function ProjectPage({ project }) {
           </ul>
         </section>
 
-        <section className="detail-cta" aria-labelledby="cta-title">
-          <h2 id="cta-title" className="detail-heading">Want something like this built?</h2>
-          <p className="project-summary">
-            Builditt Limited builds websites and mobile apps for businesses in Nigeria. Tell us what
-            you have in mind.
-          </p>
-          <div className="project-links">
-            <a href={buildittLink()} target="_blank" rel="noopener noreferrer" className="btn btn-solid">
-              Start a project <span aria-hidden="true">↗</span>
-            </a>
-            <button type="button" onClick={copyEmail} className="btn btn-ghost">
-              {copied ? `Copied ${EMAIL}` : EMAIL}
-            </button>
-          </div>
-        </section>
       </main>
 
       <footer className="site-footer container">
         <div className="footer-left">
-          <span suppressHydrationWarning>&copy; {CURRENT_YEAR} Naga · CTO, Builditt Limited</span>
+          <span suppressHydrationWarning>&copy; {CURRENT_YEAR} Naga</span>
           <span className="footer-hotkeys" aria-hidden="true">
             <kbd>{shortcutLabel}</kbd> menu · <kbd>T</kbd> theme · <kbd>R</kbd> resume
           </span>

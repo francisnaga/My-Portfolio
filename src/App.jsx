@@ -9,24 +9,22 @@ import Toast from './components/Toast';
 import { useTheme } from './lib/theme';
 import { usePortfolioChrome } from './lib/usePortfolioChrome';
 import { projectPath } from './routes';
-import { FEATURED_PROJECTS, OTHER_PROJECTS, CAPABILITIES } from './data/projects';
-import { BUILDITT } from './data/builditt';
-import { whatsappLink, buildittLink, telLink, PHONE_DISPLAY, EMAIL } from './lib/contact';
+import { FEATURED_PROJECTS, OTHER_PROJECTS } from './data/projects';
+import { DRAWINGS } from './data/drawings';
+import Drawings from './components/Drawings';
+import { whatsappLink, EMAIL } from './lib/contact';
 
 const NAV = [
   { id: 'work', label: 'Work' },
+  ...(DRAWINGS.length ? [{ id: 'drawings', label: 'Drawings' }] : []),
   { id: 'about', label: 'About' },
-  { id: 'builditt', label: 'Builditt' },
-  { id: 'capabilities', label: 'Capabilities' },
   { id: 'contact', label: 'Contact' },
 ];
 
 const NOW = [
-  { label: 'Role', value: 'Product & frontend, Builditt Limited' },
-  { label: 'Building', value: 'Education, campus tools & software products' },
+  { label: 'Building', value: 'Notes, docproof, Inkto & CemGuard' },
   { label: 'Studying', value: 'Marine Engineering, NMU' },
-  { label: 'Certified', value: 'Web Development & Python, NIIT' },
-  { label: 'Open to', value: 'Junior, freelance & contract work' },
+  { label: 'Certified', value: 'Python & Web Development, NIIT' },
 ];
 
 const STACK_GROUPS = [
@@ -145,13 +143,12 @@ function ProjectFeature({ project, index }) {
           <span className="sr-only">{project.wordmark ? project.name : ''}</span>
         </h3>
 
-        <p className="project-summary">{project.summary}</p>
+        <p className="project-summary">{project.problem}</p>
 
-        <ul className="project-built" aria-label="What I built">
-          {project.built.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+        <div className="project-decision">
+          <h4>{project.decision.title}</h4>
+          <p>{project.decision.detail}</p>
+        </div>
 
         <p className="project-stack">{project.stack.join('  ·  ')}</p>
 
@@ -312,35 +309,19 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         {/* Hero */}
         <section id="top" className="hero container" aria-label="Introduction">
-          <p className="hero-status" data-reveal>
-            <span className="status-dot" aria-hidden="true" />
-            Open to junior, freelance & contract work
-          </p>
-
           <h1 className="hero-title" data-reveal>
             I&rsquo;m Naga.
             <span className="hero-title-muted">I build software for real-world problems.</span>
           </h1>
 
           <p className="hero-lead" data-reveal>
-            Software developer and product builder working across web and Android. I turn practical
-            problems into working products, with careful attention to the interface, the underlying
-            system, and the conditions people use them in.
+            Course notes, tools for legal documents, a plant reliability prototype. I also draw.
           </p>
 
           <div className="hero-actions" data-reveal>
             <a href="#work" className="btn btn-solid">
               See my work
               <span aria-hidden="true">↓</span>
-            </a>
-            <a
-              href="/resume.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-ghost"
-            >
-              Resume
-              <span aria-hidden="true">↗</span>
             </a>
             <a href="#contact" className="btn btn-ghost">
               Say hello
@@ -352,7 +333,7 @@ export default function App() {
         <section id="work" className="section container" aria-labelledby="work-title">
           <header className="section-head" data-reveal>
             <h2 id="work-title" className="section-title">Selected work</h2>
-            <p className="section-note">A selection of products, prototypes and practical experiments.</p>
+            <p className="section-note">Problems I picked, and what I built for them.</p>
           </header>
 
           {FEATURED_PROJECTS.map((project, i) => (
@@ -401,98 +382,44 @@ export default function App() {
                   <p className="other-summary">{item.summary}</p>
                   <p className="other-highlights">{item.highlights}</p>
                   <p className="other-stack">{item.stack.join('  ·  ')}</p>
-                  <div className="other-links">
-                    {item.links.map((link) => (
-                      <a
-                        key={link.url}
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-link"
-                      >
-                        {link.label}
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    ))}
-                  </div>
+                  {item.links.length > 0 && (
+                    <div className="other-links">
+                      {item.links.map((link) => (
+                        <a
+                          key={link.url}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-link"
+                        >
+                          {link.label}
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </article>
               ))}
             </div>
           )}
 
-          <div className="more-soon" data-reveal>
-            <p>
-              More projects are on the way. I add new work here as it ships.
-            </p>
-            <a
-              href="https://github.com/francisnaga"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-link"
-            >
-              Peek at GitHub in the meantime <span aria-hidden="true">↗</span>
-            </a>
-          </div>
         </section>
+
+        <Drawings items={DRAWINGS} />
 
         {/* About */}
         <section id="about" className="section container" aria-labelledby="about-title">
           <header className="section-head" data-reveal>
-            <h2 id="about-title" className="section-title">A bit about me</h2>
+            <h2 id="about-title" className="section-title">About</h2>
           </header>
 
           <div className="about-grid">
             <div className="about-copy" data-reveal>
               <p>
-                I&rsquo;m a Marine Engineering student at Nigeria Maritime University and a software
-                developer certified in Web Development and Python by NIIT. I work across product
-                design and software engineering, mostly building for the web and Android.
+                I study Marine Engineering at Nigeria Maritime University and build software
+                alongside it. I like knowing how a thing works before deciding how it should look.
               </p>
-              <p>
-                Most of my work starts with a practical problem: helping students study, making
-                campus services easier to find, or reducing repetitive work. Projects include
-                exam-prep course packs with{' '}
-                <a
-                  href="https://study.francisnaga.site"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-link"
-                >
-                  Notes
-                </a>{' '}
-                and legal document transcription with{' '}
-                <a
-                  href="https://play.google.com/store/apps/details?id=com.inkto.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-link"
-                >
-                  Inkto
-                </a>{' '}
-                to campus commerce with{' '}
-                <a
-                  href="https://jetty.francisnaga.site"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-link"
-                >
-                  Jetty
-                </a>{' '}
-                and predictive plant reliability with{' '}
-                <a
-                  href="https://github.com/francisnaga/CemGuard"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-link"
-                >
-                  CemGuard
-                </a>
-                .
-              </p>
-              <p>
-                I care about useful details: a clear interface, sensible trade-offs, and software
-                that keeps working when conditions aren&rsquo;t ideal.
-              </p>
+              <p>I&rsquo;m CTO (Product &amp; Frontend) at Builditt Limited. Away from the screen, I draw.</p>
             </div>
 
             <aside className="about-side" data-reveal>
@@ -506,7 +433,7 @@ export default function App() {
                 ))}
               </dl>
 
-              <h3 className="side-title">Core Stack & Tooling</h3>
+              <h3 className="side-title">Tools I use</h3>
               <dl className="tools-list">
                 {STACK_GROUPS.map((group) => (
                   <div key={group.domain} className="tools-row">
@@ -530,93 +457,14 @@ export default function App() {
           </div>
         </section>
 
-        {/* Builditt */}
-        <section id="builditt" className="section container" aria-labelledby="builditt-title">
-          <header className="section-head" data-reveal>
-            <h2 id="builditt-title" className="section-title">Builditt Limited</h2>
-            <p className="section-note">Where I work as CTO.</p>
-          </header>
-
-          <div className="builditt-grid">
-            <div className="builditt-copy" data-reveal>
-              <p className="builditt-tagline">{BUILDITT.tagline}</p>
-              <p className="builditt-summary">{BUILDITT.summary}</p>
-
-              <ul className="builditt-services" aria-label="Builditt Limited services">
-                {BUILDITT.services.map((service) => (
-                  <li key={service.title}>
-                    <h3 className="builditt-service-title">{service.title}</h3>
-                    <p className="builditt-service-desc">{service.desc}</p>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="builditt-actions">
-                <a href={buildittLink()} target="_blank" rel="noopener noreferrer" className="btn btn-solid">
-                  Start a project
-                  <span aria-hidden="true">↗</span>
-                </a>
-                <a href={telLink()} className="btn btn-ghost">
-                  Call {PHONE_DISPLAY}
-                </a>
-              </div>
-            </div>
-
-            <figure className="builditt-cards" data-reveal>
-              {BUILDITT.cards.map((card) => (
-                <img
-                  key={card.src}
-                  className="builditt-card"
-                  src={card.src}
-                  srcSet={`${card.src640} 640w, ${card.src} 1050w`}
-                  sizes="(max-width: 860px) 92vw, 520px"
-                  alt={card.alt}
-                  width="1050"
-                  height="600"
-                  loading="lazy"
-                  decoding="async"
-                />
-              ))}
-              <figcaption className="sr-only">Builditt Limited business card, front and back.</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        {/* Capabilities / Delivery */}
-        <section id="capabilities" className="section capabilities container" aria-labelledby="capabilities-title">
-          <header className="section-head" data-reveal>
-            <h2 id="capabilities-title" className="section-title">What I work across</h2>
-            <p className="section-sub">
-              From understanding the problem to designing the interface and building the software.
-            </p>
-          </header>
-
-          <div className="capabilities-grid">
-            {CAPABILITIES.map((cap) => (
-              <article key={cap.num} className="capability-card" data-reveal>
-                <div className="capability-head">
-                  <span className="capability-num">{cap.num}</span>
-                  <h3 className="capability-title">{cap.title}</h3>
-                </div>
-                <p className="capability-desc">{cap.desc}</p>
-                <ul className="capability-tags" aria-label="Key Deliverables">
-                  {cap.tags.map((tag) => (
-                    <li key={tag} className="capability-tag">{tag}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
-
         {/* Contact */}
         <section id="contact" className="section contact container" aria-labelledby="contact-title">
           <h2 id="contact-title" className="contact-title" data-reveal>
-            Working on something?
-            <span className="hero-title-muted">Let&rsquo;s talk.</span>
+            Have a problem worth solving?
+            <span className="hero-title-muted">Write to me.</span>
           </h2>
           <p className="contact-lead" data-reveal>
-            Share the problem, the idea, or the work you need done. I read every message.
+            I&rsquo;m open to junior, freelance and contract work.
           </p>
 
           <div className="contact-email" data-reveal>
@@ -660,9 +508,9 @@ export default function App() {
 
       <footer className="site-footer container">
         <div className="footer-left">
-          <span suppressHydrationWarning>&copy; {CURRENT_YEAR} Naga · CTO, Builditt Limited</span>
+          <span suppressHydrationWarning>&copy; {CURRENT_YEAR} Naga</span>
           <span className="footer-hotkeys" aria-hidden="true">
-            Shortcuts: <kbd>{shortcutLabel}</kbd> menu · <kbd>T</kbd> theme · <kbd>W</kbd> work · <kbd>R</kbd> resume · <kbd>C</kbd> contact
+            Shortcuts: <kbd>{shortcutLabel}</kbd> menu · <kbd>T</kbd> theme · <kbd>W</kbd> work · {DRAWINGS.length > 0 && <><kbd>D</kbd> drawings · </>}<kbd>R</kbd> resume · <kbd>C</kbd> contact
           </span>
         </div>
         <button type="button" className="text-link footer-top" onClick={scrollToTop}>
