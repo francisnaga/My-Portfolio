@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Logo from './components/Logo';
 import IPhone from './components/IPhone';
 import InktoWordmark from './components/InktoWordmark';
@@ -13,6 +13,9 @@ import { FEATURED_PROJECTS, OTHER_PROJECTS } from './data/projects';
 import { DRAWINGS } from './data/drawings';
 import Drawings from './components/Drawings';
 import { whatsappLink, EMAIL } from './lib/contact';
+import Story from './components/Story';
+import TryIt from './components/TryIt';
+import Pencil from './components/Pencil';
 
 const NAV = [
   { id: 'work', label: 'Work' },
@@ -150,6 +153,8 @@ function ProjectFeature({ project, index }) {
           <p>{project.decision.detail}</p>
         </div>
 
+        <TryIt projectId={project.id} />
+
         <p className="project-stack">{project.stack.join('  ·  ')}</p>
 
         <div className="project-links">
@@ -195,6 +200,13 @@ export default function App() {
   const { theme, toggleTheme } = useTheme();
   const [isNavOpen, setIsNavOpen] = useState(false);
   const [showMore, setShowMore] = useState(false);
+  const [isPencil, setIsPencil] = useState(false);
+  const [hasPencil, setHasPencil] = useState(false);
+  const takePencil = useCallback(() => {
+    setHasPencil(true);
+    setIsPencil(true);
+  }, []);
+  const putPencilDown = useCallback(() => setIsPencil(false), []);
   const burgerRef = useRef(null);
   const progressRef = useRef(null);
   const { active, showTop } = useScrollState(progressRef);
@@ -206,7 +218,7 @@ export default function App() {
     shortcutLabel,
     handleToggleTheme,
     copyEmail,
-  } = usePortfolioChrome({ theme, toggleTheme });
+  } = usePortfolioChrome({ theme, toggleTheme, onPencil: takePencil });
   useReveal();
 
   useEffect(() => {
@@ -310,8 +322,14 @@ export default function App() {
         {/* Hero */}
         <section id="top" className="hero container" aria-label="Introduction">
           <h1 className="hero-title" data-reveal>
-            I&rsquo;m Naga.
-            <span className="hero-title-muted">I build software for real-world problems.</span>
+            I&rsquo;m{' '}
+            <span className="hero-name">
+              Naga.
+              <svg className="hero-scribble" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true">
+                <path pathLength="1" d="M3 9 C52 3 118 3 196 6 C150 7 108 9 76 12" />
+              </svg>
+            </span>
+            <span className="hero-title-muted">I build software for <span className="nowrap">real-world</span> problems.</span>
           </h1>
 
           <p className="hero-lead" data-reveal>
@@ -326,6 +344,9 @@ export default function App() {
             <a href="#contact" className="btn btn-ghost">
               Say hello
             </a>
+            <button type="button" className="pencil-btn" onClick={takePencil}>
+              Pick up the pencil
+            </button>
           </div>
         </section>
 
@@ -407,22 +428,17 @@ export default function App() {
 
         <Drawings items={DRAWINGS} />
 
-        {/* About */}
+        {/* Story */}
         <section id="about" className="section container" aria-labelledby="about-title">
-          <header className="section-head" data-reveal>
-            <h2 id="about-title" className="section-title">About</h2>
+          <header className="section-head">
+            <h2 id="about-title" className="section-title">The story so far</h2>
+            <p className="section-note">Five pages. The rest is still being drawn.</p>
           </header>
 
-          <div className="about-grid">
-            <div className="about-copy" data-reveal>
-              <p>
-                I study Marine Engineering at Nigeria Maritime University and build software
-                alongside it. I like knowing how a thing works before deciding how it should look.
-              </p>
-              <p>I&rsquo;m CTO (Product &amp; Frontend) at Builditt Limited. Away from the screen, I draw.</p>
-            </div>
+          <Story />
 
-            <aside className="about-side" data-reveal>
+          <div className="story-after">
+            <div>
               <h3 className="side-title">Right now</h3>
               <dl className="now-list">
                 {NOW.map((row) => (
@@ -432,7 +448,8 @@ export default function App() {
                   </div>
                 ))}
               </dl>
-
+            </div>
+            <div>
               <h3 className="side-title">Tools I use</h3>
               <dl className="tools-list">
                 {STACK_GROUPS.map((group) => (
@@ -453,7 +470,7 @@ export default function App() {
                   View full resume <span aria-hidden="true">↗</span>
                 </a>
               </div>
-            </aside>
+            </div>
           </div>
         </section>
 
@@ -510,7 +527,7 @@ export default function App() {
         <div className="footer-left">
           <span suppressHydrationWarning>&copy; {CURRENT_YEAR} Naga</span>
           <span className="footer-hotkeys" aria-hidden="true">
-            Shortcuts: <kbd>{shortcutLabel}</kbd> menu · <kbd>T</kbd> theme · <kbd>W</kbd> work · {DRAWINGS.length > 0 && <><kbd>D</kbd> drawings · </>}<kbd>R</kbd> resume · <kbd>C</kbd> contact
+            Shortcuts: <kbd>{shortcutLabel}</kbd> menu · <kbd>T</kbd> theme · <kbd>W</kbd> work · {DRAWINGS.length > 0 && <><kbd>D</kbd> drawings · </>}<kbd>R</kbd> resume · <kbd>C</kbd> contact · <kbd>P</kbd> pencil
           </span>
         </div>
         <button type="button" className="text-link footer-top" onClick={scrollToTop}>
@@ -536,7 +553,10 @@ export default function App() {
         theme={theme}
         onToggleTheme={handleToggleTheme}
         onCopyEmail={copyEmail}
+        onPencil={takePencil}
       />
+
+      {hasPencil && <Pencil active={isPencil} onPutDown={putPencilDown} theme={theme} />}
 
       <Toast message={toast} />
     </>
