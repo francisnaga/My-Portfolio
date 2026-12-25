@@ -89,7 +89,7 @@ function Propeller() {
       <path d="M300 311 L312 311 M306 305 L306 317 M328 311 L340 311" {...stroke(2.8, 'soft')} />
       <path d="M228 194 C262 226 238 292 289 312" {...stroke(3, 'biro')} />
       <text x="34" y="38" className="print">from a dead fan</text>
-      <text x="272" y="284" className="print">not my battery</text>
+      <text x="292" y="284" className="print">not my battery</text>
     </>
   );
 }
