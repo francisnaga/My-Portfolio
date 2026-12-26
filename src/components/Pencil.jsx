@@ -4,9 +4,10 @@ import { useCallback, useEffect, useRef } from 'react';
  * A pencil for the whole page. Strokes are stored relative to the page (x from its centre),
  * so they stay put while scrolling and survive a window resize.
  */
-export default function Pencil({ active, onPutDown, theme }) {
+export default function Pencil({ active, onPutDown, theme, page }) {
   const canvasRef = useRef(null);
-  const strokes = useRef([]);
+  const sheets = useRef({});
+  const pageRef = useRef(page);
   const current = useRef(null);
   const frame = useRef(0);
 
@@ -31,7 +32,7 @@ export default function Pencil({ active, onPutDown, theme }) {
     ctx.lineJoin = 'round';
     const dx = width / 2 - window.scrollX;
     const dy = -window.scrollY;
-    strokes.current.forEach((points) => {
+    (sheets.current[pageRef.current] || []).forEach((points) => {
       // Two thin, slightly offset passes read more like graphite than one flat line.
       [
         { offset: 0, alpha: 0.85, size: 1.5 },
@@ -66,8 +67,9 @@ export default function Pencil({ active, onPutDown, theme }) {
   }, [schedule]);
 
   useEffect(() => {
+    pageRef.current = page;
     schedule();
-  }, [theme, active, schedule]);
+  }, [theme, active, page, schedule]);
 
   useEffect(() => {
     if (!active) return undefined;
@@ -87,7 +89,7 @@ export default function Pencil({ active, onPutDown, theme }) {
     if (e.button !== 0) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     current.current = [point(e)];
-    strokes.current.push(current.current);
+    (sheets.current[page] ||= []).push(current.current);
     schedule();
   };
   const move = (e) => {
@@ -99,7 +101,7 @@ export default function Pencil({ active, onPutDown, theme }) {
     current.current = null;
   };
   const rubOut = () => {
-    strokes.current = [];
+    sheets.current[page] = [];
     schedule();
   };
 
