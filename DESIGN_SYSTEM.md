@@ -86,3 +86,9 @@ Each featured project has a small "try the decision" illustration (`TryIt.jsx`),
 - **Build:** `npm run build` (includes pre-render). Output in `dist/`.
 - **Deploy:** GitHub to Vercel (`vercel.json`: security headers, long cache for `/assets`, SPA rewrite).
 - **Security rule:** the repo must contain no obfuscated or minified code in config files, no `.vscode` auto-run tasks, and no lifecycle scripts. Review any change to `package.json` scripts, `vite.config.js` and `postcss.config.*`.
+
+## Views (`src/lib/views.js`, `src/views.css`)
+
+The home page shows one view at a time: home (four things to open), `#work` (one project at a time), `#about` (the story, one page at a time), `#drawings` (rub to reveal) and `#contact`. Without JavaScript, in print, or via "Read it all on one page", everything is a single ordinary page. Add new sections with `data-view` and an entry in `VIEWS`.
+
+Drawings live in `public/drawings/` and `src/data/drawings.js`. Publish only Francis's own work, with image metadata stripped.

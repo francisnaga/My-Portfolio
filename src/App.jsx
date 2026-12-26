@@ -14,13 +14,15 @@ import { DRAWINGS } from './data/drawings';
 import Drawings from './components/Drawings';
 import { whatsappLink, EMAIL } from './lib/contact';
 import Story from './components/Story';
+import Doors from './components/Doors';
+import { useViews } from './lib/views';
 import TryIt from './components/TryIt';
 import Pencil from './components/Pencil';
 
 const NAV = [
   { id: 'work', label: 'Work' },
+  { id: 'about', label: 'Story', view: 'story' },
   ...(DRAWINGS.length ? [{ id: 'drawings', label: 'Drawings' }] : []),
-  { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -51,33 +53,8 @@ const STACK_GROUPS = [
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-/** Adds `is-visible` to [data-reveal] elements as they scroll into view. */
-function useReveal() {
-  useEffect(() => {
-    const items = document.querySelectorAll('[data-reveal]');
-    if (!('IntersectionObserver' in window)) {
-      items.forEach((el) => el.classList.add('is-visible'));
-      return undefined;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: '0px 0px -10% 0px', threshold: 0.12 }
-    );
-    items.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-}
-
-/** Tracks active section, shows "back to top", and drives the scroll bar only if native CSS scroll-timeline is unsupported. */
+/** Shows "back to top" and drives the scroll bar if native CSS scroll-timeline is unsupported. */
 function useScrollState(progressRef) {
-  const [active, setActive] = useState('');
   const [showTop, setShowTop] = useState(false);
   const ticking = useRef(false);
 
@@ -86,23 +63,12 @@ function useScrollState(progressRef) {
     const useNativeScrollTimeline = window.CSS?.supports?.('animation-timeline', 'scroll()');
 
     const update = () => {
-      const doc = document.documentElement;
       const y = window.scrollY;
-
       if (!useNativeScrollTimeline && progressRef.current) {
-        const max = doc.scrollHeight - window.innerHeight;
-        const ratio = max > 0 ? Math.min(1, y / max) : 0;
-        progressRef.current.style.transform = `scaleX(${ratio})`;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
       }
-
       setShowTop(y > window.innerHeight * 0.9);
-
-      let current = '';
-      NAV.forEach(({ id }) => {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) current = id;
-      });
-      setActive(current);
       ticking.current = false;
     };
 
@@ -123,13 +89,13 @@ function useScrollState(progressRef) {
     };
   }, [progressRef]);
 
-  return { active, showTop };
+  return { showTop };
 }
 
-function ProjectFeature({ project, index }) {
+function ProjectFeature({ project, index, picked }) {
   const [first, second] = project.screens || [];
   return (
-    <article className="project" data-reveal>
+    <article className={`project${picked ? ' is-picked' : ''}`}>
       <div className="project-copy">
         <div className="project-meta">
           <span className="project-index">{String(index + 1).padStart(2, '0')}</span>
@@ -209,7 +175,10 @@ export default function App() {
   const putPencilDown = useCallback(() => setIsPencil(false), []);
   const burgerRef = useRef(null);
   const progressRef = useRef(null);
-  const { active, showTop } = useScrollState(progressRef);
+  const { showTop } = useScrollState(progressRef);
+  const { view, paged, onePage, setOnePage } = useViews();
+  const [picked, setPicked] = useState(FEATURED_PROJECTS[0].id);
+  const shown = (name) => (view === name ? ' is-view' : '');
   const {
     isCmdOpen,
     setIsCmdOpen,
@@ -219,7 +188,6 @@ export default function App() {
     handleToggleTheme,
     copyEmail,
   } = usePortfolioChrome({ theme, toggleTheme, onPencil: takePencil });
-  useReveal();
 
   useEffect(() => {
     if (!isNavOpen) return undefined;
@@ -237,7 +205,14 @@ export default function App() {
 
   return (
     <>
-      <a href="#main" className="skip-link">
+      <a
+        href="#main"
+        className="skip-link"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById('main')?.focus();
+        }}
+      >
         Skip to content
       </a>
 
@@ -256,12 +231,12 @@ export default function App() {
 
           <div className="header-right">
             <nav className="nav-links" aria-label="Primary">
-              {NAV.map(({ id, label }) => (
+              {NAV.map(({ id, label, view: name = id }) => (
                 <a
                   key={id}
                   href={`#${id}`}
-                  className={`nav-link${active === id ? ' is-active' : ''}`}
-                  aria-current={active === id ? 'true' : undefined}
+                  className={`nav-link${paged && view === name ? ' is-active' : ''}`}
+                  aria-current={paged && view === name ? 'page' : undefined}
                 >
                   {label}
                 </a>
@@ -320,8 +295,8 @@ export default function App() {
 
       <main id="main" tabIndex={-1}>
         {/* Hero */}
-        <section id="top" className="hero container" aria-label="Introduction">
-          <h1 className="hero-title" data-reveal>
+        <section id="top" data-view="home" className={`hero container${shown('home')}`} aria-label="Introduction">
+          <h1 className="hero-title">
             I&rsquo;m{' '}
             <span className="hero-name">
               Naga.
@@ -332,33 +307,47 @@ export default function App() {
             <span className="hero-title-muted">I build software for <span className="nowrap">real-world</span> problems.</span>
           </h1>
 
-          <p className="hero-lead" data-reveal>
+          <p className="hero-lead">
             Course notes, tools for legal documents, a plant reliability prototype. I also draw.
           </p>
 
-          <div className="hero-actions" data-reveal>
-            <a href="#work" className="btn btn-solid">
-              See my work
-              <span aria-hidden="true">↓</span>
-            </a>
-            <a href="#contact" className="btn btn-ghost">
-              Say hello
-            </a>
+          <div className="hero-actions">
             <button type="button" className="pencil-btn" onClick={takePencil}>
               Pick up the pencil
             </button>
+            <button type="button" className="pencil-btn" onClick={() => setOnePage((v) => !v)}>
+              {onePage ? 'Back to the sketchbook' : 'Read it all on one page'}
+            </button>
           </div>
+
+          <Doors />
         </section>
 
         {/* Work */}
-        <section id="work" className="section container" aria-labelledby="work-title">
+        <section id="work" data-view="work" className={`section container${shown('work')}`} aria-labelledby="work-title">
           <header className="section-head" data-reveal>
             <h2 id="work-title" className="section-title">Selected work</h2>
             <p className="section-note">Problems I picked, and what I built for them.</p>
           </header>
 
+          {paged && (
+            <div className="picker" role="group" aria-label="Choose a project">
+              {FEATURED_PROJECTS.map((project) => (
+                <button
+                  key={project.id}
+                  type="button"
+                  className="picker-tab"
+                  aria-pressed={picked === project.id}
+                  onClick={() => setPicked(project.id)}
+                >
+                  {project.name}
+                </button>
+              ))}
+            </div>
+          )}
+
           {FEATURED_PROJECTS.map((project, i) => (
-            <ProjectFeature key={project.id} project={project} index={i} />
+            <ProjectFeature key={project.id} project={project} index={i} picked={picked === project.id} />
           ))}
 
           <div className="see-more-wrap" data-reveal>
@@ -426,16 +415,16 @@ export default function App() {
 
         </section>
 
-        <Drawings items={DRAWINGS} />
+        <Drawings items={DRAWINGS} paged={paged} theme={theme} className={shown('drawings')} />
 
         {/* Story */}
-        <section id="about" className="section container" aria-labelledby="about-title">
+        <section id="about" data-view="story" className={`section container${shown('story')}`} aria-labelledby="about-title">
           <header className="section-head">
             <h2 id="about-title" className="section-title">The story so far</h2>
             <p className="section-note">Seven pages. The rest is still being drawn.</p>
           </header>
 
-          <Story />
+          <Story paged={paged} open={view === 'story'} />
 
           <div className="story-after">
             <div>
@@ -475,7 +464,7 @@ export default function App() {
         </section>
 
         {/* Contact */}
-        <section id="contact" className="section contact container" aria-labelledby="contact-title">
+        <section id="contact" data-view="contact" className={`section contact container${shown('contact')}`} aria-labelledby="contact-title">
           <h2 id="contact-title" className="contact-title" data-reveal>
             Have a problem worth solving?
             <span className="hero-title-muted">Write to me.</span>
@@ -556,7 +545,7 @@ export default function App() {
         onPencil={takePencil}
       />
 
-      {hasPencil && <Pencil active={isPencil} onPutDown={putPencilDown} theme={theme} />}
+      {hasPencil && <Pencil active={isPencil} onPutDown={putPencilDown} theme={theme} page={paged ? view : 'all'} />}
 
       <Toast message={toast} />
     </>
