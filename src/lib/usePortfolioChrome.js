@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef, useSyncExternalStore } from 'react';
 import { EMAIL } from './contact';
+import { openSection } from './views';
 
 const subscribeNoop = () => () => {};
 const getClientShortcut = () =>
@@ -54,7 +55,7 @@ export function usePortfolioChrome({ theme, toggleTheme, isProjectPage = false, 
         return;
       }
 
-      if (isCmdOpen) return;
+      if (isCmdOpen || document.querySelector('dialog[open]')) return;
 
       const tag = document.activeElement?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || document.activeElement?.isContentEditable) {
@@ -73,16 +74,16 @@ export function usePortfolioChrome({ theme, toggleTheme, isProjectPage = false, 
         e.preventDefault();
         window.open('/resume.pdf', '_blank', 'noopener,noreferrer');
       } else if (!isProjectPage && key === 'w') {
-        document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+        openSection('work');
       } else if (!isProjectPage && key === 'd') {
-        document.getElementById('drawings')?.scrollIntoView({ behavior: 'smooth' });
+        openSection('drawings');
       } else if (!isProjectPage && key === 'a') {
-        document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+        openSection('about');
       } else if (key === 'p' && onPencil) {
         e.preventDefault();
         onPencil();
       } else if (!isProjectPage && key === 'c') {
-        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+        openSection('contact');
       }
     };
 

@@ -1,0 +1,379 @@
+/* ==========================================================================
+   One view at a time. `html.views` is set only when JavaScript is running and
+   the visitor hasn't asked for the one-page layout.
+   ========================================================================== */
+html.views {
+  scroll-behavior: auto;
+}
+
+html.views [data-view]:not(.is-view) {
+  display: none;
+}
+
+html.views main {
+  min-height: calc(100vh - var(--header-h) - 6rem);
+}
+
+html.views .section {
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+  padding-bottom: 3rem;
+}
+
+html.views .section-head {
+  margin-bottom: 2rem;
+}
+
+/* The new view opens as a circle from the thing that was clicked. */
+html.revealing::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.revealing::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: open-view 0.65s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+
+@keyframes open-view {
+  from {
+    clip-path: circle(0 at var(--ox) var(--oy));
+  }
+  to {
+    clip-path: circle(160% at var(--ox) var(--oy));
+  }
+}
+
+/* ---------- Home: the desk ---------- */
+html.views .hero {
+  padding-top: clamp(2.5rem, 7vh, 5rem);
+  padding-bottom: 3rem;
+}
+
+html.views .hero-title {
+  max-width: 24ch;
+  font-size: clamp(2.6rem, 5vw, 4rem);
+}
+
+html.views .hero-lead {
+  margin-top: 1.25rem;
+}
+
+.hero-actions {
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.doors {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.25rem;
+}
+
+html:not(.views) .doors {
+  display: none;
+}
+
+.door {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px 14px 14px 6px;
+  background: var(--paper);
+  transition: border-color 0.2s ease, transform 0.25s var(--ease);
+}
+
+.door:hover,
+.door:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+.door-peek {
+  position: relative;
+  display: block;
+  height: 9rem;
+  overflow: hidden;
+  margin-bottom: 0.6rem;
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+.door-peek img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.door-paper .sketch {
+  width: 100%;
+  height: 100%;
+}
+
+.door-phone {
+  padding: 0.75rem 22% 0;
+}
+
+.door-phone img {
+  border-radius: 12px 12px 0 0;
+  transition: transform 0.35s var(--ease);
+}
+
+.door:hover .door-phone img {
+  transform: translateY(-8px);
+}
+
+/* Shading that pulls back to show a bit more of the drawing. */
+.door-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(-45deg, var(--paper) 0 5px, color-mix(in srgb, var(--graphite) 30%, var(--paper)) 5px 6px);
+  clip-path: polygon(48% 0, 100% 0, 100% 100%, 22% 100%);
+  transition: clip-path 0.45s var(--ease);
+}
+
+.door:hover .door-art::after,
+.door:focus-visible .door-art::after {
+  clip-path: polygon(90% 0, 100% 0, 100% 100%, 70% 100%);
+}
+
+.door-letter {
+  display: grid;
+  place-items: center;
+}
+
+.door-letter svg {
+  width: 70%;
+  stroke: var(--graphite);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.door-flap {
+  stroke: var(--accent);
+}
+
+.door-title {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  font-size: 1.1rem;
+}
+
+.door-note {
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--faint);
+}
+
+@media (max-width: 760px) {
+  .doors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-top: 1.75rem;
+  }
+
+  .door-peek {
+    height: 4.75rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .door {
+    padding-bottom: 0.7rem;
+  }
+
+  .door-note {
+    display: none;
+  }
+
+  html.views .hero {
+    padding-top: 1.75rem;
+  }
+}
+
+/* ---------- Work: one project at a time ---------- */
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.picker-tab {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.picker-tab:hover {
+  border-color: var(--accent);
+}
+
+.picker-tab[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+html.views #work .project:not(.is-picked) {
+  display: none;
+}
+
+html.views #work .project {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+  align-items: start;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.views #work .project.is-picked {
+    animation: wipe 0.55s cubic-bezier(0.6, 0, 0.2, 1) both;
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(-10% -10% -10% 0);
+  }
+}
+
+/* ---------- Drawings ---------- */
+.drawings-row {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: flex-start;
+}
+
+.drawings-row .drawing {
+  flex: var(--ratio) 1 0;
+  min-width: 0;
+  margin: 0;
+}
+
+.drawing-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.drawing-frame img {
+  display: block;
+}
+
+.drawing-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.drawing-frame.is-revealed .drawing-cover {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.drawings-row figcaption {
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.drawing-btn {
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.lightbox {
+  margin: auto;
+  padding: 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--bg-raised);
+  color: var(--fg);
+  max-width: calc(100% - 1.5rem);
+  text-align: center;
+}
+
+.lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.lightbox img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 78vh;
+  margin: 0 auto 0.75rem;
+}
+
+@media (max-width: 700px) {
+  .drawings-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .drawings-row .drawing {
+    flex: none;
+    max-width: 24rem;
+  }
+}
+
+html.views .contact {
+  padding-top: clamp(4rem, 12vh, 8rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door,
+  .door:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  html.views [data-view]:not(.is-view),
+  html.views #work .project:not(.is-picked) {
+    display: block;
+  }
+
+  .doors,
+  .picker,
+  .drawing-cover,
+  .drawing-btn {
+    display: none !important;
+  }
+}
+
+/* Phones: keep the whole page of the story, and its controls, on one screen. */
+@media (max-width: 860px) {
+  html.views #about {
+    padding-top: 1.25rem;
+  }
+
+  html.views #about .section-head {
+    margin-bottom: 1rem;
+  }
+
+  html.views #about .section-note {
+    display: none;
+  }
+
+  .story.is-book .chapter-paper {
+    max-width: min(100%, 36vh);
+    margin-inline: auto;
+    margin-bottom: 1rem;
+  }
+}

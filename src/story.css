@@ -89,18 +89,6 @@
 }
 
 /* ---------- Story ---------- */
-.story {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(2rem, 6vw, 5rem);
-  align-items: start;
-}
-
-.story-stage {
-  position: sticky;
-  top: calc(var(--header-h) + 8vh);
-}
-
 .paper {
   position: relative;
   aspect-ratio: 10 / 9;
@@ -182,25 +170,20 @@
   font-size: 12px;
 }
 
-.story.is-live .sketch:not(.is-drawn) .ink {
-  stroke-dashoffset: 1.02;
+@media (prefers-reduced-motion: no-preference) {
+  .story.is-book .sketch.is-drawn .ink {
+    animation: draw-in 0.8s cubic-bezier(0.5, 0, 0.3, 1) calc(var(--d) * 0.7) backwards;
+  }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .story.is-live .sketch.is-drawn .ink {
-    transition: stroke-dashoffset 0.9s cubic-bezier(0.5, 0, 0.3, 1) var(--d);
+@keyframes draw-in {
+  from {
+    stroke-dashoffset: 1.02;
   }
 }
 
 .story-chapters {
   list-style: none;
-}
-
-.chapter {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 56vh;
 }
 
 .chapter h3 {
@@ -217,47 +200,172 @@
   line-height: 1.75;
 }
 
+/* One-page layout: every page, one under the other. */
+.chapter + .chapter {
+  margin-top: 3.5rem;
+}
+
 .chapter-paper {
+  width: 100%;
+  max-width: 28rem;
+  margin-bottom: 1.5rem;
+}
+
+.story-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6% 6% 6% 12%;
+}
+
+.paper .story-photo {
+  position: absolute;
+  inset: 0;
+}
+
+/* Book layout: one spread at a time. */
+.story.is-book {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-areas:
+    'stage text'
+    'stage controls';
+  grid-template-rows: 1fr auto;
+  column-gap: clamp(2rem, 6vw, 5rem);
+  touch-action: pan-y;
+}
+
+.story.is-book .story-stage {
+  grid-area: stage;
+  max-width: min(100%, 68vh);
+}
+
+.story.is-book .story-chapters {
+  grid-area: text;
+  align-self: center;
+}
+
+.story.is-book .chapter {
+  margin: 0;
+}
+
+.story.is-book .chapter:not(.is-current),
+.story.is-book .chapter-paper {
   display: none;
 }
 
-@media (min-width: 861px) {
-  .chapter h3,
-  .chapter p {
-    opacity: 0.6;
-    transition: opacity 0.25s ease;
+@media (prefers-reduced-motion: no-preference) {
+  .story.is-book .chapter.is-current h3 {
+    animation: line-up 0.45s var(--ease) both;
   }
 
-  .story:not(.is-live) .chapter h3,
-  .story:not(.is-live) .chapter p,
-  .chapter.is-current h3,
-  .chapter.is-current p {
-    opacity: 1;
+  .story.is-book .chapter.is-current p {
+    animation: line-up 0.45s var(--ease) 0.12s both;
   }
 }
 
+@keyframes line-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.story-controls {
+  grid-area: controls;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.story-controls .btn:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.story-dots {
+  display: flex;
+}
+
+.story-dot {
+  width: 24px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+
+.story-dot::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.story-dot[aria-current]::after {
+  background: var(--accent);
+  transform: scale(1.4);
+}
+
+.story-count {
+  flex-basis: 100%;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--faint);
+}
+
 @media (max-width: 860px) {
-  .story {
+  .story.is-book {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'text'
+      'controls';
+    row-gap: 1.5rem;
   }
 
-  .story-stage {
+  .story.is-book .story-stage {
     display: none;
   }
 
-  .chapter {
-    min-height: 0;
-  }
-
-  .chapter + .chapter {
-    margin-top: 4rem;
-  }
-
-  .chapter-paper {
+  .story.is-book .chapter-paper {
     display: block;
-    width: 100%;
-    max-width: 30rem;
-    margin-bottom: 1.5rem;
+  }
+
+  .story.is-book .story-chapters {
+    min-height: 30rem;
+    align-self: start;
+  }
+
+  .story.is-book {
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+
+  /* The controls stay within thumb reach while the page is read. */
+  .story.is-book .story-controls {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    padding: 0.25rem 0 max(0.75rem, env(safe-area-inset-bottom, 0px));
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+  }
+
+  .story.is-book .story-count {
+    text-align: center;
+  }
+
+  .story.is-book .story-dots {
+    order: -1;
+    flex-basis: 100%;
+    justify-content: center;
+  }
+
+  .story.is-book .story-controls .btn {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 0.75rem;
+    white-space: nowrap;
   }
 }
 
@@ -555,6 +663,7 @@
 
 @media print {
   .story-stage,
+  .story-controls,
   .tryit,
   .pencil-canvas,
   .pencil-bar,

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react'
 import { FEATURED_PROJECTS } from '../data/projects';
 import { projectPath } from '../routes';
 import { EMAIL } from '../lib/contact';
+import { openSection } from '../lib/views';
 import { DRAWINGS } from '../data/drawings';
 
 let cachedDisplayTransitionSupport;
@@ -59,7 +60,7 @@ export default function CommandMenu({
     const sectionItems = [
       { id: 'sec-work', label: 'Selected work', hash: '#work', hint: 'W' },
       ...(DRAWINGS.length ? [{ id: 'sec-drawings', label: 'Drawings', hash: '#drawings', hint: 'D' }] : []),
-      { id: 'sec-about', label: 'About', hash: '#about', hint: 'A' },
+      { id: 'sec-about', label: 'Story', hash: '#about', hint: 'A' },
       { id: 'sec-contact', label: 'Contact', hash: '#contact', hint: 'C' },
     ].map((sec) => ({
       id: sec.id,
@@ -72,7 +73,7 @@ export default function CommandMenu({
         if (isProjectPage) {
           window.location.href = `/${sec.hash}`;
         } else {
-          document.getElementById(sec.hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+          openSection(sec.hash.slice(1));
         }
       },
     }));
