@@ -8,7 +8,7 @@ const getClientShortcut = () =>
 const getServerShortcut = () => 'Ctrl K';
 
 /** Shared chrome state: Cmd/Ctrl+K palette, keyboard shortcuts, clipboard copy, and live toast. */
-export function usePortfolioChrome({ theme, toggleTheme, isProjectPage = false, onPencil }) {
+export function usePortfolioChrome({ toggleTheme, isProjectPage = false, onPencil }) {
   const [isCmdOpen, setIsCmdOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [toast, setToast] = useState('');
@@ -22,11 +22,7 @@ export function usePortfolioChrome({ theme, toggleTheme, isProjectPage = false, 
     toastTimerRef.current = setTimeout(() => setToast(''), 2200);
   }, []);
 
-  const handleToggleTheme = useCallback(() => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    toggleTheme();
-    showToast(`Switched to ${next} theme`);
-  }, [theme, toggleTheme, showToast]);
+  const handleToggleTheme = toggleTheme;
 
   const copyEmail = useCallback(async () => {
     try {
