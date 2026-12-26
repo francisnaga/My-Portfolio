@@ -15,8 +15,8 @@ function subscribe(onChange) {
 }
 const subscribeNoop = () => () => {};
 
-/** Switch view, with a circle that opens from wherever the visitor clicked. */
-function go(hash, origin) {
+/** Switch view, turning to it like a page. */
+function go(hash) {
   const target = hash === '#top' ? '' : hash;
   if (target === window.location.hash) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -35,10 +35,8 @@ function go(hash, origin) {
     return;
   }
   const root = document.documentElement;
-  root.style.setProperty('--ox', `${origin?.x ?? window.innerWidth / 2}px`);
-  root.style.setProperty('--oy', `${origin?.y ?? window.innerHeight / 3}px`);
-  root.classList.add('revealing');
-  document.startViewTransition(apply).finished.finally(() => root.classList.remove('revealing'));
+  root.classList.add('turning');
+  document.startViewTransition(apply).finished.finally(() => root.classList.remove('turning'));
 }
 
 /** For shortcuts and the command menu: open the view, or scroll to it on the one-page layout. */
@@ -75,8 +73,7 @@ export function useViews() {
       const href = link?.getAttribute('href');
       if (!link || !(href in VIEWS)) return;
       e.preventDefault();
-      const box = link.getBoundingClientRect();
-      go(href, { x: e.clientX || box.left + box.width / 2, y: e.clientY || box.top + box.height / 2 });
+      go(href);
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);

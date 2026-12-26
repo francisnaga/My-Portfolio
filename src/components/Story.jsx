@@ -1,160 +1,138 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import StoryDrawing from './StoryDrawings';
+import { OldSheet, Player, SketchPad } from './Toys';
+import Walk from './Walk';
 
 const CHAPTERS = [
   {
     id: 'house',
     title: 'Primary 2',
-    body: 'The first drawings I remember making: Ben 10, and the house we were living in. Cartoon characters followed. That\u2019s how drawing started.',
-    drawing: 'A child\u2019s drawing of a house with the sun out.',
+    short: 'Primary 2',
+    lines: ['Come on. It starts here.', 'The first drawings I remember making were Ben 10 and the house we were living in.'],
+    hint: 'Tap the house.',
+    size: 0.58,
   },
   {
     id: 'mum',
     title: 'Mum\u2019s computer',
-    body: 'She had an old PC for her civil service work. I watched wildlife videos on it, Nature Wild especially, and built my first thing there: a small Python script that helped with her Excel sheets, fixing capital letters and the like.',
-    drawing: 'An old computer monitor showing a spreadsheet, with a name being capitalised.',
+    short: 'Mum\u2019s PC',
+    lines: ['An old PC for her civil service work. I watched Nature Wild on it, a lot.', 'Then I built my first thing: a small Python script for her Excel sheets.'],
+    hint: 'The idea, rebuilt. Run it.',
+    size: 0.68,
   },
   {
     id: 'name',
     title: 'A new name',
-    body: 'Secondary school is where I became Naga. Francis Chibundo Efobi is still on the official papers.',
-    drawing: 'A school exercise book labelled Naga. Subject: software. Class: still learning.',
-  },
-  {
-    id: 'engine',
-    title: 'Batteries and propellers',
-    body: 'I \u201cborrowed\u201d batteries from other people\u2019s rechargeable lamps, took propellers off fans and made my own hand-held fans. The lamp owners were not consulted. I also had a go at a carton generator with lights, and a moving car.',
-    drawing: 'A three-blade fan propeller wired to a battery.',
+    short: 'Naga',
+    lines: ['Secondary school is where I became Naga.', 'Official papers still say Francis Chibundo Efobi.'],
+    hint: 'Tap the book to write it again.',
+    size: 0.8,
   },
   {
     id: 'code',
     title: 'My own computer',
-    body: 'My parents got me one in senior secondary. I copied code from CodePen, later asked ChatGPT for it, then fought with whatever came out until I understood it. My first project from coding lessons, a music player, was lost when that machine died.',
-    drawing: 'A pencil sketch of a laptop with lines of code, one of them circled.',
+    short: 'My PC',
+    lines: ['Senior secondary. My parents got me one.', 'CodePen, then ChatGPT, then fighting the code until I understood it.', 'My first coding-lesson project was a music player. It died with that machine.'],
+    hint: 'This one is a small stand-in.',
+    size: 0.9,
   },
   {
-    id: 'build',
-    title: 'Now',
-    body: 'I study Marine Engineering at Nigeria Maritime University and build software alongside it. I\u2019m also CTO (Product & Frontend) at Builditt Limited. Even the name tag on my uniform says Naga.',
-    photo: '/story/nametag.webp',
-    drawing: 'A white NMU uniform with shoulder boards and a name tag reading E. F. NAGA.',
+    id: 'now',
+    title: 'Nigeria Maritime University',
+    short: 'NMU',
+    lines: ['Marine Engineering, with software alongside it. CTO at Builditt Limited.', 'Even the uniform says Naga.'],
+    size: 1,
   },
   {
-    id: 'pencil',
-    title: 'Pencil, again',
-    body: 'I lost the passion for drawing around SS2. Debbie lit it up again.',
-    drawing: 'A shaded sphere and a pencil.',
+    id: 'draw',
+    title: 'I draw',
+    short: 'I draw',
+    lines: ['Biro, mostly, on whatever is lined.', 'Your turn.'],
+    size: 1,
   },
 ];
 
-function Page({ chapter, className, label }) {
-  if (chapter.photo) {
+function Art({ id, active, seen }) {
+  const [night, setNight] = useState(false);
+  const [round, setRound] = useState(0);
+
+  if (id === 'mum') return <OldSheet />;
+  if (id === 'code') return <Player active={active} />;
+  if (id === 'draw') return <SketchPad />;
+  if (id === 'now') {
     return (
-      <img className={`story-photo ${className}`} src={chapter.photo} alt={label} width="737" height="840" loading="lazy" />
+      <div className="snapshot">
+        <img
+          src="/story/nametag.webp"
+          alt="A white NMU uniform with shoulder boards and a name tag reading E. F. NAGA."
+          width="737"
+          height="840"
+          loading="lazy"
+        />
+      </div>
     );
   }
-  return <StoryDrawing id={chapter.id} label={label} className={className} />;
+
+  const house = id === 'house';
+  return (
+    <button
+      type="button"
+      className={`scenery${night ? ' is-night' : ''}`}
+      aria-label={
+        house
+          ? `A child\u2019s drawing of a house, ${night ? 'at night. Bring back the sun' : 'with the sun out. Switch to night'}`
+          : 'An exercise book labelled Naga. Write the name again'
+      }
+      onClick={() => (house ? setNight((v) => !v) : setRound((v) => v + 1))}
+    >
+      <StoryDrawing key={`${round}-${seen}`} id={id} night={night} className={seen ? 'is-drawn' : ''} />
+    </button>
+  );
+}
+
+const reducedQuery = '(prefers-reduced-motion: reduce)';
+function subscribeMotion(onChange) {
+  const query = window.matchMedia(reducedQuery);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
 }
 
 /**
- * A sketchbook you turn one page at a time (buttons, dots, arrow keys or swipe).
- * On the one-page layout, and without JavaScript, every page is listed.
+ * A walk through the chapters. Readers who prefer less motion, the one-page layout
+ * and visitors without JavaScript get the same chapters as an ordinary list.
  */
 export default function Story({ paged, open }) {
-  const [page, setPage] = useState(0);
-  const swipe = useRef(null);
-  const last = CHAPTERS.length - 1;
-  const rootRef = useRef(null);
-  const turn = useCallback(
-    (to) => {
-      setPage(Math.max(0, Math.min(last, to)));
-      // Keep the new drawing in view if the reader had scrolled past the top of the book.
-      if (rootRef.current?.getBoundingClientRect().top < 0) {
-        rootRef.current.scrollIntoView({ block: 'start', behavior: 'instant' });
-      }
-    },
-    [last]
-  );
+  const reduced = useSyncExternalStore(subscribeMotion, () => window.matchMedia(reducedQuery).matches, () => false);
+  const [reading, setReading] = useState(false);
+  const canWalk = paged && !reduced;
 
-  useEffect(() => {
-    if (!paged || !open) return undefined;
-    const onKey = (e) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || document.querySelector('dialog[open]')) return;
-      if (e.key === 'ArrowRight') setPage((p) => Math.min(last, p + 1));
-      if (e.key === 'ArrowLeft') setPage((p) => Math.max(0, p - 1));
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [paged, open, last]);
-
-  const onPointerDown = (e) => {
-    swipe.current = e.pointerType === 'mouse' ? null : [e.clientX, e.clientY];
-  };
-  const onPointerUp = (e) => {
-    if (!swipe.current || !paged) return;
-    const dx = e.clientX - swipe.current[0];
-    const dy = e.clientY - swipe.current[1];
-    swipe.current = null;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) turn(page + (dx < 0 ? 1 : -1));
-  };
-
-  const drawn = (i) => (paged && open && i === page ? 'is-drawn' : '');
+  if (canWalk && !reading) {
+    return <Walk chapters={CHAPTERS} open={open} onRead={() => setReading(true)} renderArt={(id, state) => <Art id={id} {...state} />} />;
+  }
 
   return (
-    <div ref={rootRef} className={`story${paged ? ' is-book' : ''}`} onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
-      {paged && (
-        <div className="story-stage" aria-hidden="true">
-          <div className="paper">
-            {CHAPTERS.map((c, i) => (
-              <Page key={c.id} chapter={c} label="" className={`stage-sketch${i === page ? ' is-shown' : ''} ${drawn(i)}`} />
-            ))}
-          </div>
-        </div>
+    <div className="story">
+      {canWalk && (
+        <button type="button" className="pencil-btn story-back" onClick={() => setReading(false)}>
+          Walk it instead
+        </button>
       )}
-
       <ol className="story-chapters">
-        {CHAPTERS.map((c, i) => (
-          <li key={c.id} data-chapter={c.id} className={`chapter${i === page ? ' is-current' : ''}`}>
-            <div className="paper chapter-paper">
-              <Page chapter={c} label={c.drawing} className={drawn(i)} />
+        {CHAPTERS.map((c) => (
+          <li key={c.id} className="chapter">
+            <div className="chapter-art">
+              <Art id={c.id} active={open} seen />
             </div>
-            <h3>{c.title}</h3>
-            <p>{c.body}</p>
+            <div className="chapter-text">
+              <h3>{c.title}</h3>
+              {c.lines.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+              {c.hint && <p className="chapter-hint">{c.hint}</p>}
+            </div>
           </li>
         ))}
       </ol>
-
-      {paged && (
-        <div className="story-controls">
-          <button type="button" className="btn btn-ghost" onClick={() => turn(page - 1)} disabled={page === 0}>
-            Back
-          </button>
-          <div className="story-dots">
-            {CHAPTERS.map((c, i) => (
-              <button
-                key={c.id}
-                type="button"
-                className="story-dot"
-                aria-label={`Page ${i + 1}: ${c.title}`}
-                aria-current={i === page ? 'step' : undefined}
-                onClick={() => turn(i)}
-              />
-            ))}
-          </div>
-          {page < last ? (
-            <button type="button" className="btn btn-solid" onClick={() => turn(page + 1)}>
-              Turn the page
-            </button>
-          ) : (
-            <a href="#drawings" className="btn btn-solid">
-              See the drawings
-            </a>
-          )}
-          <span className="story-count" aria-live="polite">
-            page {page + 1} of {CHAPTERS.length}
-          </span>
-        </div>
-      )}
     </div>
   );
 }

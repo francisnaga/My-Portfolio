@@ -14,7 +14,7 @@ import { DRAWINGS } from './data/drawings';
 import Drawings from './components/Drawings';
 import { whatsappLink, EMAIL } from './lib/contact';
 import Story from './components/Story';
-import Doors from './components/Doors';
+import Contents from './components/Contents';
 import { useViews } from './lib/views';
 import TryIt from './components/TryIt';
 import Pencil from './components/Pencil';
@@ -27,7 +27,7 @@ const NAV = [
 ];
 
 const NOW = [
-  { label: 'Building', value: 'Notes, docproof, Inkto & CemGuard' },
+  { label: 'Building', value: 'Inkto, docproof, CemGuard & Notes' },
   { label: 'Studying', value: 'Marine Engineering, NMU' },
   { label: 'Certified', value: 'Python & Web Development, NIIT' },
 ];
@@ -92,14 +92,12 @@ function useScrollState(progressRef) {
   return { showTop };
 }
 
-function ProjectFeature({ project, index, picked }) {
+function ProjectFeature({ project, picked }) {
   const [first, second] = project.screens || [];
   return (
     <article className={`project${picked ? ' is-picked' : ''}`}>
       <div className="project-copy">
         <div className="project-meta">
-          <span className="project-index">{String(index + 1).padStart(2, '0')}</span>
-          <span className="status-dot" aria-hidden="true" />
           <span>{project.status}</span>
         </div>
 
@@ -308,7 +306,7 @@ export default function App() {
           </h1>
 
           <p className="hero-lead">
-            Course notes, tools for legal documents, a plant reliability prototype. I also draw.
+            Software developer and Marine Engineering student. I also draw.
           </p>
 
           <div className="hero-actions">
@@ -320,7 +318,7 @@ export default function App() {
             </button>
           </div>
 
-          <Doors />
+          <Contents />
         </section>
 
         {/* Work */}
@@ -346,8 +344,8 @@ export default function App() {
             </div>
           )}
 
-          {FEATURED_PROJECTS.map((project, i) => (
-            <ProjectFeature key={project.id} project={project} index={i} picked={picked === project.id} />
+          {FEATURED_PROJECTS.map((project) => (
+            <ProjectFeature key={project.id} project={project} picked={picked === project.id} />
           ))}
 
           <div className="see-more-wrap" data-reveal>
@@ -421,7 +419,7 @@ export default function App() {
         <section id="about" data-view="story" className={`section container${shown('story')}`} aria-labelledby="about-title">
           <header className="section-head">
             <h2 id="about-title" className="section-title">The story so far</h2>
-            <p className="section-note">Seven pages. The rest is still being drawn.</p>
+            <p className="section-note">Walk it with me.</p>
           </header>
 
           <Story paged={paged} open={view === 'story'} />
