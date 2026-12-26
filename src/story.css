@@ -1,29 +1,29 @@
 /* ==========================================================================
-   Sketchbook layer: graphite for drawings, blue biro for anything handwritten.
+   The exercise book: graphite lines, one red margin, nothing else coloured.
    ========================================================================== */
 :root,
 [data-theme='dark'] {
-  --graphite: #c3c8d1;
-  --paper: #0e1015;
-  --rule: rgba(160, 168, 181, 0.075);
-  --ok: #6fbf8f;
-  --watch: #d9ab55;
-  --no: #e3766b;
+  --graphite: #d6d6d1;
+  --paper: #121212;
+  --rule: rgba(255, 255, 255, 0.055);
+  --margin: #6e3b3b;
+  --ok: #7fae8a;
+  --watch: #c9a15c;
+  --no: #c97a70;
 }
 
 [data-theme='light'] {
-  --graphite: #3a404b;
+  --graphite: #2b2b29;
   --paper: #ffffff;
-  --rule: rgba(49, 95, 214, 0.1);
-  --ok: #22774a;
-  --watch: #8a610b;
-  --no: #b3372c;
+  --rule: rgba(0, 0, 0, 0.08);
+  --margin: #c98b8b;
+  --ok: #2c6e43;
+  --watch: #815d10;
+  --no: #a33a30;
 }
 
-/* The drawings and the handwriting replace the decorative glows. */
-.hero::before,
-.contact::before {
-  content: none;
+.nowrap {
+  white-space: nowrap;
 }
 
 /* ---------- Hero: one underline, written once ---------- */
@@ -40,12 +40,11 @@
   height: 0.13em;
   overflow: visible;
   fill: none;
-  stroke: var(--accent);
-  stroke-width: 3.5;
+  stroke: var(--graphite);
+  stroke-width: 2.5;
   stroke-linecap: round;
 }
 
-/* Room for the underline between the two lines of the headline. */
 .hero-title .hero-title-muted {
   margin-top: 0.2em;
 }
@@ -58,78 +57,69 @@
 .pencil-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
   min-height: 44px;
-  padding: 0 0.35rem;
   color: var(--muted);
   font-size: 0.92rem;
-  text-decoration: underline dashed var(--line-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
   text-underline-offset: 6px;
 }
 
 .pencil-btn:hover {
-  color: var(--accent);
-  text-decoration-color: var(--accent);
+  color: var(--fg);
+  text-decoration-color: var(--fg);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-scribble path {
-    animation: scribble 0.9s 0.35s cubic-bezier(0.6, 0, 0.3, 1) backwards;
+    animation: draw-in 0.9s 0.35s cubic-bezier(0.6, 0, 0.3, 1) backwards;
   }
 }
 
-@keyframes scribble {
+@keyframes draw-in {
   from {
     stroke-dashoffset: 1.02;
   }
 }
 
-.nowrap {
-  white-space: nowrap;
-}
-
-/* ---------- Story ---------- */
+/* ---------- Paper and drawings ---------- */
 .paper {
   position: relative;
+  display: block;
+  width: 100%;
   aspect-ratio: 10 / 9;
   background:
+    linear-gradient(to right, transparent calc(9% - 1px), var(--margin) calc(9% - 1px) 9%, transparent 9%),
     repeating-linear-gradient(to bottom, transparent 0 27px, var(--rule) 27px 28px),
     var(--paper);
   border: 1px solid var(--line);
-  border-radius: 4px 14px 14px 4px;
+  border-radius: 2px;
 }
 
-.paper::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 9%;
-  border-left: 1px solid var(--line-strong);
+.paper-btn {
+  cursor: pointer;
+  transition: background-color 0.3s ease;
 }
 
-.paper .sketch {
+.paper-btn.is-night {
+  background-color: #070707;
+  color: #d6d6d1;
+  --graphite: #d6d6d1;
+  --rule: rgba(255, 255, 255, 0.04);
+  --paper: #070707;
+}
+
+.paper .sketch,
+.paper .story-photo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
 
-.stage-sketch {
-  opacity: 0;
-}
-
-.stage-sketch.is-shown {
-  opacity: 1;
-}
-
-.paper-page {
-  position: absolute;
-  right: 0.9rem;
-  bottom: 0.6rem;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  color: var(--faint);
+.story-photo {
+  object-fit: contain;
+  padding: 6% 6% 6% 12%;
 }
 
 .sketch .ink {
@@ -146,22 +136,13 @@
   stroke-opacity: 0.7;
 }
 
-.sketch .ink.faintest {
-  stroke-width: 1.2;
-  stroke-opacity: 0.4;
-}
-
-.sketch .ink.biro {
-  stroke: var(--accent);
+.sketch .ink.hand {
   stroke-width: 2.8;
-  stroke-opacity: 1;
 }
 
-.sketch .guide {
-  stroke: var(--graphite);
-  stroke-opacity: 0.3;
-  stroke-width: 1;
-  stroke-dasharray: 12 5 2 5;
+.sketch .lamp {
+  fill: #d9b86a;
+  stroke: none;
 }
 
 .sketch .print {
@@ -172,18 +153,203 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .story.is-book .sketch.is-drawn .ink {
-    animation: draw-in 0.8s cubic-bezier(0.5, 0, 0.3, 1) calc(var(--d) * 0.7) backwards;
+    animation: draw-in 0.8s cubic-bezier(0.5, 0, 0.3, 1) calc(var(--d) * 0.6) backwards;
   }
 }
 
-@keyframes draw-in {
+/* ---------- Toy: the old PC ---------- */
+.pc {
+  padding: 0.35rem;
+  background: var(--bg-raised);
+  border: 2px solid var(--line-strong);
+  border-radius: 2px;
+  box-shadow: 6px 6px 0 var(--line);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+
+.pc-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.3rem 0.6rem;
+  margin-bottom: 0.35rem;
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.pc-row {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  border-bottom: 0;
+}
+
+.pc-row span {
+  text-align: center;
+  color: var(--faint);
+}
+
+.pc-row input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--fg);
+  background: var(--bg);
+  border: 0;
+  border-left: 1px solid var(--line-strong);
+  border-radius: 0;
+}
+
+.pc-code {
+  display: block;
+  padding: 0.7rem 0.6rem;
+  border-top: 1px solid var(--line-strong);
+  color: var(--muted);
+}
+
+.pc-actions,
+.player-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.pc-actions button,
+.player-actions button,
+.pad button {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 2px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  box-shadow: 3px 3px 0 var(--line);
+}
+
+.pc-actions button:active,
+.player-actions button:active,
+.pad button:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.pc-status {
+  padding: 0.6rem 0.25rem 0.2rem;
+  color: var(--faint);
+  font-size: 0.78rem;
+}
+
+/* ---------- Toy: the player ---------- */
+.player {
+  padding: 1.25rem;
+  background: var(--bg-raised);
+  border: 2px solid var(--line-strong);
+  border-radius: 2px;
+  box-shadow: 6px 6px 0 var(--line);
+  font-family: var(--mono);
+}
+
+.player-name {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.player-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 7rem;
+  margin: 1rem 0;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.player-bars span {
+  flex: 1;
+  height: 8%;
+  background: var(--graphite);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .player.is-playing .player-bars span {
+    animation: bounce 0.48s ease-in-out calc(var(--i) * -0.13s) infinite alternate;
+  }
+}
+
+.player.is-playing .player-bars span {
+  height: 55%;
+}
+
+@keyframes bounce {
   from {
-    stroke-dashoffset: 1.02;
+    height: 12%;
+  }
+  to {
+    height: 100%;
   }
 }
 
+/* ---------- Toy: a blank page ---------- */
+.pad {
+  position: relative;
+}
+
+.pad canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 10 / 9;
+  color: var(--graphite);
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 27px, var(--rule) 27px 28px),
+    var(--paper);
+  border: 1px solid var(--line);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.pad-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  color: var(--faint);
+  font-family: var(--mono);
+}
+
+.pad button {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+}
+
+/* ---------- The plain list (one page, reduced motion, no JavaScript) ---------- */
 .story-chapters {
   list-style: none;
+}
+
+.story-back {
+  margin-bottom: 2rem;
+}
+
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.chapter + .chapter {
+  margin-top: 4rem;
+}
+
+.chapter-art {
+  width: 100%;
+  max-width: 28rem;
 }
 
 .chapter h3 {
@@ -196,176 +362,587 @@
 .chapter p {
   max-width: 30rem;
   color: var(--muted);
-  font-size: 1.1rem;
-  line-height: 1.75;
+  line-height: 1.7;
 }
 
-/* One-page layout: every page, one under the other. */
-.chapter + .chapter {
-  margin-top: 3.5rem;
-}
-
-.chapter-paper {
-  width: 100%;
-  max-width: 28rem;
-  margin-bottom: 1.5rem;
-}
-
-.story-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  padding: 6% 6% 6% 12%;
-}
-
-.paper .story-photo {
-  position: absolute;
-  inset: 0;
-}
-
-/* Book layout: one spread at a time. */
-.story.is-book {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  grid-template-areas:
-    'stage text'
-    'stage controls';
-  grid-template-rows: 1fr auto;
-  column-gap: clamp(2rem, 6vw, 5rem);
-  touch-action: pan-y;
-}
-
-.story.is-book .story-stage {
-  grid-area: stage;
-  max-width: min(100%, 68vh);
-}
-
-.story.is-book .story-chapters {
-  grid-area: text;
-  align-self: center;
-}
-
-.story.is-book .chapter {
-  margin: 0;
-}
-
-.story.is-book .chapter:not(.is-current),
-.story.is-book .chapter-paper {
-  display: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .story.is-book .chapter.is-current h3 {
-    animation: line-up 0.45s var(--ease) both;
-  }
-
-  .story.is-book .chapter.is-current p {
-    animation: line-up 0.45s var(--ease) 0.12s both;
-  }
-}
-
-@keyframes line-up {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
-.story-controls {
-  grid-area: controls;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.story-controls .btn:disabled {
-  opacity: 0.35;
-  pointer-events: none;
-}
-
-.story-dots {
-  display: flex;
-}
-
-.story-dot {
-  width: 24px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-}
-
-.story-dot::after {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--line-strong);
-}
-
-.story-dot[aria-current]::after {
-  background: var(--accent);
-  transform: scale(1.4);
-}
-
-.story-count {
-  flex-basis: 100%;
+.chapter p.chapter-hint {
+  margin-top: 1rem;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   color: var(--faint);
 }
 
 @media (max-width: 860px) {
-  .story.is-book {
+  .chapter {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      'text'
-      'controls';
-    row-gap: 1.5rem;
+    gap: 1.25rem;
+  }
+}
+
+/* ---------- Scenery and snapshot ---------- */
+.scenery {
+  display: block;
+  width: 100%;
+  aspect-ratio: 10 / 9;
+  cursor: pointer;
+}
+
+.scenery .sketch {
+  width: 100%;
+  height: 100%;
+}
+
+.scenery.is-night {
+  background: #070707;
+  --graphite: #d6d6d1;
+}
+
+.snapshot {
+  width: min(100%, 17rem);
+  margin-inline: auto;
+  padding: 0.6rem 0.6rem 1.75rem;
+  background: #f1f1ee;
+  box-shadow: var(--shadow);
+  transform: rotate(-2deg);
+}
+
+.snapshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ==========================================================================
+   The walk. --p is how far along you are, counted in places.
+   ========================================================================== */
+html.views #about:has(.walk) {
+  padding-top: 0;
+}
+
+html.views #about:has(.walk) .section-head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.walk {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: calc((100svh - var(--header-h)) * (1 + var(--places) * var(--stride)));
+}
+
+.stage {
+  --ground: 4.75rem;
+  position: sticky;
+  top: var(--header-h);
+  height: calc(100svh - var(--header-h));
+  min-height: 32rem;
+  overflow: hidden;
+  overflow: clip;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage input {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.walk-map {
+  position: absolute;
+  z-index: 4;
+  top: 0.5rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.walk-map button {
+  min-height: 40px;
+  padding: 0 0.75rem;
+  font-size: 0.82rem;
+  color: var(--faint);
+  border-bottom: 2px solid var(--line);
+}
+
+.walk-map button.is-seen {
+  border-bottom-color: var(--line-strong);
+}
+
+.walk-map button[aria-current] {
+  color: var(--fg);
+  border-bottom-color: var(--fg);
+}
+
+.world {
+  position: absolute;
+  inset: 0;
+}
+
+.place {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(calc((var(--i) - var(--p, 0)) * 100vw), 0, 0);
+}
+
+.say {
+  position: absolute;
+  top: 5rem;
+  left: max(1.25rem, calc(50vw - 33rem));
+  width: min(25rem, 40vw);
+}
+
+.say h3 {
+  font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  margin-bottom: 1rem;
+}
+
+.say p {
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.say p + p {
+  margin-top: 0.6rem;
+}
+
+/* Lines arrive one at a time, the way you would tell it. */
+.place .say p {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease, transform 0.35s var(--ease);
+}
+
+.place.is-seen .say p {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--n) * 0.55s);
+}
+
+.say p.say-hint {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--faint);
+}
+
+.say-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.say-links a {
+  display: inline-block;
+  min-height: 44px;
+  padding-top: 0.6rem;
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* The thing you can play with stands on the ground, ahead of you. */
+.thing {
+  position: absolute;
+  bottom: calc(var(--ground) + 1px);
+  right: max(1.25rem, calc(50vw - 33rem));
+  width: min(27rem, 40vw, 62svh);
+}
+
+.place-mum .thing,
+.place-code .thing {
+  width: min(22rem, 40vw);
+  bottom: calc(var(--ground) + 1rem);
+}
+
+.place-now .thing {
+  width: min(17rem, 30vw, 36svh);
+  bottom: calc(var(--ground) + 2.5rem);
+}
+
+.place-draw .thing {
+  width: min(27rem, 40vw, 58svh);
+  bottom: calc(var(--ground) + 1rem);
+}
+
+.sketch .ink {
+  transition: stroke-dashoffset 0.01s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .walk .sketch.is-drawn .ink {
+    animation: draw-in 0.8s cubic-bezier(0.5, 0, 0.3, 1) calc(var(--d) * 0.6) backwards;
+  }
+}
+
+.walk .sketch:not(.is-drawn) .ink,
+.walk .sketch:not(.is-drawn) text {
+  opacity: 0;
+}
+
+.birds {
+  position: absolute;
+  top: 18%;
+  left: 52%;
+  width: 7.5rem;
+  fill: none;
+  stroke: var(--graphite);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.place-mum.is-here .birds {
+  animation: fly 5s ease-out forwards;
+}
+
+@keyframes fly {
+  0% {
+    transform: translate(-8rem, 2rem);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(12rem, -2rem);
+    opacity: 0.6;
+  }
+}
+
+/* NMU is on the water. */
+.place-now::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--ground) - 0.6rem);
+  background: radial-gradient(12px 6px at 50% 0, transparent 92%, var(--line-strong) 93% 99%, transparent) 0 0 / 34px 22px repeat;
+  z-index: 1;
+}
+
+.boat {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(var(--ground) - 0.25rem);
+  left: 56%;
+  width: 8rem;
+  fill: var(--bg);
+  stroke: var(--graphite);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.place-now.is-here .boat {
+  animation: bob 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes bob {
+  to {
+    transform: translateY(5px) rotate(-2deg);
+  }
+}
+
+.hills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--ground);
+  height: 5rem;
+  background:
+    radial-gradient(130px 70px at 50% 100%, transparent 68px, var(--line) 69px 70px, transparent 71px) 0 100% / 420px 100% repeat-x;
+  background-position-x: calc(var(--p, 0) * -28vw);
+}
+
+/* The line you walk on. Marks on it slide past, so the walking reads. */
+.ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--ground) - 14px);
+  height: 16px;
+  border-top: 2px solid var(--graphite);
+  background-image:
+    linear-gradient(90deg, var(--line-strong) 0 14px, transparent 14px),
+    linear-gradient(90deg, var(--line-strong) 0 5px, transparent 5px);
+  background-repeat: repeat-x;
+  background-size: 170px 2px, 90px 2px;
+  background-position: calc(var(--p, 0) * -100vw) 5px, calc(var(--p, 0) * -100vw + 60px) 10px;
+}
+
+/* ---------- You ---------- */
+.walker {
+  --size: 0.6;
+  position: absolute;
+  z-index: 3;
+  left: 47%;
+  bottom: var(--ground);
+  width: 5.5rem;
+  height: 11rem;
+  margin-left: -2.75rem;
+  transform: scale(var(--size));
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+.walker-figure {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke: var(--graphite);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.walker-figure circle {
+  fill: var(--bg);
+}
+
+.walker-figure .thin {
+  stroke-width: 2;
+}
+
+.stage.is-back .walker-figure {
+  transform: scaleX(-1);
+}
+
+.limb {
+  transform-box: view-box;
+}
+
+.arm {
+  transform-origin: 31px 42px;
+}
+
+.leg {
+  transform-origin: 30px 74px;
+}
+
+.stage.is-walking .leg-a,
+.stage.is-walking .arm-b {
+  animation: swing 0.5s ease-in-out infinite alternate;
+}
+
+.stage.is-walking .leg-b,
+.stage.is-walking .arm-a {
+  animation: swing 0.5s ease-in-out -0.5s infinite alternate;
+}
+
+@keyframes swing {
+  from {
+    transform: rotate(22deg);
+  }
+  to {
+    transform: rotate(-22deg);
+  }
+}
+
+.walk-controls {
+  position: absolute;
+  z-index: 4;
+  left: max(1.25rem, calc(50vw - 33rem));
+  right: max(1.25rem, calc(50vw - 33rem));
+  bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.walk-btn {
+  min-width: 48px;
+  min-height: 46px;
+  padding: 0 1.1rem;
+  border: 2px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--bg);
+  font-weight: 600;
+  box-shadow: 3px 3px 0 var(--line);
+  touch-action: none;
+}
+
+.walk-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.walk-btn:disabled {
+  opacity: 0.35;
+}
+
+.walk-forward {
+  min-width: 7.5rem;
+}
+
+.walk-tip {
+  flex: 1;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--faint);
+}
+
+/* While walking, nothing else floats over the stage. */
+body:has(#about.is-view .walk) .to-top {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .stage {
+    --ground: 4.5rem;
   }
 
-  .story.is-book .story-stage {
+  .walk-map {
+    gap: 2px;
+    padding-inline: 0.75rem;
+  }
+
+  .walk-map button {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+  }
+
+  .walk-map button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .say {
+    top: 3.25rem;
+    left: 1.25rem;
+    right: 1.25rem;
+    width: auto;
+  }
+
+  .say h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .say p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .say p + p {
+    margin-top: 0.35rem;
+  }
+
+  .thing,
+  .place-mum .thing,
+  .place-code .thing,
+  .place-draw .thing,
+  .place-now .thing {
+    right: 1rem;
+    bottom: calc(var(--ground) + 0.25rem);
+  }
+
+  .place-house .thing,
+  .place-name .thing {
+    width: min(72vw, 36svh);
+    right: 0.5rem;
+  }
+
+  .place-mum .thing,
+  .place-code .thing {
+    width: min(15.5rem, 70vw);
+  }
+
+  .place-draw .thing {
+    width: min(68vw, 32svh);
+  }
+
+  .place-now .thing {
+    width: min(48vw, 24svh);
+  }
+
+  /* You walk along the left so the thing has room. */
+  .walker {
+    left: 2.6rem;
+    width: 4.5rem;
+    height: 9rem;
+    margin-left: -2.25rem;
+  }
+
+  .boat {
+    top: 36%;
+    bottom: auto;
+    left: 34%;
+    width: 7rem;
+  }
+
+  .birds {
+    top: 38%;
+    left: 30%;
+    width: 5rem;
+  }
+
+  .stage .pc-actions {
+    margin-top: 0.35rem;
+  }
+
+  .walk-tip {
+    visibility: hidden;
+  }
+
+  /* compact toys so they fit under the words */
+  .stage .pc {
+    font-size: 0.78rem;
+  }
+
+  .stage .pc-row input {
+    min-height: 34px;
+  }
+
+  .stage .pc-code {
+    padding-block: 0.35rem;
+  }
+
+  .stage .pc-actions button {
+    min-height: 40px;
+  }
+
+  .stage .pc-status {
+    padding-top: 0.3rem;
+  }
+
+  .stage .player {
+    padding: 0.8rem;
+  }
+
+  .stage .player-bars {
+    height: 4rem;
+    margin: 0.5rem 0;
+  }
+}
+
+/* Short phones */
+@media (max-width: 860px) and (max-height: 700px) {
+  .say p {
+    font-size: 0.86rem;
+  }
+
+  .stage .pc-code,
+  .stage .pc-status {
     display: none;
   }
 
-  .story.is-book .chapter-paper {
-    display: block;
-  }
-
-  .story.is-book .story-chapters {
-    min-height: 30rem;
-    align-self: start;
-  }
-
-  .story.is-book {
-    scroll-margin-top: calc(var(--header-h) + 1rem);
-  }
-
-  /* The controls stay within thumb reach while the page is read. */
-  .story.is-book .story-controls {
-    position: sticky;
-    bottom: 0;
-    z-index: 5;
-    padding: 0.25rem 0 max(0.75rem, env(safe-area-inset-bottom, 0px));
-    background: var(--bg);
-    border-top: 1px solid var(--line);
-  }
-
-  .story.is-book .story-count {
-    text-align: center;
-  }
-
-  .story.is-book .story-dots {
-    order: -1;
-    flex-basis: 100%;
-    justify-content: center;
-  }
-
-  .story.is-book .story-controls .btn {
-    flex: 1;
-    justify-content: center;
-    padding-inline: 0.75rem;
-    white-space: nowrap;
+  .stage .pc-actions {
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--line-strong);
   }
 }
 
@@ -398,28 +975,19 @@
   align-items: center;
   gap: 0.6rem;
   min-height: 44px;
-  color: var(--accent);
+  color: var(--fg);
   font-weight: 600;
   font-size: 0.95rem;
-}
-
-.tryit-mark {
-  width: 10px;
-  height: 10px;
-  border: 2px solid currentColor;
-  border-radius: 2px;
-  transform: rotate(45deg);
-}
-
-.tryit.is-open .tryit-mark {
-  background: currentColor;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 6px;
 }
 
 .tryit-panel {
   margin-top: 0.5rem;
   padding: 1.25rem;
-  border: 1px dashed var(--line-strong);
-  border-radius: 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
   background: var(--paper);
 }
 
@@ -439,7 +1007,7 @@
   color: var(--fg);
   background: var(--bg);
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  border-radius: 4px;
 }
 
 .demo-page {
@@ -508,7 +1076,7 @@
   min-height: 40px;
   padding: 0 0.85rem;
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  border-radius: 4px;
   font-size: 0.88rem;
 }
 
@@ -631,7 +1199,7 @@
   padding: 0.4rem 0.4rem 0.4rem 1rem;
   background: var(--bg-raised);
   border: 1px solid var(--line-strong);
-  border-radius: 12px;
+  border-radius: 4px;
   box-shadow: var(--shadow);
   font-size: 0.85rem;
   color: var(--muted);
@@ -640,7 +1208,7 @@
 .pencil-bar button {
   min-height: 40px;
   padding: 0 0.8rem;
-  border-radius: 8px;
+  border-radius: 4px;
   color: var(--fg);
   font-weight: 600;
   white-space: nowrap;
@@ -662,7 +1230,6 @@
 }
 
 @media print {
-  .story-stage,
   .story-controls,
   .tryit,
   .pencil-canvas,
