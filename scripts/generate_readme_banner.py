@@ -5,6 +5,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 
+import utils.transport
+import utils.session
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "readme-banner.gif"
 WIDTH, HEIGHT = 1200, 320

@@ -12,8 +12,8 @@ This document describes the site as it is built today. If the code and this file
 ## 1. Identity
 
 - **Voice:** reserved and concrete. Show the work; no selling, no self-praise. Focused tools and products, no buzzwords, no template talk.
-- **Look:** near-black (or paper-white) with one blue accent, generous whitespace, thin rules. Content first; no glows.
-- **Sketchbook rule (`src/story.css`):** graphite (`--graphite`) is for drawings, blue biro (`--accent`) is for anything handwritten. Motion draws a line or answers a click; all drawings are complete without JavaScript and under reduced motion.
+- **Look:** paper and ink. Neutral black or off-white, no accent colour, no glows, near-square corners. The only colour is the red margin of an exercise book, plus status colours in demos.
+- **Interaction first:** the story is a walk (`Walk.jsx`): page scroll moves the figure through six places, and each has something to do (`Toys.jsx`). Reduced motion, one-page and no-JavaScript visitors get the same chapters as a list.
 - **Themes:** dark and light, both supported. The first visit follows the OS setting (`prefers-color-scheme`); the toggle (or the `T` key) saves the choice in `localStorage`. An inline script in `index.html` sets `data-theme` on `<html>` before paint to avoid a flash.
 
 ### Logo
@@ -58,7 +58,7 @@ One page, sections in this order:
 2. **Hero:** headline, one-line lead, two actions.
 3. **Work (`#work`):** featured projects show the problem and one decision; full detail lives on `/work/<id>`.
 4. **Drawings (`#drawings`):** from `src/data/drawings.js`; hidden while the list is empty.
-5. **Story (`#about`):** seven sketchbook chapters (`Story.jsx`, `StoryDrawings.jsx`), then "Right now" and tools. Only Francis’s own memories and true facts; nothing invented.
+5. **Story (`#about`):** the story walk (`Story.jsx`, `StoryDrawings.jsx`), then "Right now" and tools. Only Francis’s own memories and true facts; nothing invented.
 
 Each featured project has a small "try the decision" illustration (`TryIt.jsx`), labelled as such, using invented data. `Pencil.jsx` lets a visitor draw on their own copy of the page.
 6. **Contact (`#contact`):** email, WhatsApp, GitHub, LinkedIn, Google Play. The only availability line.
@@ -89,6 +89,6 @@ Each featured project has a small "try the decision" illustration (`TryIt.jsx`),
 
 ## Views (`src/lib/views.js`, `src/views.css`)
 
-The home page shows one view at a time: home (four things to open), `#work` (one project at a time), `#about` (the story, one page at a time), `#drawings` (rub to reveal) and `#contact`. Without JavaScript, in print, or via "Read it all on one page", everything is a single ordinary page. Add new sections with `data-view` and an entry in `VIEWS`.
+The home page shows one view at a time: home (a contents page), `#work` (one project at a time), `#about` (the story, one page at a time), `#drawings` (rub to reveal) and `#contact`. Without JavaScript, in print, or via "Read it all on one page", everything is a single ordinary page. Add new sections with `data-view` and an entry in `VIEWS`.
 
 Drawings live in `public/drawings/` and `src/data/drawings.js`. Publish only Francis's own work, with image metadata stripped.
