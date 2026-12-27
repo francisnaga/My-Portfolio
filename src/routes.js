@@ -1,4 +1,4 @@
-import { FEATURED_PROJECTS } from './data/projects';
+import { FEATURED_PROJECTS } from './data/projects.js';
 
 export const SITE_URL = 'https://www.francisnaga.site';
 export const projectPath = (id) => `/work/${id}`;

@@ -17,7 +17,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "no-cache, no-store, must-revalidate"
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
         }
       ]
     },
@@ -52,6 +52,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/work/:id",
+      "destination": "/work/:id/index.html"
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"

@@ -47,7 +47,7 @@ function applyHead(html, head) {
 }
 
 for (const path of prerenderPaths()) {
-  let html = template.replace(marker, () => `<div id="root">${render(path)}</div>`);
+  let html = template.replace(marker, () => `<div id="root" data-page="${path}">${render(path)}</div>`);
   const head = headFor(path);
   if (head) html = applyHead(html, head);
 

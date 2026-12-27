@@ -29,14 +29,14 @@ export default function Contents() {
       </ul>
       <div className="peek" aria-hidden="true">
         <div className={`peek-card${peek === 'work' ? ' is-up' : ''}`}>
-          {screen && <img src={screen.src} alt="" loading="lazy" />}
+          {screen && <img src={screen.src} width="472" height="1024" alt="" loading="lazy" />}
         </div>
         <div className={`peek-card peek-paper${peek === 'story' ? ' is-up' : ''}`}>
           <StoryDrawing id="house" />
         </div>
         {DRAWINGS.length > 0 && (
           <div className={`peek-card${peek === 'art' ? ' is-up' : ''}`}>
-            <img src={DRAWINGS[0].src} alt="" loading="lazy" />
+            <img src="/drawings/rider-peek.webp" width="360" height="624" alt="" loading="lazy" />
           </div>
         )}
       </div>

@@ -15,6 +15,7 @@ import Drawings from './components/Drawings';
 import { whatsappLink, EMAIL } from './lib/contact';
 import Story from './components/Story';
 import Contents from './components/Contents';
+import Heading from './components/Heading';
 import { useViews } from './lib/views';
 import TryIt from './components/TryIt';
 import Pencil from './components/Pencil';
@@ -92,8 +93,11 @@ function useScrollState(progressRef) {
   return { showTop };
 }
 
-function ProjectFeature({ project, picked }) {
+function ProjectFeature({ project, picked, top }) {
   const [first, second] = project.screens || [];
+  // One level under the page title, whichever that is, so no heading level gets skipped.
+  const Name = top ? 'h2' : 'h3';
+  const Sub = top ? 'h3' : 'h4';
   return (
     <article className={`project${picked ? ' is-picked' : ''}`}>
       <div className="project-copy">
@@ -101,19 +105,19 @@ function ProjectFeature({ project, picked }) {
           <span>{project.status}</span>
         </div>
 
-        <h3 className="project-name">
+        <Name className="project-name">
           {project.wordmark === 'inkto' ? (
             <InktoWordmark height={34} className="project-wordmark" />
           ) : (
             project.name
           )}
           <span className="sr-only">{project.wordmark ? project.name : ''}</span>
-        </h3>
+        </Name>
 
         <p className="project-summary">{project.problem}</p>
 
         <div className="project-decision">
-          <h4>{project.decision.title}</h4>
+          <Sub>{project.decision.title}</Sub>
           <p>{project.decision.detail}</p>
         </div>
 
@@ -316,6 +320,11 @@ export default function App() {
             <button type="button" className="pencil-btn" onClick={() => setOnePage((v) => !v)}>
               {onePage ? 'Back to the sketchbook' : 'Read it all on one page'}
             </button>
+            <span className="hero-reach">
+              <a className="pencil-btn" href="/resume.html">Resume</a>
+              <a className="pencil-btn" href={`mailto:${EMAIL}`}>Email me</a>
+              <a className="pencil-btn" href={whatsappLink()} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </span>
           </div>
 
           <Contents />
@@ -324,7 +333,7 @@ export default function App() {
         {/* Work */}
         <section id="work" data-view="work" className={`section container${shown('work')}`} aria-labelledby="work-title">
           <header className="section-head" data-reveal>
-            <h2 id="work-title" className="section-title">Selected work</h2>
+            <Heading main={paged && view === 'work'} id="work-title" className="section-title">Selected work</Heading>
             <p className="section-note">Problems I picked, and what I built for them.</p>
           </header>
 
@@ -345,7 +354,7 @@ export default function App() {
           )}
 
           {FEATURED_PROJECTS.map((project) => (
-            <ProjectFeature key={project.id} project={project} picked={picked === project.id} />
+            <ProjectFeature key={project.id} project={project} picked={picked === project.id} top={paged && view === 'work'} />
           ))}
 
           <div className="see-more-wrap" data-reveal>
@@ -379,7 +388,7 @@ export default function App() {
 
           {showMore && (
             <div id="other-projects" className="other-projects-grid" aria-label="Additional projects">
-              {OTHER_PROJECTS.map((item, idx) => (
+              {OTHER_PROJECTS.filter((item) => item.links.length > 0).map((item, idx) => (
                 <article key={item.id} className="other-card">
                   <div className="other-meta">
                     <span className="other-index">{String(idx + FEATURED_PROJECTS.length + 1).padStart(2, '0')}</span>
@@ -411,14 +420,26 @@ export default function App() {
             </div>
           )}
 
+          {showMore && (
+            <div className="unlinked">
+              <h3>No public link yet</h3>
+              <ul>
+                {OTHER_PROJECTS.filter((item) => item.links.length === 0).map((item) => (
+                  <li key={item.id}>
+                    <strong>{item.name}</strong> {item.summary}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
 
-        <Drawings items={DRAWINGS} paged={paged} theme={theme} className={shown('drawings')} />
+        <Drawings items={DRAWINGS} paged={paged} main={paged && view === 'drawings'} theme={theme} className={shown('drawings')} />
 
         {/* Story */}
         <section id="about" data-view="story" className={`section container${shown('story')}`} aria-labelledby="about-title">
           <header className="section-head">
-            <h2 id="about-title" className="section-title">The story so far</h2>
+            <Heading main={paged && view === 'story'} id="about-title" className="section-title">The story so far</Heading>
             <p className="section-note">Walk it with me.</p>
           </header>
 
@@ -463,10 +484,10 @@ export default function App() {
 
         {/* Contact */}
         <section id="contact" data-view="contact" className={`section contact container${shown('contact')}`} aria-labelledby="contact-title">
-          <h2 id="contact-title" className="contact-title" data-reveal>
+          <Heading main={paged && view === 'contact'} id="contact-title" className="contact-title" data-reveal>
             Have a problem worth solving?
             <span className="hero-title-muted">Write to me.</span>
-          </h2>
+          </Heading>
           <p className="contact-lead" data-reveal>
             I&rsquo;m open to junior, freelance and contract work.
           </p>

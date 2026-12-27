@@ -3,8 +3,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 const BRUSH = 30;
 
 /** A drawing hidden under shading. Rub it (mouse or finger) or press the button to see it. */
-function Drawing({ item, paged, theme, onOpen }) {
-  const [revealed, setRevealed] = useState(false);
+import Heading from './Heading';
+
+function Drawing({ item, paged, theme, onOpen, bare }) {
+  // The first one is left uncovered, so visitors can see what is under the others.
+  const [revealed, setRevealed] = useState(bare);
   const frameRef = useRef(null);
   const canvasRef = useRef(null);
   const last = useRef(null);
@@ -125,7 +128,7 @@ function Drawing({ item, paged, theme, onOpen }) {
   );
 }
 
-export default function Drawings({ items, paged, theme, className = '' }) {
+export default function Drawings({ items, paged, main, theme, className = '' }) {
   const [open, setOpen] = useState(null);
   const dialogRef = useRef(null);
 
@@ -137,12 +140,12 @@ export default function Drawings({ items, paged, theme, className = '' }) {
   return (
     <section id="drawings" data-view="drawings" className={`section container${className}`} aria-labelledby="drawings-title">
       <header className="section-head">
-        <h2 id="drawings-title" className="section-title">Drawings</h2>
+        <Heading main={main} id="drawings-title" className="section-title">Drawings</Heading>
         <p className="section-note">Biro on lined paper. Some of it is fan art.</p>
       </header>
       <div className="drawings-row">
         {items.map((d) => (
-          <Drawing key={d.src} item={d} paged={paged} theme={theme} onOpen={setOpen} />
+          <Drawing key={d.src} bare={d === items[0]} item={d} paged={paged} theme={theme} onOpen={setOpen} />
         ))}
       </div>
       <dialog ref={dialogRef} className="lightbox" aria-label={open?.title} onClose={() => setOpen(null)}>

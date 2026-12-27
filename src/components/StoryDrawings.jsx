@@ -62,11 +62,13 @@ function ExerciseBook() {
 
 const DRAWN = { house: House, name: ExerciseBook };
 
-export default function StoryDrawing({ id, label, className = '', night }) {
+export default function StoryDrawing({ id, label, className = '', night, width, height }) {
   const Shape = DRAWN[id];
   return (
     <svg
       viewBox="0 0 400 360"
+      width={width}
+      height={height}
       className={`sketch ${className}`.trim()}
       role={label ? 'img' : undefined}
       aria-label={label || undefined}

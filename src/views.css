@@ -10,6 +10,11 @@ html.views [data-view]:not(.is-view) {
   display: none;
 }
 
+/* A link straight to another view waits for the app instead of flashing home first. */
+html.views[data-start] main {
+  visibility: hidden;
+}
+
 html.views main {
   min-height: calc(100vh - var(--header-h) - 6rem);
 }
@@ -330,5 +335,91 @@ html.views .contact {
   .drawing-cover,
   .drawing-btn {
     display: none !important;
+  }
+}
+
+/* ---------- Home: ways to reach me ---------- */
+.hero-reach {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+/* ---------- Unlinked projects ---------- */
+.unlinked {
+  max-width: 44rem;
+  margin: 2.5rem auto 0;
+}
+
+.unlinked h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.unlinked ul {
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.unlinked li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.unlinked strong {
+  color: var(--fg);
+  margin-right: 0.4rem;
+}
+
+/* ---------- Work on narrow screens: say what it is before showing it ---------- */
+@media (max-width: 860px) {
+  .project-copy {
+    display: contents;
+  }
+
+  .project {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .project-meta {
+    order: -3;
+  }
+
+  .project-name {
+    order: -2;
+  }
+
+  .project-summary {
+    order: -1;
+    margin-bottom: 1.5rem;
+  }
+
+  .project .project-visual {
+    order: 0;
+    align-self: center;
+    width: 100%;
+  }
+
+  .project .project-copy > * {
+    order: 1;
+  }
+
+  .project .project-copy > .project-meta {
+    order: -3;
+  }
+
+  .project .project-copy > .project-name {
+    order: -2;
+  }
+
+  .project .project-copy > .project-summary {
+    order: -1;
+  }
+
+  .project .project-copy > .project-links {
+    margin-top: 1rem;
   }
 }

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/og-image.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Francis Naga — Software Developer & Product Builder</title>
@@ -17,9 +17,10 @@
     <meta property="og:url" content="https://www.francisnaga.site/" />
     <meta property="og:title" content="Francis Naga — Software Developer & Product Builder" />
     <meta property="og:description" content="Francis Naga is a Nigerian software developer and Marine Engineering student who builds for web and Android, and draws." />
-    <meta property="og:image" content="https://www.francisnaga.site/og-image.png" />
+    <meta property="og:image" content="https://www.francisnaga.site/share.png" />
     <meta property="og:width" content="1200" />
     <meta property="og:height" content="630" />
+    <meta property="og:image:alt" content="I'm Naga. I build software, study Marine Engineering and draw." />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter / X Cards -->
@@ -27,7 +28,7 @@
     <meta name="twitter:url" content="https://www.francisnaga.site/" />
     <meta name="twitter:title" content="Francis Naga — Software Developer & Product Builder" />
     <meta name="twitter:description" content="Francis Naga is a Nigerian software developer and Marine Engineering student who builds for web and Android, and draws." />
-    <meta name="twitter:image" content="https://www.francisnaga.site/og-image.png" />
+    <meta name="twitter:image" content="https://www.francisnaga.site/share.png" />
     <meta name="twitter:creator" content="@francisnaga" />
 
     <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -45,6 +46,19 @@
           }
           document.documentElement.setAttribute('data-theme', mode);
         } catch (e) {}
+        // The home page shows one view at a time. Say so before the first paint so nothing jumps.
+        if (location.pathname !== '/') return;
+        var root = document.documentElement;
+        root.classList.add('views');
+        if (location.hash && location.hash !== '#top') root.setAttribute('data-start', '');
+        var undo = function () {
+          if (root.classList.contains('hydrated')) return;
+          root.classList.remove('views');
+          root.removeAttribute('data-start');
+        };
+        // If the app never loads, fall back to the whole page.
+        window.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') undo(); }, true);
+        setTimeout(undo, 10000);
       })()
     </script>
 

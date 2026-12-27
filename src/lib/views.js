@@ -52,7 +52,12 @@ export function useViews() {
   const paged = hydrated && !onePage;
 
   useEffect(() => {
-    document.documentElement.classList.toggle('views', paged);
+    // Before hydration finishes, leave the class that index.html set.
+    if (!hydrated) return undefined;
+    const root = document.documentElement;
+    root.classList.add('hydrated');
+    root.removeAttribute('data-start');
+    root.classList.toggle('views', paged);
     // A direct link such as /#about has already made the browser scroll down the long page.
     const toTop = () => window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     if (paged && window.location.hash in VIEWS) {
@@ -61,9 +66,9 @@ export function useViews() {
     }
     return () => {
       window.removeEventListener('load', toTop);
-      document.documentElement.classList.remove('views');
+      root.classList.remove('views');
     };
-  }, [paged]);
+  }, [hydrated, paged]);
 
   useEffect(() => {
     if (!paged) return undefined;

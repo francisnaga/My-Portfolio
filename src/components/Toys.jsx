@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { TRACKS, useTune } from '../lib/useTune';
+import { titleCase } from '../lib/titleCase';
 
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- The first script: fix the capital letters in a sheet ---------- */
 const START = ['ada obi', 'emeka eze', 'tari dokubo'];
-const titleCase = (text) => text.replace(/(^|[\s'-])(\p{L})/gu, (_, gap, letter) => gap + letter.toUpperCase());
 
 export function OldSheet() {
   const [cells, setCells] = useState(START);
@@ -86,66 +87,10 @@ export function OldSheet() {
   );
 }
 
-/* ---------- A stand-in for the music player: two tiny loops made in the browser ---------- */
-const STEP = 0.24;
-const TRACKS = [
-  { name: 'attempt_one', notes: [392, 0, 523, 494, 392, 0, 330, 392, 440, 0, 587, 523, 440, 392, 330, 0] },
-  { name: 'attempt_two', notes: [262, 330, 392, 330, 294, 370, 440, 370, 247, 294, 392, 294, 262, 330, 523, 0] },
-];
-
+/* ---------- A stand-in for the music player ---------- */
 export function Player({ active }) {
   const [track, setTrack] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const audio = useRef(null);
-  const timer = useRef(0);
-  const nodes = useRef([]);
-
-  const silence = useCallback(() => {
-    window.clearTimeout(timer.current);
-    nodes.current.forEach((node) => node.stop());
-    nodes.current = [];
-  }, []);
-
-  const loop = useCallback(function play(index) {
-    const ctx = audio.current;
-    nodes.current = [];
-    TRACKS[index].notes.forEach((frequency, i) => {
-      if (!frequency) return;
-      const at = ctx.currentTime + 0.05 + i * STEP;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'square';
-      osc.frequency.value = frequency;
-      gain.gain.setValueAtTime(0.045, at);
-      gain.gain.exponentialRampToValueAtTime(0.001, at + STEP * 0.9);
-      osc.connect(gain).connect(ctx.destination);
-      osc.start(at);
-      osc.stop(at + STEP);
-      nodes.current.push(osc);
-    });
-    timer.current = window.setTimeout(() => play(index), TRACKS[index].notes.length * STEP * 1000);
-  }, []);
-
-  const start = (index) => {
-    silence();
-    const Context = window.AudioContext || window.webkitAudioContext;
-    if (!Context) return;
-    audio.current ||= new Context();
-    audio.current.resume();
-    loop(index);
-    setPlaying(true);
-  };
-  const stop = useCallback(() => {
-    silence();
-    setPlaying(false);
-  }, [silence]);
-
-  // Turning the page or leaving the story stops the music.
-  if (!active && playing) setPlaying(false);
-  useEffect(() => {
-    if (!active) silence();
-  }, [active, silence]);
-  useEffect(() => silence, [silence]);
+  const { playing, start, stop } = useTune(active);
 
   const change = () => {
     const next = (track + 1) % TRACKS.length;

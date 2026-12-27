@@ -13,7 +13,7 @@ This document describes the site as it is built today. If the code and this file
 
 - **Voice:** reserved and concrete. Show the work; no selling, no self-praise. Focused tools and products, no buzzwords, no template talk.
 - **Look:** paper and ink. Neutral black or off-white, no accent colour, no glows, near-square corners. The only colour is the red margin of an exercise book, plus status colours in demos.
-- **Interaction first:** the story is a walk (`Walk.jsx`): page scroll moves the figure through six places, and each has something to do (`Toys.jsx`). Reduced motion, one-page and no-JavaScript visitors get the same chapters as a list.
+- **Interaction first:** the story is a small game (`Game.jsx`, scenery in `GameScenery.jsx`, rules in `src/lib/game.js`): one world, six places. The visitor walks and jumps, finds something in each place, and that opens the gate to the next. It can be skipped at any point. Reduced motion, one-page and no-JavaScript visitors get the same chapters as a list.
 - **Themes:** dark and light, both supported. The first visit follows the OS setting (`prefers-color-scheme`); the toggle (or the `T` key) saves the choice in `localStorage`. An inline script in `index.html` sets `data-theme` on `<html>` before paint to avoid a flash.
 
 ### Logo
@@ -26,7 +26,7 @@ This document describes the site as it is built today. If the code and this file
 </svg>
 ```
 
-Static assets in `public/`: `favicon.svg`, `logo.svg`, `logo-white.svg`, `og-image.png` (1200x630).
+Static assets in `public/`: `favicon.svg`, `logo.svg`, `logo-white.svg`, `share.png` (1200x630, link previews), `apple-touch-icon.png` (180x180).
 
 ---
 
@@ -34,19 +34,19 @@ Static assets in `public/`: `favicon.svg`, `logo.svg`, `logo-white.svg`, `og-ima
 
 | Token | Dark | Light | Use |
 | :--- | :--- | :--- | :--- |
-| `--bg` | `#121211` | `#faf9f6` | Page background |
-| `--bg-raised` | `#1a1a19` | `#ffffff` | Cards |
-| `--fg` | `#f5f4f1` | `#151514` | Text |
-| `--muted` | `#a4a29d` | `#64625d` | Secondary text |
-| `--faint` | `#8e8c87` | `#6e6b66` | Meta text |
-| `--line` / `--line-strong` | `#262624` / `#3a3936` | `#e8e6e1` / `#d3d0ca` | Borders |
-| `--btn-bg` / `--btn-fg` | `#f5f4f1` / `#121211` | `#151514` / `#faf9f6` | Solid buttons |
+| `--bg` | `#0d0d0d` | `#f5f5f2` | Page background |
+| `--bg-raised` | `#151515` | `#ffffff` | Cards |
+| `--fg` | `#ededea` | `#171716` | Text |
+| `--muted` | `#a5a5a0` | `#555551` | Secondary text |
+| `--faint` | `#8d8d87` | `#5f5f5a` | Meta text (kept at 4.5:1 or better) |
+| `--line` / `--line-strong` | `#222221` / `#383836` | `#e2e2dd` / `#c6c6c0` | Borders |
+| `--btn-bg` / `--btn-fg` | `#ededea` / `#0d0d0d` | `#171716` / `#f5f5f2` | Solid buttons |
 
 - **Fonts:** Inter (400, 500, 600, 700) for text; JetBrains Mono (400, 500) via `--mono` for small technical labels. Loaded from Google Fonts with `display=swap`.
 - **Layout:** `.container` max width `68rem`; reading text max `40rem`; sticky header `64px` (`58px` under 680px).
 - **Shape:** cards `14px` radius, buttons and tags are pills (`999px`), card images `12px`.
 - **Motion:** easing `cubic-bezier(0.22, 1, 0.36, 1)`; short hover lifts; everything is switched off under `prefers-reduced-motion`.
-- **Breakpoints:** 860px (grids collapse to one column) and 680px (hamburger nav, full-width buttons).
+- **Breakpoints:** 860px (grids collapse to one column) and 860px also switches to the hamburger nav; 680px (full-width buttons); 520px tall and 560px wide (sideways phones).
 
 ---
 
@@ -83,8 +83,9 @@ Each featured project has a small "try the decision" illustration (`TryIt.jsx`),
 
 - **Stack:** React 19, Vite 8, plain CSS (no Tailwind, no animation library, no icon library).
 - **Lint:** `npm run lint` (Oxlint). Keep it at zero warnings.
+- **Tests:** `npm test` after a build (`tests/`): game rules, every local link and image resolves, sitemap and manifest, no image over 200 KB. CI runs `scripts/guard.sh` first, then lint, build and tests.
 - **Build:** `npm run build` (includes pre-render). Output in `dist/`.
-- **Deploy:** GitHub to Vercel (`vercel.json`: security headers, long cache for `/assets`, SPA rewrite).
+- **Deploy:** GitHub to Vercel (`vercel.json`: security headers, long cache for `/assets`, one day for `/projects`, rewrites for `/work/<id>` and the SPA fallback).
 - **Security rule:** the repo must contain no obfuscated or minified code in config files, no `.vscode` auto-run tasks, and no lifecycle scripts. Review any change to `package.json` scripts, `vite.config.js` and `postcss.config.*`.
 
 ## Views (`src/lib/views.js`, `src/views.css`)

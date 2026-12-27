@@ -126,14 +126,14 @@ export const FEATURED_PROJECTS = [
     headline: 'Predictive maintenance decision-support for continuous-process plants',
     audience: 'Reliability and maintenance engineers in heavy industry and marine engineering',
     metaDescription:
-      'CemGuard is a predictive maintenance and reliability platform with physics-based digital twins and Weibull failure modelling, built by Francis Naga with Next.js and TypeScript.',
+      'CemGuard is a predictive maintenance and reliability platform with a simulated equipment view and Weibull failure modelling, built by Francis Naga with Next.js and TypeScript.',
     schema: { type: 'SoftwareSourceCode', language: 'TypeScript' },
     summary:
       'Predictive maintenance and reliability decision-support platform for heavy continuous-process plants and marine engineering.',
     built: [
-      'Physics-engine driven 3D SVG digital twins mathematically bound to simulated sensor telemetry',
+      '3D-style SVG equipment views driven by simulated sensor readings',
       'Weibull failure distribution modeling linking mechanical stress to failure probability',
-      'Dynamic financial risk translation quantifying plant downtime exposure at a modelled ₦54M/hour',
+      'An estimate of downtime cost, based on an assumed ₦54M per hour',
     ],
     stack: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'Recharts', 'Zustand', 'Supabase'],
     links: [
@@ -141,15 +141,15 @@ export const FEATURED_PROJECTS = [
     decisions: [
       {
         area: 'Visual Telemetry',
-        title: 'Sensor values bound directly into interactive equipment twins',
+        title: 'Sensor values drawn onto the equipment itself',
         detail:
-          'Links mechanical stress readings and Weibull failure curves to 3D SVG plant visuals instead of forcing reliability teams to scan isolated rows of numbers.',
+          'Simulated stress readings and Weibull curves appear on SVG plant visuals instead of rows of numbers.',
       },
       {
         area: 'Risk Translation',
         title: 'Technical failure probability paired with downtime exposure',
         detail:
-          'Models unplanned stoppage impact at ₦54M/hour alongside machine health metrics so engineers and plant leadership act from one shared view.',
+          'Shows an assumed ₦54M per hour stoppage cost beside machine health, so engineers and managers see one picture.',
       },
     ],
     screens: [
@@ -270,7 +270,7 @@ export const OTHER_PROJECTS = [
     summary:
       'Automated invoicing and client management suite built for Nigerian freelancers and small businesses.',
     highlights:
-      'Integrated Paystack checkout, automated VAT/WHT tax compliance, and instant WhatsApp invoice delivery.',
+      'Paystack checkout, VAT/WHT calculation and WhatsApp invoice delivery.',
     stack: ['Next.js', 'TypeScript', 'Paystack API', 'Tailwind CSS'],
     links: [
     ],

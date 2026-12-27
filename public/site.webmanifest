@@ -1,21 +1,21 @@
 {
-  "name": "Francis Naga // Software Developer & Builder",
+  "name": "Francis Naga",
   "short_name": "Francis Naga",
-  "description": "Minimalist portfolio of Francis Naga, software developer based in Nigeria.",
+  "description": "Francis Naga (Naga), a Nigerian software developer and Marine Engineering student who builds for web and Android, and draws.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#131415",
-  "theme_color": "#131415",
+  "background_color": "#121211",
+  "theme_color": "#121211",
   "icons": [
     {
       "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "/og-image.png",
-      "sizes": "1200x630",
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
       "type": "image/png"
     }
   ]

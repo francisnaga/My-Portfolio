@@ -1,54 +1,60 @@
 import { useState, useSyncExternalStore } from 'react';
 import StoryDrawing from './StoryDrawings';
 import { OldSheet, Player, SketchPad } from './Toys';
-import Walk from './Walk';
+import Game from './Game';
 
 const CHAPTERS = [
   {
     id: 'house',
+    task: 'Jump and grab the crayon.',
+    after: 'Your house draws itself. Tap it for night.',
     title: 'Primary 2',
     short: 'Primary 2',
     lines: ['Come on. It starts here.', 'The first drawings I remember making were Ben 10 and the house we were living in.'],
     hint: 'Tap the house.',
-    size: 0.58,
   },
   {
     id: 'mum',
+    task: 'Jump on the enter key to run the script.',
+    after: 'Names fixed.',
     title: 'Mum\u2019s computer',
     short: 'Mum\u2019s PC',
     lines: ['An old PC for her civil service work. I watched Nature Wild on it, a lot.', 'Then I built my first thing: a small Python script for her Excel sheets.'],
     hint: 'The idea, rebuilt. Run it.',
-    size: 0.68,
   },
   {
     id: 'name',
+    task: 'Jump for the four letters.',
+    after: 'That\u2019s the name.',
     title: 'A new name',
     short: 'Naga',
     lines: ['Secondary school is where I became Naga.', 'Official papers still say Francis Chibundo Efobi.'],
     hint: 'Tap the book to write it again.',
-    size: 0.8,
   },
   {
     id: 'code',
+    task: 'Jump on the play key. It has sound.',
+    after: 'Jump on it again to stop.',
     title: 'My own computer',
     short: 'My PC',
     lines: ['Senior secondary. My parents got me one.', 'CodePen, then ChatGPT, then fighting the code until I understood it.', 'My first coding-lesson project was a music player. It died with that machine.'],
     hint: 'This one is a small stand-in.',
-    size: 0.9,
   },
   {
     id: 'now',
+    task: 'Jump for your name tag.',
+    after: 'Uniform on.',
     title: 'Nigeria Maritime University',
     short: 'NMU',
     lines: ['Marine Engineering, with software alongside it. CTO at Builditt Limited.', 'Even the uniform says Naga.'],
-    size: 1,
   },
   {
     id: 'draw',
+    task: 'Pick up the pencil.',
+    after: 'Your turn.',
     title: 'I draw',
     short: 'I draw',
-    lines: ['Biro, mostly, on whatever is lined.', 'Your turn.'],
-    size: 1,
+    lines: ['Biro, mostly, on whatever is lined.'],
   },
 ];
 
@@ -107,14 +113,14 @@ export default function Story({ paged, open }) {
   const canWalk = paged && !reduced;
 
   if (canWalk && !reading) {
-    return <Walk chapters={CHAPTERS} open={open} onRead={() => setReading(true)} renderArt={(id, state) => <Art id={id} {...state} />} />;
+    return <Game chapters={CHAPTERS} open={open} onRead={() => setReading(true)} />;
   }
 
   return (
     <div className="story">
       {canWalk && (
         <button type="button" className="pencil-btn story-back" onClick={() => setReading(false)}>
-          Walk it instead
+          Play it instead
         </button>
       )}
       <ol className="story-chapters">

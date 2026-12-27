@@ -1,15 +1,15 @@
 # Francis Naga
 
-> Personal portfolio and systems engineering showcase of Efobi Francis Chibundo (Francis Naga), software developer, CTO at Builditt, and marine engineering student based in Nigeria. Building focused digital products across web, mobile, and document automation.
+> Portfolio of Efobi Francis Chibundo (Francis Naga), software developer, CTO at Builditt, and marine engineering student based in Nigeria. Building focused digital products across web, mobile, and document automation.
 
 ## Role
 - CTO (Product and Frontend), Builditt Limited. Contact: hello@francisnaga.site.
 
-## Verified Flagship Projects
+## Main projects
 - [Notes](https://study.francisnaga.site): Paid, copy-protected course notes and past questions platform for Nigeria Maritime University students with Paystack checkout, server-stamped per-student PDF watermarks, single-device sessions, and offline reading (Next.js 16, React 19, TypeScript, Supabase, Paystack, PDF.js, pdf-lib).
 - [docproof](https://docproof.francisnaga.site): Prototype AI agent that extracts facts from legal documents with a source quote for each, with evals and an MCP server (Python, FastMCP, Gemini).
 - [Inkto Android App](https://play.google.com/store/apps/details?id=com.inkto.app): Native Android document scanning and audio transcription utility built with Kotlin, Jetpack Compose, Room DB, and ML Kit OCR.
-- CemGuard (prototype, simulated data): Predictive maintenance and reliability decision-support platform linking physics-engine digital twins to simulated sensor telemetry (Next.js 15, TypeScript, Recharts, Zustand).
+- CemGuard (prototype, simulated data): Predictive maintenance and reliability decision-support platform running on simulated sensor data (Next.js 15, TypeScript, Recharts, Zustand).
 
 ## Project Pages
 - [Notes case study](https://www.francisnaga.site/work/notes): Paid, watermarked exam-prep course packs and protected reader for NMU students.
