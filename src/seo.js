@@ -1,6 +1,5 @@
 // Per-page <head> data used by scripts/prerender.mjs (project pages). The home page keeps the
 // hand-written head in index.html.
-import { FEATURED_PROJECTS } from './data/projects.js';
 import { SITE_URL, projectPath } from './routes.js';
 
 const PERSON_ID = `${SITE_URL}/#person`;
@@ -43,4 +42,14 @@ export function projectHead(project) {
   };
 }
 
-export const allProjectHeads = () => FEATURED_PROJECTS.map((p) => ({ id: p.id, ...projectHead(p) }));
+export function storyHead() {
+  const url = `${SITE_URL}/story`;
+  const title = 'The longer story | Francis Naga';
+  const description = 'How Francis Naga got from a Python script on his mum\u2019s work computer to building web and Android apps, told as a short walk.';
+  return {
+    title,
+    description,
+    url,
+    jsonLd: { '@context': 'https://schema.org', '@type': 'AboutPage', name: title, url, about: { '@id': PERSON_ID } },
+  };
+}

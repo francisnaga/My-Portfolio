@@ -2,14 +2,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 const BRUSH = 30;
 
-/** A drawing hidden under shading. Rub it (mouse or finger) or press the button to see it. */
-function Drawing({ item, paged, theme, onOpen }) {
-  const [revealed, setRevealed] = useState(false);
+/** One drawing. Shown by default; when covered, rub it (mouse or finger) or press the button. */
+function Drawing({ item, covered, theme, onReveal, onOpen }) {
   const frameRef = useRef(null);
   const canvasRef = useRef(null);
   const last = useRef(null);
   const moves = useRef(0);
-  const covered = paged && !revealed;
 
   const paint = useCallback(() => {
     const canvas = canvasRef.current;
@@ -34,9 +32,9 @@ function Drawing({ item, paged, theme, onOpen }) {
     }
     ctx.globalAlpha = 1;
     ctx.fillStyle = graphite;
-    ctx.font = '600 15px Inter, sans-serif';
+    ctx.font = "600 15px 'Instrument Sans Variable', sans-serif";
     ctx.textAlign = 'center';
-    ctx.fillText('Rub side to side', w / 2, h / 2);
+    ctx.fillText('Rub to reveal', w / 2, h / 2);
   }, []);
 
   useEffect(() => {
@@ -78,7 +76,7 @@ function Drawing({ item, paged, theme, onOpen }) {
       total += 1;
       if (data[i] === 0) clear += 1;
     }
-    if (clear / total > 0.45) setRevealed(true);
+    if (clear / total > 0.45) onReveal(item.src);
   };
   const lift = () => {
     last.current = null;
@@ -86,7 +84,7 @@ function Drawing({ item, paged, theme, onOpen }) {
 
   return (
     <figure className="drawing" style={{ '--ratio': item.width / item.height }}>
-      <div ref={frameRef} className={`drawing-frame${revealed ? ' is-revealed' : ''}`}>
+      <div ref={frameRef} className="drawing-frame">
         <img
           src={item.src}
           alt={`${item.title}, a ${item.medium.toLowerCase()} drawing by Naga`}
@@ -95,12 +93,12 @@ function Drawing({ item, paged, theme, onOpen }) {
           loading="lazy"
           decoding="async"
         />
-        {paged && (
+        {covered && (
           <canvas
             ref={canvasRef}
             className="drawing-cover"
             aria-hidden="true"
-            onPointerMove={covered ? rub : undefined}
+            onPointerMove={rub}
             onPointerDown={lift}
             onPointerUp={lift}
             onPointerLeave={lift}
@@ -110,49 +108,57 @@ function Drawing({ item, paged, theme, onOpen }) {
       </div>
       <figcaption>
         <span>{item.title}</span>
-        <span>
-          {item.medium}
-          {item.year ? `, ${item.year}` : ''}
-        </span>
-      </figcaption>
-      {paged && (
-        <button type="button" className="drawing-btn" onClick={() => (revealed ? onOpen(item) : setRevealed(true))}>
-          {revealed ? 'View larger' : 'Show me'}
+        <button type="button" className="text-btn" onClick={() => (covered ? onReveal(item.src) : onOpen(item))}>
+          {covered ? 'Show me' : 'View larger'}
           <span className="sr-only">: {item.title}</span>
         </button>
-      )}
+      </figcaption>
     </figure>
   );
 }
 
-export default function Drawings({ items, paged, theme, className = '' }) {
-  const [open, setOpen] = useState(null);
-  const dialogRef = useRef(null);
-
-  useEffect(() => {
-    if (open && !dialogRef.current.open) dialogRef.current.showModal();
-  }, [open]);
+export default function Drawings({ items, theme, onOpen, onPencil }) {
+  const [hidden, setHidden] = useState(false);
+  const [found, setFound] = useState([]);
 
   if (!items.length) return null;
+
+  const toggle = () => {
+    setFound([]);
+    setHidden((v) => !v);
+  };
+
   return (
-    <section id="drawings" data-view="drawings" className={`section container${className}`} aria-labelledby="drawings-title">
-      <header className="section-head">
+    <section id="drawings" className="section drawings container" aria-labelledby="drawings-title">
+      <div className="drawings-intro">
         <h2 id="drawings-title" className="section-title">Drawings</h2>
-        <p className="section-note">Biro on lined paper. Some of it is fan art.</p>
-      </header>
+        <p>
+          Biro on lined paper. The first things I remember drawing are Ben 10 and the house we lived in. I stopped for a
+          while in secondary school, and I&rsquo;m drawing again. Some of these are fan art.
+        </p>
+        <div className="drawings-actions">
+          <button type="button" className="text-btn" onClick={onPencil}>
+            Draw on this page
+          </button>
+          <button type="button" className="text-btn" onClick={toggle} aria-pressed={hidden}>
+            {hidden ? 'Uncover them' : 'Cover them and rub to reveal'}
+          </button>
+        </div>
+      </div>
       <div className="drawings-row">
-        {items.map((d) => (
-          <Drawing key={d.src} item={d} paged={paged} theme={theme} onOpen={setOpen} />
+        {items.map((item) => (
+          <Drawing
+            key={item.src}
+            item={item}
+            theme={theme}
+            covered={hidden && !found.includes(item.src)}
+            onReveal={(src) => setFound((all) => [...all, src])}
+            onOpen={(d) =>
+              onOpen({ label: d.title, images: [{ src: d.src, alt: d.title, width: d.width, height: d.height }] })
+            }
+          />
         ))}
       </div>
-      <dialog ref={dialogRef} className="lightbox" aria-label={open?.title} onClose={() => setOpen(null)}>
-        {open && (
-          <form method="dialog">
-            <img src={open.src} alt={open.title} width={open.width} height={open.height} />
-            <button type="submit" className="btn btn-ghost">Close</button>
-          </form>
-        )}
-      </dialog>
     </section>
   );
 }

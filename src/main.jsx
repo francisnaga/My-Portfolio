@@ -1,9 +1,11 @@
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
-import './index.css';
-import './story.css';
-import './views.css';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import './styles/site.css';
+import './styles/story.css';
 import Root from './Root.jsx';
+import { resolveRoute } from './routes.js';
 
 const root = document.getElementById('root');
 const app = (
@@ -12,9 +14,9 @@ const app = (
   </StrictMode>
 );
 
-// The production build ships pre-rendered HTML (see scripts/prerender.mjs), so hydrate it.
-// In `vite dev` the root is empty and the app renders from scratch.
-if (root.hasChildNodes()) {
+// The production build ships pre-rendered HTML (see scripts/prerender.mjs), so hydrate it. A host that
+// falls back to the home page's HTML for another path, and `vite dev` with its empty root, render afresh.
+if (root.dataset.page === resolveRoute(window.location.pathname).path) {
   hydrateRoot(root, app);
 } else {
   createRoot(root).render(app);

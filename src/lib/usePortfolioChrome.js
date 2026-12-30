@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef, useSyncExternalStore } from 'react';
 import { EMAIL } from './contact';
-import { openSection } from './views';
+import { openSection } from './sections';
 
 const subscribeNoop = () => () => {};
 const getClientShortcut = () =>

@@ -1,41 +1,27 @@
-import React, { useState } from 'react';
-import Logo from '../components/Logo';
-import IPhone from '../components/IPhone';
-import ThemeToggle from '../components/ThemeToggle';
-import CommandButton from '../components/CommandButton';
+import { useCallback, useState } from 'react';
+import SiteHeader from '../components/SiteHeader';
+import SiteFooter from '../components/SiteFooter';
 import CommandMenu from '../components/CommandMenu';
 import Toast from '../components/Toast';
+import Shot from '../components/Shot';
+import Lightbox from '../components/Lightbox';
+import TryIt from '../components/TryIt';
 import { useTheme } from '../lib/theme';
 import { usePortfolioChrome } from '../lib/usePortfolioChrome';
-import { FEATURED_PROJECTS } from '../data/projects';
+import { CASE_PROJECTS } from '../data/projects';
 import { projectPath } from '../routes';
 
-const CURRENT_YEAR = new Date().getFullYear();
-
-/** Dedicated page for one featured project: /work/<id>. Pre-rendered at build time. */
+/** Dedicated page for one project: /work/<id>. Pre-rendered at build time. */
 export default function ProjectPage({ project }) {
   const { theme, toggleTheme } = useTheme();
-  const screens = project.screens || [];
-  const [first, second] = screens;
-  const [activeScreen, setActiveScreen] = useState(second ? 1 : 0);
-  const others = FEATURED_PROJECTS.filter((p) => p.id !== project.id);
-
-  const {
-    isCmdOpen,
-    setIsCmdOpen,
-    toast,
-    shortcutLabel,
-    handleToggleTheme,
-    copyEmail,
-  } = usePortfolioChrome({ theme, toggleTheme, isProjectPage: true });
-
-  const onTabKeyDown = (e) => {
-    if (screens.length < 2) return;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-      e.preventDefault();
-      setActiveScreen((prev) => (prev === 0 ? 1 : 0));
-    }
-  };
+  const [view, setView] = useState(null);
+  const closeView = useCallback(() => setView(null), []);
+  const others = CASE_PROJECTS.filter((p) => p.id !== project.id);
+  const { isCmdOpen, setIsCmdOpen, toast, shortcutLabel, handleToggleTheme, copyEmail } = usePortfolioChrome({
+    theme,
+    toggleTheme,
+    isProjectPage: true,
+  });
 
   return (
     <>
@@ -43,26 +29,14 @@ export default function ProjectPage({ project }) {
         Skip to content
       </a>
 
-      <header className="site-header">
-        <div className="header-inner">
-          <a href="/" className="brand-link" aria-label="Naga, home">
-            <Logo size={30} className="brand-logo" />
-            <span className="brand-title">Naga</span>
-          </a>
-          <div className="header-right">
-            <nav className="nav-links" aria-label="Primary">
-              <a href="/#work" className="nav-link">All work</a>
-              <a href="/#contact" className="nav-link">Contact</a>
-            </nav>
+      <SiteHeader
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
+        onMenu={() => setIsCmdOpen(true)}
+        shortcutLabel={shortcutLabel}
+      />
 
-            <CommandButton onClick={() => setIsCmdOpen(true)} shortcutLabel={shortcutLabel} />
-
-            <ThemeToggle theme={theme} onToggle={handleToggleTheme} />
-          </div>
-        </div>
-      </header>
-
-      <main id="main" tabIndex={-1} className="container project-page">
+      <main id="main" tabIndex={-1} className="container case">
         <nav aria-label="Breadcrumb" className="breadcrumb">
           <ol>
             <li><a href="/">Home</a></li>
@@ -71,148 +45,90 @@ export default function ProjectPage({ project }) {
           </ol>
         </nav>
 
-        <article className="project project-detail">
-          <div className="project-copy">
-            <div className="project-meta">
-              <span className="status-dot" aria-hidden="true" />
-              <span>{project.status}</span>
-              <span aria-hidden="true">·</span>
-              <span>{project.platform}</span>
-              <span aria-hidden="true">·</span>
-              <span>{project.year}</span>
-            </div>
-
-            <h1 className="project-name project-name--page">{project.name}</h1>
-            <p className="detail-headline">{project.headline}</p>
-            <p className="project-summary">{project.summary}</p>
-
-            <h2 className="detail-heading">The problem</h2>
-            <p className="project-summary">{project.problem}</p>
-
-            <h2 className="detail-heading">Who it&rsquo;s for</h2>
-            <p className="project-summary">{project.audience}</p>
-
-            <h2 className="detail-heading">What I built</h2>
-            <ul className="project-built" aria-label="What I built">
-              {project.built.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-
-            <h2 className="detail-heading">Built with</h2>
-            <p className="project-stack">{project.stack.join('  ·  ')}</p>
-
-            <p className="project-summary">
-              Designed and built by Naga.
-            </p>
-
-            <div className="project-links">
+        <header className="case-head">
+          <h1 className="case-name">{project.name}</h1>
+          <p className="case-headline">{project.headline}</p>
+          <p className="work-status">
+            {project.status}. {project.platform}, {project.year}.
+          </p>
+          {project.links.length > 0 && (
+            <div className="work-links">
               {project.links.map((link) => (
                 <a
                   key={link.url}
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={link.primary ? 'btn btn-solid' : 'btn btn-ghost'}
+                  className={link.primary ? 'btn btn-solid' : 'btn btn-line'}
                 >
                   {link.label}
-                  <span aria-hidden="true">↗</span>
                 </a>
               ))}
             </div>
-          </div>
-
-          {first && (
-            <div className="detail-visual-col">
-              <div
-                className="project-visual project-visual--interactive"
-                aria-label={`${project.name} screenshots`}
-              >
-                <IPhone
-                  src={first.src}
-                  alt={first.alt}
-                  className={activeScreen === 0 || !second ? 'phone-back phone-is-focused' : 'phone-back'}
-                />
-                {second && (
-                  <IPhone
-                    src={second.src}
-                    alt={second.alt}
-                    className={activeScreen === 1 ? 'phone-front phone-is-focused' : 'phone-front phone-is-back'}
-                  />
-                )}
-              </div>
-
-              {screens.length > 1 && (
-                <div className="screen-switcher">
-                  <div
-                    role="tablist"
-                    aria-label="Inspect screen"
-                    className="segmented-tabs"
-                    onKeyDown={onTabKeyDown}
-                  >
-                    {screens.map((screen, idx) => (
-                      <button
-                        key={screen.src}
-                        type="button"
-                        role="tab"
-                        aria-selected={activeScreen === idx}
-                        tabIndex={activeScreen === idx ? 0 : -1}
-                        className={`segmented-tab${activeScreen === idx ? ' is-active' : ''}`}
-                        onClick={() => setActiveScreen(idx)}
-                      >
-                        <span className="segmented-idx">{String(idx + 1).padStart(2, '0')}</span>
-                        <span>{screen.label || `Screen ${idx + 1}`}</span>
-                      </button>
-                    ))}
-                  </div>
-                  <p className="screen-caption">{screens[activeScreen]?.alt}</p>
-                </div>
-              )}
-            </div>
           )}
-        </article>
+        </header>
 
-        {project.decisions && project.decisions.length > 0 && (
-          <section className="detail-decisions" aria-labelledby="decisions-title">
-            <h2 id="decisions-title" className="detail-heading">UI & System Decisions</h2>
-            <div className="decisions-grid">
-              {project.decisions.map((item, idx) => (
-                <article key={item.title} className="decision-card">
-                  <div className="decision-head">
-                    <span className="decision-num">{String(idx + 1).padStart(2, '0')}</span>
-                    <span className="decision-area">{item.area}</span>
-                  </div>
-                  <h3 className="decision-title">{item.title}</h3>
-                  <p className="decision-detail">{item.detail}</p>
-                </article>
-              ))}
-            </div>
+        <Shot project={project} onOpen={setView} eager />
+
+        <div className="case-body">
+          <p className="case-summary">{project.summary}</p>
+
+          <section>
+            <h2 className="sub-title">The problem</h2>
+            <p>{project.problem}</p>
           </section>
-        )}
+          <section>
+            <h2 className="sub-title">Who it&rsquo;s for</h2>
+            <p>{project.audience}</p>
+          </section>
+          <section>
+            <h2 className="sub-title">What I built</h2>
+            <ul className="built">
+              {project.built.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+          {project.decisions?.length > 0 && (
+            <section>
+              <h2 className="sub-title">Decisions</h2>
+              {project.decisions.map((item) => (
+                <div key={item.title} className="decision">
+                  <h3>{item.title}</h3>
+                  <p>{item.detail}</p>
+                </div>
+              ))}
+            </section>
+          )}
+          {project.limits && (
+            <section>
+              <h2 className="sub-title">What it doesn&rsquo;t do yet</h2>
+              <p>{project.limits}</p>
+            </section>
+          )}
+          <section>
+            <h2 className="sub-title">Built with</h2>
+            <p>{project.stack.join(', ')}. Designed and built by Naga.</p>
+          </section>
+          <TryIt projectId={project.id} />
+        </div>
 
-        <section className="detail-more" aria-labelledby="more-title">
-          <h2 id="more-title" className="detail-heading">More work</h2>
-          <ul className="detail-more-list">
+        <section className="also" aria-labelledby="more-title">
+          <h2 id="more-title" className="sub-title">More work</h2>
+          <ul>
             {others.map((p) => (
               <li key={p.id}>
-                <a href={projectPath(p.id)} className="text-link">{p.name}</a>
-                <span className="detail-more-note">{p.headline}</span>
+                <a href={projectPath(p.id)}>{p.name}</a>
+                <p>{p.headline}</p>
               </li>
             ))}
           </ul>
         </section>
-
       </main>
 
-      <footer className="site-footer container">
-        <div className="footer-left">
-          <span suppressHydrationWarning>&copy; {CURRENT_YEAR} Naga</span>
-          <span className="footer-hotkeys" aria-hidden="true">
-            <kbd>{shortcutLabel}</kbd> menu · <kbd>T</kbd> theme · <kbd>R</kbd> resume
-          </span>
-        </div>
-        <a href="/" className="text-link footer-top">Back to portfolio</a>
-      </footer>
+      <SiteFooter shortcutLabel={shortcutLabel} />
+
+      <Lightbox view={view} onClose={closeView} />
 
       <CommandMenu
         isOpen={isCmdOpen}

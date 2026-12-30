@@ -1,11 +1,11 @@
 {
-  "name": "Francis Naga // Software Developer & Builder",
+  "name": "Francis Naga, Full-Stack Developer",
   "short_name": "Francis Naga",
-  "description": "Minimalist portfolio of Francis Naga, software developer based in Nigeria.",
+  "description": "Websites, web apps and Android apps by Francis Naga, a Full-Stack Developer in Nigeria.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#131415",
-  "theme_color": "#131415",
+  "background_color": "#0b1210",
+  "theme_color": "#0b1210",
   "icons": [
     {
       "src": "/favicon.svg",

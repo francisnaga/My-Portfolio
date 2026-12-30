@@ -171,8 +171,8 @@ export default function Walk({ chapters, open, onRead, renderArt }) {
                 )}
                 {c.id === 'draw' && (
                   <p className="say-links" style={{ '--n': c.lines.length }}>
-                    <a href="#drawings">See my drawings</a>
-                    <a href="#contact">Write to me</a>
+                    <a href="/#drawings">See my drawings</a>
+                    <a href="/#contact">Write to me</a>
                   </p>
                 )}
               </div>

@@ -4,7 +4,7 @@
   </a>
 </p>
 
-<h1 align="center">Francis Naga · Software Developer</h1>
+<h1 align="center">Francis Naga · Full-Stack Developer</h1>
 
 <p align="center">
   <strong>Personal engineering portfolio showcasing production mobile applications, web platforms, and industrial systems. Built with React and Vite.</strong>
@@ -18,12 +18,30 @@
 
 ---
 
-## Flagship Systems
+## Selected work
 
-- [**Notes**](https://study.francisnaga.site) · Watermarked digital course notes and past-question storefront with a canvas-only PDF reader, offline sync, and Paystack checkout.
-- [**Jetty**](https://jetty.francisnaga.site) · Campus marketplace, verified off-campus student accommodation directory, and student services platform for Nigeria Maritime University.
-- [**Inkto**](https://play.google.com/store/apps/details?id=com.inkto.app) · Native Android legal transcription and document scanning engine on Google Play.
-- [**CemGuard**](https://github.com/francisnaga/CemGuard) · Predictive maintenance and reliability decision-support platform with physics-based digital twins.
+- [**Notes**](https://study.francisnaga.site): paid course notes and past questions for NMU students.
+- **Coram** (in development): matters, court dates and tasks for law offices.
+- [**Jetty**](https://jetty.francisnaga.site): campus marketplace and lodge directory.
+- [**Inkto**](https://play.google.com/store/apps/details?id=com.inkto.app): Android document scanning and transcription.
+
+Project copy lives in `src/data/projects.js`. Every claim there should be something the code or the live product does.
+
+## Pages
+
+| Path | What it is |
+| --- | --- |
+| `/` | Hero, selected work, about, drawings, contact |
+| `/work/<id>` | Case study for one project |
+| `/story` | The longer, walkable version of About |
+
+## Run it
+
+```bash
+npm ci
+npm run dev      # local development
+npm run build    # build and pre-render every page into dist/
+```
 
 ---
 
