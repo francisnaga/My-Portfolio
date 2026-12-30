@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
-import { FEATURED_PROJECTS } from '../data/projects';
+import { CASE_PROJECTS } from '../data/projects';
 import { projectPath } from '../routes';
 import { EMAIL } from '../lib/contact';
-import { openSection } from '../lib/views';
+import { openSection } from '../lib/sections';
 import { DRAWINGS } from '../data/drawings';
 
 let cachedDisplayTransitionSupport;
@@ -46,11 +46,11 @@ export default function CommandMenu({
   }, [onClose]);
 
   const items = useMemo(() => {
-    const projectItems = FEATURED_PROJECTS.map((p, idx) => ({
+    const projectItems = CASE_PROJECTS.map((p) => ({
       id: `project-${p.id}`,
-      group: 'Case Studies',
+      group: 'Case studies',
       label: p.name,
-      meta: `${String(idx + 1).padStart(2, '0')} · ${p.platform}`,
+      meta: p.platform,
       keywords: `${p.name} ${p.headline} ${p.stack.join(' ')}`.toLowerCase(),
       run: () => {
         window.location.href = projectPath(p.id);
@@ -59,8 +59,8 @@ export default function CommandMenu({
 
     const sectionItems = [
       { id: 'sec-work', label: 'Selected work', hash: '#work', hint: 'W' },
+      { id: 'sec-about', label: 'About', hash: '#about', hint: 'A' },
       ...(DRAWINGS.length ? [{ id: 'sec-drawings', label: 'Drawings', hash: '#drawings', hint: 'D' }] : []),
-      { id: 'sec-about', label: 'Story', hash: '#about', hint: 'A' },
       { id: 'sec-contact', label: 'Contact', hash: '#contact', hint: 'C' },
     ].map((sec) => ({
       id: sec.id,
@@ -79,6 +79,16 @@ export default function CommandMenu({
     }));
 
     const actionItems = [
+      {
+        id: 'act-story',
+        group: 'Actions',
+        label: 'Read the longer story',
+        meta: 'Page',
+        keywords: 'story walk about childhood',
+        run: () => {
+          window.location.href = '/story';
+        },
+      },
       {
         id: 'act-theme',
         group: 'Actions',

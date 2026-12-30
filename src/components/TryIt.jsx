@@ -80,42 +80,6 @@ function DocproofDemo() {
   );
 }
 
-const DOUBTS = {
-  amount: ['fifty', 'fifteen'],
-  period: ['quarterly', 'yearly'],
-};
-
-function InktoDemo() {
-  const [fixed, setFixed] = useState({});
-  const left = Object.keys(DOUBTS).length - Object.keys(fixed).length;
-  const word = (key) =>
-    fixed[key] ? (
-      <span className="demo-checked">{fixed[key]}</span>
-    ) : (
-      <span className="demo-doubt" role="group" aria-label={`Unsure: ${DOUBTS[key].join(' or ')}`}>
-        {DOUBTS[key].map((option) => (
-          <button key={option} type="button" onClick={() => setFixed((f) => ({ ...f, [key]: option }))}>
-            {option}
-          </button>
-        ))}
-      </span>
-    );
-  return (
-    <>
-      <p className="demo-label">A voice note, typed out. Tap what you actually said.</p>
-      <p className="demo-doc demo-transcript">
-        The rent is {word('amount')} thousand naira, paid {word('period')}.
-      </p>
-      <p className={`demo-verdict${left ? '' : ' is-kept'}`} aria-live="polite">
-        {left ? `${left} ${left === 1 ? 'word' : 'words'} to check before export.` : 'Checked. Ready to export.'}
-      </p>
-      {left === 0 && (
-        <button type="button" className="demo-chip" onClick={() => setFixed({})}>Start again</button>
-      )}
-    </>
-  );
-}
-
 const ETA = 8000;
 const BETA = 2.5;
 const MAX_HOURS = 12000;
@@ -161,7 +125,6 @@ function CemGuardDemo() {
 const DEMOS = {
   notes: { label: 'Stamp a page yourself', Demo: NotesDemo },
   docproof: { label: 'Try to fool it', Demo: DocproofDemo },
-  inkto: { label: 'Check a transcript', Demo: InktoDemo },
   cemguard: { label: 'Wear out a bearing', Demo: CemGuardDemo },
 };
 
@@ -174,7 +137,6 @@ export default function TryIt({ projectId }) {
   return (
     <div className={`tryit${open ? ' is-open' : ''}`}>
       <button type="button" className="tryit-toggle" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((v) => !v)}>
-        <span className="tryit-mark" aria-hidden="true" />
         {open ? 'Close' : label}
       </button>
       <div id={panelId} className="tryit-panel" hidden={!open}>
