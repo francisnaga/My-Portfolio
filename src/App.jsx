@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
+import Dock from './components/Dock';
 import CommandMenu from './components/CommandMenu';
 import Toast from './components/Toast';
 import Shot from './components/Shot';
@@ -109,15 +110,15 @@ export default function App() {
       />
 
       <main id="main" tabIndex={-1}>
-        <section id="top" className="hero container" aria-labelledby="hero-title">
-          <div className="hero-copy">
+        <section id="top" className="hero" aria-labelledby="hero-title">
+          <div className="container hero-inner">
             <h1 id="hero-title" className="hero-title">
-              <span className="hero-hello">Hi, I&rsquo;m Naga.</span> I build websites and apps that save people time.
+              <span>Francis</span> <span>Naga</span>
             </h1>
             <p className="hero-lead">
-              I&rsquo;m a Full-Stack Developer. I take the slow, repetitive parts of work and turn them into software for
-              businesses, teams and individuals.
+              I design and build <em>websites and apps</em>.
             </p>
+            <p className="hero-meta">Full-Stack Developer, Nigeria</p>
             <div className="hero-actions">
               <a href="#work" className="btn btn-solid">
                 Explore my work
@@ -126,28 +127,36 @@ export default function App() {
                 Start a project
               </a>
             </div>
-          </div>
 
-          <figure className="hero-art">
-            <div className="hero-screens">
-              <img
-                className="hero-desk"
-                src="/projects/coram/coram-today.webp"
-                alt="Coram, a practice system, showing the day’s court diary and tasks with sample data"
-                width="1280"
-                height="820"
-                fetchPriority="high"
-              />
-              <img
-                className="hero-phone"
-                src="/projects/notes/notes-landing.webp"
-                alt="Notes, a study platform, showing its course list on a phone"
-                width="472"
-                height="1024"
-              />
-            </div>
-            <figcaption>Coram, in development, shown with sample data. In front, Notes, a paid study platform.</figcaption>
-          </figure>
+            <figure className="frame">
+              <div className="frame-window">
+                <div className="frame-bar" aria-hidden="true">
+                  <span className="frame-dots">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span className="frame-url">study.francisnaga.site</span>
+                </div>
+                <div className="frame-view">
+                  <img
+                    src="/projects/notes/notes-landing.webp"
+                    alt="Notes, a study platform, showing its course list on a phone"
+                    width="472"
+                    height="1024"
+                    fetchPriority="high"
+                  />
+                  <img
+                    src="/projects/notes/notes-reader.webp"
+                    alt="The Notes reader showing a course preview"
+                    width="472"
+                    height="1024"
+                  />
+                </div>
+              </div>
+              <figcaption>Notes, my study platform for students. It&rsquo;s live.</figcaption>
+            </figure>
+          </div>
         </section>
 
         <section id="work" className="section container" aria-labelledby="work-title">
@@ -255,6 +264,8 @@ export default function App() {
       </main>
 
       <SiteFooter shortcutLabel={shortcutLabel} home />
+
+      <Dock />
 
       <Lightbox view={view} onClose={closeView} />
 

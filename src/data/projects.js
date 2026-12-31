@@ -6,7 +6,7 @@
 export const PROJECT_LIST = [
   {
     id: 'notes',
-    problem: 'Students need past questions that still open when campus power or network drops, without the files being passed around freely.',
+    problem: 'Students need past questions they can still open when the power or network drops. The notes also should not get passed round a whole class for free.',
     name: 'Notes',
     featured: true,
     does: 'A paid study platform for Nigeria Maritime University students. Preview a course for free, pay once with Paystack and read it on your phone. Every page carries the buyer\u2019s name.',
@@ -14,18 +14,18 @@ export const PROJECT_LIST = [
     status: 'Live, paid',
     platform: 'Web app',
     year: '2026',
-    headline: 'Paid, copy-protected course notes and past questions for NMU students',
+    headline: 'Course notes and past questions NMU students can buy and read on their phones',
     audience: 'Engineering students at Nigeria Maritime University (100 to 500 Level)',
-    metaDescription:
-      'Notes (study.francisnaga.site) is a paid exam-prep platform for Nigeria Maritime University students with one-time Paystack checkout, server-stamped per-student PDF watermarks, single-device sessions, and offline reading, built by Francis Naga.',
+    metaDescription: 'Notes is a study platform for Nigeria Maritime University students: preview a course free, pay once with Paystack and read it on your phone. Built by Francis Naga.',
     schema: { type: 'WebApplication', category: 'EducationalApplication', os: 'Web', url: 'https://study.francisnaga.site' },
-    summary:
-      'Paid exam-prep course packs and worked past questions for Nigeria Maritime University students, with free 3-page previews, one-time Paystack checkout, and copy-protected reading.',
+    summary: 'A student previews a course free, pays once through Paystack and reads it on their phone.',
     built: [
-      'One-time per-course Paystack checkout with idempotent webhooks, instant receipts, and 3-page free previews before signup',
-      'Server-side PDF stamping (pdf-lib) writing each buyer\u2019s name, phone, and email onto every page with scrubbed metadata and canvas-only rendering',
-      'Single-device session enforcement, auto-detected course contents, topic search, and offline IndexedDB reading with automatic version updates',
+      'A free preview of each course, with no account needed',
+      'Payment through Paystack, with a receipt once it goes through',
+      'A reader with a contents list and topic search',
+      'Saving a bought course to the phone, to read without network',
     ],
+    limits: 'It is live at study.francisnaga.site.',
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Supabase', 'Paystack', 'PDF.js', 'pdf-lib'],
     links: [
       {
@@ -36,22 +36,16 @@ export const PROJECT_LIST = [
     ],
     decisions: [
       {
-        area: 'Rendering & Protection',
-        title: 'Canvas-only PDF reader paired with per-student server stamping',
-        detail:
-          'Renders pages strictly to canvas via PDF.js without exposing raw file URLs, while pdf-lib stamps the buyer’s name, phone, and email onto every page and scrubs PDF metadata on delivery.',
+        title: 'Every page names its buyer',
+        detail: 'The buyer’s name, phone number and email are printed on each page before it reaches them. A screenshot is still possible, but a shared page shows who it came from.',
       },
       {
-        area: 'Mobile Ergonomics',
-        title: 'Editorial clarity and one-thumb controls on narrow viewports',
-        detail:
-          'Pairs readable serif course headings with hairline cards, sticky bottom navigation, and a floating pill pager sized for reliable touch targets on phones.',
+        title: 'No download button',
+        detail: 'Pages are drawn inside the browser, so the PDF file itself is not handed over.',
       },
       {
-        area: 'Offline Resilience',
-        title: 'IndexedDB sync with single-device session enforcement',
-        detail:
-          'Caches purchased packs offline for revision during campus power or network drops, checks for silent content version updates, and invalidates older sessions when signed in elsewhere.',
+        title: 'One device at a time',
+        detail: 'Signing in on a new phone signs the old one out, which makes sharing one login harder.',
       },
     ],
     screens: [
@@ -61,9 +55,9 @@ export const PROJECT_LIST = [
         alt: 'Notes home screen showing course catalogue, pricing in Naira, and free preview access for NMU courses',
       },
       {
-        label: 'Protected reader',
+        label: 'Reader',
         src: '/projects/notes/notes-reader.webp',
-        alt: 'Notes protected PDF preview reader for MEE 351 with PREVIEW watermark, Get the full course CTA, and page navigator',
+        alt: 'Notes preview of MEE 351, marked PREVIEW, with a button to get the full course',
       },
     ],
   },
@@ -84,24 +78,22 @@ export const PROJECT_LIST = [
     schema: { type: 'WebApplication', category: 'BusinessApplication', os: 'Web' },
     summary: 'Coram keeps a law office\u2019s clients, matters, tasks and court dates in one system. The screens here use sample data.',
     built: [
-      'Client register and matter records with parties, assignments and activity history',
-      'Court diary and tasks, with unverified dates marked until someone checks them',
-      'A capture assistant for typed notes, voice notes and photos',
-      'Firm and matter access enforced in the database with row-level security',
+      'A record of each client and case, with who is assigned and what has happened',
+      'A court diary and task list, where a date stays marked unverified until someone checks it',
+      'An assistant that turns a typed note, voice note or photo into tasks and dates',
+      'Each firm can see only its own records',
     ],
     stack: ['Next.js', 'React', 'TypeScript', 'Express', 'Supabase', 'PostgreSQL', 'Tailwind CSS'],
     limits: 'In development and not used with real client records. Document upload and download are switched off. The screenshots show sample data.',
     links: [],
     decisions: [
       {
-        area: 'Capture',
         title: 'The risky items wait for a person',
         detail: 'Clear items can be saved straight away, with undo. Court hearings, filing deadlines and anything the assistant is unsure about wait for approval.',
       },
       {
-        area: 'Access',
-        title: 'Permissions checked in the database',
-        detail: 'Row-level security keeps one firm\u2019s records away from another\u2019s, so a mistake in the interface does not open them.',
+        title: 'The database guards each firm’s records',
+        detail: 'The rule is enforced where the data is stored, so a mistake on a screen does not open another firm’s files.',
       },
     ],
     screens: [
@@ -141,23 +133,22 @@ export const PROJECT_LIST = [
     schema: { type: 'MobileApplication', category: 'BusinessApplication', os: 'Android', url: 'https://play.google.com/store/apps/details?id=com.inkto.app' },
     summary: 'A native Android app that scans documents, records voice notes and gives you text you can edit.',
     built: [
-      'Document scanning with automatic edge detection, using the ML Kit document scanner',
-      'Voice recording and audio upload, transcribed in the cloud',
-      'Matter folders stored on the phone',
-      'Export to PDF and DOCX',
+      'Scanning a page with the camera, straightened automatically',
+      'Recording or uploading audio and getting a transcript',
+      'A folder for each case, kept on the phone',
+      'Export to PDF or Word',
     ],
+    limits: 'It is on Google Play. Turning a scan or recording into text needs an internet connection.',
     stack: ['Kotlin', 'Jetpack Compose', 'Room', 'ML Kit', 'Supabase', 'Cloudflare Workers'],
     links: [{ label: 'Get it on Google Play', url: 'https://play.google.com/store/apps/details?id=com.inkto.app', primary: true }],
     decisions: [
       {
-        area: 'Pipeline',
-        title: 'Scan on the phone, read in the cloud',
-        detail: 'ML Kit finds and straightens the page on the device. Turning it into text needs a connection.',
+        title: 'Only the text step needs internet',
+        detail: 'The phone finds and straightens the page by itself. Turning it into text happens online.',
       },
       {
-        area: 'Review',
-        title: 'Keep the original next to the text',
-        detail: 'The transcript and the original sit on two tabs, and the app says to cross-check before legal or official use.',
+        title: 'The original stays beside the text',
+        detail: 'You can compare the two, and the app says to check before any legal or official use.',
       },
     ],
     screens: [
@@ -177,15 +168,13 @@ export const PROJECT_LIST = [
     year: '2026',
     headline: 'Facts from legal documents, each with the line that supports it',
     audience: 'Developers and legal-tech teams working with Nigerian legal documents',
-    metaDescription:
-      'docproof is a prototype AI agent that extracts facts from legal documents with a source quote for each, with an evaluation suite and an MCP server. Built by Francis Naga with AI assistance.',
+    metaDescription: 'docproof is a prototype that pulls facts from legal documents and shows the line each came from. Built by Francis Naga with AI assistance.',
     schema: { type: 'WebApplication', category: 'DeveloperApplication', os: 'Web', url: 'https://docproof.francisnaga.site' },
-    summary:
-      'An agent that reads a legal document and shows its working. Plain code rejects any fact its quote does not support.',
+    summary: 'It pulls facts out of a legal document and shows the line each one came from. If that line does not back the fact up, the fact is thrown out.',
     built: [
-      'Agent loop that picks its own next step, with a deterministic check on every fact it proposes',
-      'Evaluation suite on 12 invented documents: 11 fully correct for the agent, 10 for a single model call, one trial each',
-      'Public MCP server using pattern rules only, listed in the official MCP Registry',
+      'An assistant that searches the document step by step and checks every fact it finds',
+      'A test on 12 invented documents, one try each: the assistant got 11 fully right and a single AI request got 10',
+      'A public MCP server, so other AI tools can use it. It runs on fixed rules, with no AI',
     ],
     stack: ['Python', 'FastMCP', 'FastAPI', 'Gemini', 'GitHub Actions', 'Vercel'],
     links: [
@@ -193,16 +182,12 @@ export const PROJECT_LIST = [
     ],
     decisions: [
       {
-        area: 'Trust',
-        title: 'The model suggests, code decides',
-        detail:
-          'A fact is kept only if its quote is in the document and supports the value. This stops invented figures, though not a misleading figure that really is in the text.',
+        title: 'The AI suggests, ordinary code decides',
+        detail: 'A fact is kept only if its quoted line is in the document and supports it. This stops made-up figures, but not a misleading figure that really is in the text.',
       },
       {
-        area: 'Measurement',
-        title: 'The agent is tested against simpler methods',
-        detail:
-          'Pattern rules, one model call and the agent run on the same documents. The agent leads by one document, which is too small a gap to call a win.',
+        title: 'Tested against simpler ways',
+        detail: 'Fixed rules, one AI request and the full assistant read the same documents. The assistant did better by one document, too small a gap to call a win.',
       },
     ],
     screens: [
@@ -219,32 +204,27 @@ export const PROJECT_LIST = [
     status: 'Prototype, simulated data',
     platform: 'Web app',
     year: '2026',
-    headline: 'Predictive maintenance decision-support for continuous-process plants',
+    headline: 'Showing a plant team what may fail and what a stoppage would cost',
     audience: 'Reliability and maintenance engineers in heavy industry and marine engineering',
-    metaDescription:
-      'CemGuard is a predictive maintenance and reliability platform with physics-based digital twins and Weibull failure modelling, built by Francis Naga with Next.js and TypeScript.',
+    metaDescription: 'CemGuard is a prototype that shows what in a process plant may fail and what a stoppage would cost, using simulated data. Built by Francis Naga.',
     schema: { type: 'SoftwareSourceCode', language: 'TypeScript' },
-    summary:
-      'Predictive maintenance and reliability decision-support platform for heavy continuous-process plants and marine engineering.',
+    summary: 'A dashboard that turns machine readings into a view of what needs attention. It runs on simulated data.',
     built: [
-      'Physics-engine driven 3D SVG digital twins mathematically bound to simulated sensor telemetry',
-      'Weibull failure distribution modeling linking mechanical stress to failure probability',
-      'Dynamic financial risk translation quantifying plant downtime exposure at an assumed ₦54M per hour',
+      'Diagrams of the equipment that change with the readings',
+      'An estimate of how likely a part is to fail',
+      'The money at risk if the plant stops, using an assumed ₦54M an hour',
+      'A simulator for trying changes to the plant',
     ],
     stack: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'Recharts', 'Zustand', 'Supabase'],
     links: [],
     decisions: [
       {
-        area: 'Visual Telemetry',
-        title: 'Sensor values bound directly into interactive equipment twins',
-        detail:
-          'Links mechanical stress readings and Weibull failure curves to 3D SVG plant visuals instead of forcing reliability teams to scan isolated rows of numbers.',
+        title: 'Readings shown on the machine',
+        detail: 'A team sees the problem on a diagram of the equipment instead of hunting through rows of numbers.',
       },
       {
-        area: 'Risk Translation',
-        title: 'Technical failure probability paired with downtime exposure',
-        detail:
-          'Models unplanned stoppage impact at an assumed ₦54M per hour alongside machine health metrics so engineers and plant leadership act from one shared view.',
+        title: 'Risk shown beside cost',
+        detail: 'The chance of failure sits next to what a stoppage would cost, so engineers and managers read one screen.',
       },
     ],
     screens: [
@@ -271,8 +251,4 @@ export const CASE_PROJECTS = PROJECT_LIST.filter((p) => !p.noPage);
 export const OTHER_PROJECTS = [
   { id: 'docproof', name: 'docproof', line: 'Facts from legal documents, each with the line that supports it. A prototype.', page: true },
   { id: 'cemguard', name: 'CemGuard', line: 'Predictive maintenance for process plants, on simulated data. A prototype.', page: true },
-  { id: 'rota', name: 'Rota', line: 'QR attendance for universities, built to keep working on a weak network.' },
-  { id: 'invoiceflow', name: 'InvoiceFlow', line: 'Invoicing for Nigerian freelancers and small businesses, with Paystack checkout.' },
-  { id: 'recall', name: 'Recall', line: 'Exam revision for engineering students, with study decks that work offline.' },
-  { id: 'coursemate', name: 'Coursemate', line: 'Lecture notes and timetable companion for NMU engineering students.' },
 ];
