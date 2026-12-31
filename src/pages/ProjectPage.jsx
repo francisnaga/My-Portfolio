@@ -74,7 +74,7 @@ export default function ProjectPage({ project }) {
           <p className="case-summary">{project.summary}</p>
 
           <section>
-            <h2 className="sub-title">The problem</h2>
+            <h2 className="sub-title">What was wrong</h2>
             <p>{project.problem}</p>
           </section>
           <section>
@@ -82,7 +82,7 @@ export default function ProjectPage({ project }) {
             <p>{project.audience}</p>
           </section>
           <section>
-            <h2 className="sub-title">What I built</h2>
+            <h2 className="sub-title">What I made</h2>
             <ul className="built">
               {project.built.map((item) => (
                 <li key={item}>{item}</li>
@@ -91,7 +91,7 @@ export default function ProjectPage({ project }) {
           </section>
           {project.decisions?.length > 0 && (
             <section>
-              <h2 className="sub-title">Decisions</h2>
+              <h2 className="sub-title">Choices I made</h2>
               {project.decisions.map((item) => (
                 <div key={item.title} className="decision">
                   <h3>{item.title}</h3>
@@ -102,7 +102,7 @@ export default function ProjectPage({ project }) {
           )}
           {project.limits && (
             <section>
-              <h2 className="sub-title">What it doesn&rsquo;t do yet</h2>
+              <h2 className="sub-title">Where it stands</h2>
               <p>{project.limits}</p>
             </section>
           )}

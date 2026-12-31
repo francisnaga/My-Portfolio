@@ -1,26 +1,27 @@
 /* ==========================================================================
-   Francis Naga. Dark forest, warm paper-white, one lamp of amber.
-   Newsreader for headlines, Instrument Sans for everything you read or press.
+   Francis Naga. Plain black, white type, one amber underline.
+   Archivo wide for headings, Instrument Serif italic for the asides,
+   Instrument Sans for reading, IBM Plex Mono for buttons and small facts.
    ========================================================================== */
 
 :root,
 [data-theme='dark'] {
-  --bg: #0b1210;
-  --bg-raised: #121c18;
-  --fg: #ece7d9;
-  --muted: #b0b3a5;
-  --faint: #92978a;
-  --line: #1f2d27;
-  --line-strong: #374a41;
-  --accent: #d9a657;
-  --accent-soft: rgba(217, 166, 87, 0.13);
-  --btn-bg: #ece7d9;
-  --btn-fg: #0b1210;
-  --lamp: rgba(217, 166, 87, 0.2);
+  --bg: #0f0f0f;
+  --bg-raised: #191919;
+  --fg: #f4f4f1;
+  --muted: #adada9;
+  --faint: #8d8d89;
+  --line: #272727;
+  --line-strong: #454545;
+  --accent: #f0b247;
+  --accent-soft: rgba(240, 178, 71, 0.13);
+  --btn-bg: #f4f4f1;
+  --btn-fg: #0f0f0f;
+  --lamp: rgba(255, 255, 255, 0.055);
   --shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.75), 0 14px 30px -16px rgba(0, 0, 0, 0.6);
-  --graphite: #d8d5c9;
-  --paper: #111a16;
-  --rule: rgba(236, 231, 217, 0.06);
+  --graphite: #d9d9d5;
+  --paper: #161616;
+  --rule: rgba(255, 255, 255, 0.055);
   --margin: #7a4038;
   --ok: #86b693;
   --watch: #d9a657;
@@ -29,22 +30,22 @@
 }
 
 [data-theme='light'] {
-  --bg: #f3f0e7;
-  --bg-raised: #fbf9f3;
-  --fg: #15201a;
-  --muted: #47534b;
-  --faint: #5a655d;
-  --line: #dbd6c7;
-  --line-strong: #b9b3a1;
-  --accent: #80540e;
-  --accent-soft: rgba(128, 84, 14, 0.1);
-  --btn-bg: #15201a;
-  --btn-fg: #f3f0e7;
-  --lamp: rgba(201, 140, 40, 0.18);
+  --bg: #f4f4f1;
+  --bg-raised: #ffffff;
+  --fg: #141414;
+  --muted: #484845;
+  --faint: #5d5d59;
+  --line: #dbdbd5;
+  --line-strong: #b0b0a9;
+  --accent: #83570a;
+  --accent-soft: rgba(131, 87, 10, 0.1);
+  --btn-bg: #141414;
+  --btn-fg: #f4f4f1;
+  --lamp: rgba(0, 0, 0, 0.045);
   --shadow: 0 40px 70px -30px rgba(40, 45, 30, 0.35), 0 14px 30px -16px rgba(40, 45, 30, 0.25);
-  --graphite: #2b332d;
-  --paper: #fbf9f3;
-  --rule: rgba(21, 32, 26, 0.08);
+  --graphite: #2c2c2a;
+  --paper: #ffffff;
+  --rule: rgba(0, 0, 0, 0.07);
   --margin: #c98b7b;
   --ok: #2c6e43;
   --watch: #7a5410;
@@ -53,9 +54,10 @@
 }
 
 :root {
-  --serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --display: 'Archivo Variable', system-ui, sans-serif;
+  --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
   --sans: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --header-h: 68px;
   --section-gap: clamp(5rem, 11vw, 9.5rem);
@@ -170,7 +172,7 @@ main {
   padding: 0.6rem 1rem;
   background: var(--btn-bg);
   color: var(--btn-fg);
-  border-radius: 4px;
+  border-radius: 10px;
   font-weight: 600;
 }
 
@@ -216,8 +218,10 @@ main {
   align-items: center;
   gap: 0.65rem;
   min-height: 44px;
-  font-family: var(--serif);
-  font-size: 1.35rem;
+  font-family: var(--display);
+  font-stretch: 122%;
+  font-size: 1.1rem;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -253,7 +257,7 @@ main {
   min-height: 40px;
   padding: 0 0.7rem;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 10px;
   color: var(--muted);
   font-size: 0.85rem;
 }
@@ -268,7 +272,7 @@ main {
   height: 44px;
   display: inline-grid;
   place-items: center;
-  border-radius: 4px;
+  border-radius: 10px;
   color: var(--muted);
 }
 
@@ -337,8 +341,9 @@ main {
 
   .mobile-nav-link {
     padding: 0.8rem 0;
-    font-family: var(--serif);
-    font-size: 1.6rem;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.4rem;
     text-decoration: none;
   }
 }
@@ -349,11 +354,15 @@ main {
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  padding: 0 1.3rem;
+  padding: 0 1.4rem;
   border: 1px solid transparent;
-  border-radius: 4px;
-  font-size: 0.95rem;
-  font-weight: 600;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
   text-decoration: none;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
@@ -404,138 +413,236 @@ main {
 .hero {
   position: relative;
   isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  align-items: center;
-  gap: clamp(2rem, 4vw, 4rem);
-  min-height: calc(100svh - var(--header-h));
-  padding-block: 2.5rem 4rem;
+  text-align: center;
+  padding-block: clamp(2.5rem, 7vh, 5rem) 0;
 }
 
-/* The lamp. */
-.hero::before {
+/* Drafting paper: a faint grid and one ring, fading out before the work starts. */
+.hero::before,
+.hero::after {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: -20% -25% -5% 30%;
-  background: radial-gradient(closest-side, var(--lamp), transparent);
   pointer-events: none;
 }
 
-.hero-title {
-  font-family: var(--serif);
-  font-size: clamp(2.6rem, 4.5vw, 4.15rem);
-  font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -0.015em;
+.hero::before {
+  inset: calc(-1 * var(--header-h)) 0 0;
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 88px 88px;
+  background-position: center top;
+  mask-image: linear-gradient(#000 55%, transparent);
 }
 
-.hero-hello {
+.hero::after {
+  top: -6rem;
+  left: 50%;
+  width: min(46rem, 130vw);
+  aspect-ratio: 1;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  translate: -50% 0;
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-title {
+  font-family: var(--display);
+  font-stretch: 122%;
+  font-size: clamp(3rem, min(14vw, 13.5vh), 7.5rem);
+  font-weight: 750;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+}
+
+.hero-title span {
   display: block;
-  margin-bottom: 1.1rem;
-  color: var(--muted);
-  font-size: clamp(1.4rem, 2vw, 1.75rem);
-  letter-spacing: 0;
 }
 
 .hero-lead {
-  max-width: 31rem;
+  max-width: 34rem;
   margin-top: 1.6rem;
-  color: var(--muted);
-  font-size: 1.12rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.75rem, 3.4vw, 2.4rem);
+  line-height: 1.2;
+}
+
+.hero-lead em {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
+
+.hero-meta {
+  margin-top: 1.4rem;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.75rem;
-  margin-top: 2.2rem;
+  margin-top: 2rem;
 }
 
-.hero-screens {
-  position: relative;
-  perspective: 1600px;
-  padding-bottom: 9%;
+@media (max-width: 640px) {
+  .hero-actions {
+    gap: 0.5rem;
+  }
+
+  .hero-actions .btn {
+    padding: 0 1rem;
+    font-size: 0.72rem;
+  }
 }
 
-.hero-desk {
-  width: 114%;
-  max-width: none;
-  height: auto;
-  margin-left: 7%;
-  border-radius: 10px;
+/* Notes, in a browser window. */
+.frame {
+  width: min(48rem, 100%);
+  margin-top: clamp(3rem, 8vh, 5rem);
+}
+
+.frame-window {
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 1.1rem;
+  background: var(--bg-raised);
   box-shadow: var(--shadow);
-  transform: rotateY(-15deg) rotateX(4deg);
-  transform-origin: left center;
 }
 
-.hero-phone {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 27%;
+.frame-bar {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr 3.5rem;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.frame-dots {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.frame-dots i {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.frame-url {
+  justify-self: center;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0.25rem 1rem;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.frame-view {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(0.75rem, 4vw, 2.5rem);
+  height: clamp(17rem, 46vw, 27rem);
+  overflow: hidden;
+  padding: clamp(1.25rem, 4vw, 2.5rem) 1rem 0;
+}
+
+.frame-view img {
+  width: min(15rem, 45%);
   height: auto;
   border: 1px solid var(--line-strong);
-  border-radius: 1.3rem;
-  box-shadow: var(--shadow);
+  border-radius: 1.4rem;
 }
 
-.hero-art figcaption {
-  max-width: 26rem;
-  margin: 1.5rem 0 0 auto;
+.frame-view img + img {
+  margin-top: 2.5rem;
+}
+
+.frame figcaption {
+  margin-top: 1rem;
   color: var(--faint);
   font-size: 0.85rem;
-  line-height: 1.5;
 }
 
-/* The one piece of staged movement: the screens settle into place once. */
+/* The one piece of staged movement: the window rises into place once. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-desk {
-    animation: settle-desk 1.3s var(--ease) backwards;
-  }
-
-  .hero-phone {
-    animation: settle-phone 1.1s 0.25s var(--ease) backwards;
+  .frame-window {
+    animation: rise 1.1s var(--ease) backwards;
   }
 }
 
-@keyframes settle-desk {
+@keyframes rise {
   from {
     opacity: 0;
-    transform: rotateY(-4deg) rotateX(0deg) translateY(22px);
+    transform: translateY(32px);
   }
 }
 
-@keyframes settle-phone {
-  from {
+/* ---------- Phone dock ---------- */
+.dock {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .dock {
+    position: fixed;
+    z-index: 30;
+    left: 50%;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.35rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--bg-raised);
+    box-shadow: var(--shadow);
+    white-space: nowrap;
+    translate: -50% 0;
+    visibility: hidden;
     opacity: 0;
-    transform: translateY(40px);
-  }
-}
-
-@media (max-width: 920px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
-    padding-block: 2rem 1rem;
+    transition: opacity 0.2s ease, visibility 0.2s;
   }
 
-  .hero::before {
-    inset: 35% -30% -10% 0;
+  .dock.is-shown {
+    visibility: visible;
+    opacity: 1;
   }
 
-  .hero-desk {
-    width: 94%;
-    margin-left: 6%;
-    transform: rotateY(-9deg) rotateX(3deg);
+  .dock a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
   }
 
-  .hero-phone {
-    width: 29%;
-  }
-
-  .hero-art figcaption {
-    margin-left: 0;
+  .dock .dock-cta {
+    background: var(--btn-bg);
+    color: var(--btn-fg);
   }
 }
 
@@ -559,21 +666,23 @@ main {
 
 .section-title,
 .contact-title {
-  font-family: var(--serif);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.01em;
+  font-family: var(--display);
+  font-stretch: 122%;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
 }
 
 .section-title {
-  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
 }
 
 .sub-title {
   margin-bottom: 0.9rem;
-  font-family: var(--serif);
-  font-size: 1.55rem;
-  font-weight: 500;
+  font-family: var(--display);
+  font-stretch: 112%;
+  font-size: 1.3rem;
+  font-weight: 650;
   line-height: 1.25;
 }
 
@@ -665,7 +774,7 @@ main {
   right: 0.75rem;
   bottom: 0.75rem;
   padding: 0.35rem 0.8rem;
-  border-radius: 4px;
+  border-radius: 10px;
   background: var(--btn-bg);
   color: var(--btn-fg);
   font-size: 0.82rem;
@@ -686,9 +795,10 @@ main {
 }
 
 .work-name {
-  font-family: var(--serif);
-  font-size: clamp(2rem, 3.4vw, 2.6rem);
-  font-weight: 400;
+  font-family: var(--display);
+  font-stretch: 122%;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 700;
   line-height: 1.1;
 }
 
@@ -748,8 +858,9 @@ main {
 
 .also li > a,
 .also li > span {
-  font-family: var(--serif);
-  font-size: 1.35rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.15rem;
 }
 
 .also li > a {
@@ -784,8 +895,9 @@ main {
   margin-bottom: 1.8rem;
   color: var(--fg);
   font-family: var(--serif);
-  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
-  line-height: 1.3;
+  font-style: italic;
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+  line-height: 1.2;
 }
 
 .about-facts .sub-title:not(:first-child) {
@@ -934,7 +1046,7 @@ main {
   display: inline-block;
   padding: 0.1rem 0.35rem;
   border: 1px solid var(--line-strong);
-  border-radius: 4px;
+  border-radius: 10px;
   font-family: var(--mono);
   font-size: 0.72rem;
   line-height: 1.3;
@@ -1098,9 +1210,10 @@ html:has(dialog.lightbox[open]) {
 }
 
 .case-name {
-  font-family: var(--serif);
-  font-size: clamp(3rem, 9vw, 6rem);
-  font-weight: 400;
+  font-family: var(--display);
+  font-stretch: 122%;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 750;
   line-height: 1;
   letter-spacing: -0.015em;
 }
@@ -1109,8 +1222,9 @@ html:has(dialog.lightbox[open]) {
   max-width: 36rem;
   margin-top: 1rem;
   font-family: var(--serif);
-  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
-  line-height: 1.35;
+  font-style: italic;
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  line-height: 1.25;
   color: var(--muted);
 }
 
@@ -1124,9 +1238,8 @@ html:has(dialog.lightbox[open]) {
 }
 
 .case-summary {
-  font-family: var(--serif);
-  font-size: 1.5rem;
-  line-height: 1.45;
+  font-size: 1.3rem;
+  line-height: 1.55;
 }
 
 .case-body section {
@@ -1166,9 +1279,10 @@ html:has(dialog.lightbox[open]) {
 }
 
 .story-head h1 {
-  font-family: var(--serif);
-  font-size: 1.5rem;
-  font-weight: 400;
+  font-family: var(--display);
+  font-stretch: 122%;
+  font-size: 1.3rem;
+  font-weight: 700;
 }
 
 /* While walking, the stage takes the whole window; the heading stays for screen readers. */
@@ -1188,8 +1302,8 @@ html:has(dialog.lightbox[open]) {
 
 .say h3,
 .chapter h3 {
-  font-family: var(--serif);
-  font-weight: 500;
+  font-family: var(--display);
+  font-weight: 650;
 }
 
 /* ---------- Command menu ---------- */
@@ -1262,7 +1376,7 @@ dialog.cmd-dialog::backdrop {
   width: 100%;
   min-height: 44px;
   padding: 0.5rem 0.75rem;
-  border-radius: 4px;
+  border-radius: 10px;
   text-align: left;
 }
 
@@ -1320,7 +1434,7 @@ dialog.cmd-dialog::backdrop {
   width: max-content;
   max-width: calc(100% - 2rem);
   padding: 0.55rem 1rem;
-  border-radius: 4px;
+  border-radius: 10px;
   background: var(--btn-bg);
   color: var(--btn-fg);
   font-size: 0.88rem;
@@ -1349,7 +1463,8 @@ dialog.cmd-dialog::backdrop {
 
 @media print {
   .site-header,
-  .hero-art,
+  .frame,
+  .dock,
   .shot-more,
   .toast {
     display: none !important;
