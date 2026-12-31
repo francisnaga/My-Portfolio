@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
-import Dock from './components/Dock';
 import CommandMenu from './components/CommandMenu';
 import Toast from './components/Toast';
 import Shot from './components/Shot';
@@ -112,50 +111,55 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         <section id="top" className="hero" aria-labelledby="hero-title">
           <div className="container hero-inner">
-            <h1 id="hero-title" className="hero-title">
-              <span>Francis</span> <span>Naga</span>
-            </h1>
-            <p className="hero-lead">
-              I design and build <em>websites and apps</em>.
-            </p>
-            <p className="hero-meta">Full-Stack Developer, Nigeria</p>
-            <div className="hero-actions">
-              <a href="#work" className="btn btn-solid">
-                Explore my work
-              </a>
-              <a href="#contact" className="btn btn-line">
-                Start a project
-              </a>
+            <div className="hero-words">
+              <h1 id="hero-title" className="hero-title">
+                Hi, I&rsquo;m Naga.
+              </h1>
+              <p className="hero-lead">
+                I design and build{' '}
+                <span className="inked">
+                  websites and apps.
+                  <svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M3 10 C 60 5, 130 12, 190 7 S 270 5, 297 8 M 24 13 C 90 10, 170 14, 262 11" pathLength="1" />
+                  </svg>
+                </span>
+              </p>
+              <p className="hero-meta">
+                Full-Stack Developer in Nigeria. I also study Marine Engineering, and I draw.
+              </p>
+              <div className="hero-actions">
+                <a href="#work" className="btn btn-solid">
+                  Explore my work
+                </a>
+                <a href="#contact" className="btn btn-line">
+                  Start a project
+                </a>
+              </div>
+              <button type="button" className="text-btn hero-pencil" onClick={takePencil}>
+                Or pick up a pencil and draw on this page
+              </button>
             </div>
 
-            <figure className="frame">
-              <div className="frame-window">
-                <div className="frame-bar" aria-hidden="true">
-                  <span className="frame-dots">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span className="frame-url">study.francisnaga.site</span>
-                </div>
-                <div className="frame-view">
-                  <img
-                    src="/projects/notes/notes-landing.webp"
-                    alt="Notes, a study platform, showing its course list on a phone"
-                    width="472"
-                    height="1024"
-                    fetchPriority="high"
-                  />
-                  <img
-                    src="/projects/notes/notes-reader.webp"
-                    alt="The Notes reader showing a course preview"
-                    width="472"
-                    height="1024"
-                  />
-                </div>
-              </div>
-              <figcaption>Notes, my study platform for students. It&rsquo;s live.</figcaption>
-            </figure>
+            <div className="desk">
+              <a href="#drawings" className="desk-sheet">
+                <img
+                  src="/drawings/rider.webp"
+                  alt="Rider, a biro drawing by Naga on lined paper. See the drawings."
+                  width="809"
+                  height="1400"
+                  fetchPriority="high"
+                />
+              </a>
+              <a href={projectPath('notes')} className="desk-phone">
+                <img
+                  src="/projects/notes/notes-landing.webp"
+                  alt="Notes, my study platform, on a phone. Read about it."
+                  width="472"
+                  height="1024"
+                />
+              </a>
+              <p className="desk-note">My biro drawing, and Notes, my study platform.</p>
+            </div>
           </div>
         </section>
 
@@ -264,8 +268,6 @@ export default function App() {
       </main>
 
       <SiteFooter shortcutLabel={shortcutLabel} home />
-
-      <Dock />
 
       <Lightbox view={view} onClose={closeView} />
 

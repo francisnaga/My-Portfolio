@@ -1,7 +1,6 @@
 /* ==========================================================================
-   Francis Naga. Plain black, white type, one amber underline.
-   Archivo wide for headings, Instrument Serif italic for the asides,
-   Instrument Sans for reading, IBM Plex Mono for buttons and small facts.
+   Francis Naga. A notebook at night: ruled lines, a red margin, his own
+   biro drawings. Bricolage Grotesque for headings, Instrument Sans to read.
    ========================================================================== */
 
 :root,
@@ -13,8 +12,8 @@
   --faint: #8d8d89;
   --line: #272727;
   --line-strong: #454545;
-  --accent: #f0b247;
-  --accent-soft: rgba(240, 178, 71, 0.13);
+  --accent: #f2806d;
+  --accent-soft: rgba(242, 128, 109, 0.13);
   --btn-bg: #f4f4f1;
   --btn-fg: #0f0f0f;
   --lamp: rgba(255, 255, 255, 0.055);
@@ -37,8 +36,8 @@
   --faint: #5d5d59;
   --line: #dbdbd5;
   --line-strong: #b0b0a9;
-  --accent: #83570a;
-  --accent-soft: rgba(131, 87, 10, 0.1);
+  --accent: #ab3426;
+  --accent-soft: rgba(171, 52, 38, 0.09);
   --btn-bg: #141414;
   --btn-fg: #f4f4f1;
   --lamp: rgba(0, 0, 0, 0.045);
@@ -54,10 +53,9 @@
 }
 
 :root {
-  --display: 'Archivo Variable', system-ui, sans-serif;
-  --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   --sans: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --header-h: 68px;
   --section-gap: clamp(5rem, 11vw, 9.5rem);
@@ -219,7 +217,6 @@ main {
   gap: 0.65rem;
   min-height: 44px;
   font-family: var(--display);
-  font-stretch: 122%;
   font-size: 1.1rem;
   font-weight: 700;
   text-decoration: none;
@@ -354,14 +351,11 @@ main {
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  padding: 0 1.4rem;
+  padding: 0 1.25rem;
   border: 1px solid transparent;
-  border-radius: 999px;
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
   text-align: center;
   text-decoration: none;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -413,237 +407,182 @@ main {
 .hero {
   position: relative;
   isolation: isolate;
-  text-align: center;
-  padding-block: clamp(2.5rem, 7vh, 5rem) 0;
+  padding-block: clamp(2rem, 6vh, 4.5rem) 0;
 }
 
-/* Drafting paper: a faint grid and one ring, fading out before the work starts. */
-.hero::before,
+/* Lined paper with a red margin, the page he draws on. */
+.hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--header-h)) 0 -3rem;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(transparent 0 33px, var(--rule) 33px 34px);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+
 .hero::after {
   content: '';
   position: absolute;
   z-index: -1;
-  pointer-events: none;
-}
-
-.hero::before {
-  inset: calc(-1 * var(--header-h)) 0 0;
-  background-image:
-    linear-gradient(var(--rule) 1px, transparent 1px),
-    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
-  background-size: 88px 88px;
-  background-position: center top;
-  mask-image: linear-gradient(#000 55%, transparent);
-}
-
-.hero::after {
-  top: -6rem;
-  left: 50%;
-  width: min(46rem, 130vw);
-  aspect-ratio: 1;
-  border: 1px solid var(--rule);
-  border-radius: 50%;
-  translate: -50% 0;
+  top: calc(-1 * var(--header-h));
+  bottom: 0;
+  left: max(0.6rem, calc((100% - 74rem) / 2));
+  width: 1px;
+  background: var(--accent);
+  opacity: 0.35;
+  mask-image: linear-gradient(#000 70%, transparent);
 }
 
 .hero-inner {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  gap: 3.5rem;
   align-items: center;
+}
+
+@media (min-width: 900px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    min-height: min(40rem, calc(100vh - var(--header-h) - 3rem));
+  }
 }
 
 .hero-title {
   font-family: var(--display);
-  font-stretch: 122%;
-  font-size: clamp(3rem, min(14vw, 13.5vh), 7.5rem);
+  font-size: clamp(3rem, 8vw, 5.75rem);
   font-weight: 750;
-  line-height: 0.94;
-  letter-spacing: -0.025em;
-}
-
-.hero-title span {
-  display: block;
+  line-height: 1;
+  letter-spacing: -0.035em;
 }
 
 .hero-lead {
-  max-width: 34rem;
-  margin-top: 1.6rem;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(1.75rem, 3.4vw, 2.4rem);
-  line-height: 1.2;
+  max-width: 24ch;
+  margin-top: 1.4rem;
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 450;
+  line-height: 1.3;
 }
 
-.hero-lead em {
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 7px;
+/* A biro stroke that draws itself under what he makes. */
+.inked {
+  position: relative;
+  display: inline-block;
+}
+
+.inked svg {
+  position: absolute;
+  left: 0;
+  bottom: -0.3em;
+  width: 100%;
+  height: 0.45em;
+  overflow: visible;
+}
+
+.inked path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .inked svg {
+    animation: ink 1.3s 0.4s var(--ease) backwards;
+  }
+}
+
+@keyframes ink {
+  from {
+    clip-path: inset(-50% 100% -50% 0);
+  }
+
+  to {
+    clip-path: inset(-50% 0 -50% 0);
+  }
 }
 
 .hero-meta {
-  margin-top: 1.4rem;
-  color: var(--faint);
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  max-width: 34rem;
+  margin-top: 1.5rem;
+  color: var(--muted);
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 0.75rem;
-  margin-top: 2rem;
+  margin-top: 1.75rem;
 }
 
-@media (max-width: 640px) {
-  .hero-actions {
-    gap: 0.5rem;
-  }
-
-  .hero-actions .btn {
-    padding: 0 1rem;
-    font-size: 0.72rem;
-  }
+.hero-pencil {
+  margin-top: 0.75rem;
 }
 
-/* Notes, in a browser window. */
-.frame {
-  width: min(48rem, 100%);
-  margin-top: clamp(3rem, 8vh, 5rem);
-}
-
-.frame-window {
-  overflow: hidden;
-  border: 1px solid var(--line-strong);
-  border-radius: 1.1rem;
-  background: var(--bg-raised);
-  box-shadow: var(--shadow);
-}
-
-.frame-bar {
-  display: grid;
-  grid-template-columns: 3.5rem 1fr 3.5rem;
-  align-items: center;
-  padding: 0.7rem 1rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.frame-dots {
-  display: flex;
-  gap: 0.4rem;
-}
-
-.frame-dots i {
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  background: var(--line-strong);
-}
-
-.frame-url {
+/* His drawing and his app, laid on the page. */
+.desk {
+  position: relative;
   justify-self: center;
-  max-width: 100%;
-  overflow: hidden;
-  padding: 0.25rem 1rem;
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  width: min(29rem, 100%);
+  aspect-ratio: 1 / 1.22;
 }
 
-.frame-view {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: clamp(0.75rem, 4vw, 2.5rem);
-  height: clamp(17rem, 46vw, 27rem);
-  overflow: hidden;
-  padding: clamp(1.25rem, 4vw, 2.5rem) 1rem 0;
+.desk a {
+  position: absolute;
+  display: block;
+  box-shadow: var(--shadow);
+  transition: rotate 0.35s var(--ease);
 }
 
-.frame-view img {
-  width: min(15rem, 45%);
+.desk img {
+  display: block;
+  width: 100%;
   height: auto;
+}
+
+.desk-sheet {
+  top: 0;
+  right: 0;
+  width: 66%;
+  rotate: 2.5deg;
+}
+
+/* a strip of tape */
+.desk-sheet::before {
+  content: '';
+  position: absolute;
+  top: -0.7rem;
+  left: 36%;
+  width: 28%;
+  height: 1.5rem;
+  background: rgba(226, 214, 180, 0.55);
+  rotate: -3deg;
+}
+
+.desk-phone {
+  left: 0;
+  bottom: 2.5rem;
+  width: 42%;
+  overflow: hidden;
   border: 1px solid var(--line-strong);
   border-radius: 1.4rem;
+  rotate: -3.5deg;
 }
 
-.frame-view img + img {
-  margin-top: 2.5rem;
+.desk a:hover,
+.desk a:focus-visible {
+  rotate: 0deg;
 }
 
-.frame figcaption {
-  margin-top: 1rem;
+.desk-note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
   color: var(--faint);
   font-size: 0.85rem;
-}
-
-/* The one piece of staged movement: the window rises into place once. */
-@media (prefers-reduced-motion: no-preference) {
-  .frame-window {
-    animation: rise 1.1s var(--ease) backwards;
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(32px);
-  }
-}
-
-/* ---------- Phone dock ---------- */
-.dock {
-  display: none;
-}
-
-@media (max-width: 640px) {
-  .dock {
-    position: fixed;
-    z-index: 30;
-    left: 50%;
-    bottom: calc(0.75rem + env(safe-area-inset-bottom));
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    padding: 0.35rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    background: var(--bg-raised);
-    box-shadow: var(--shadow);
-    white-space: nowrap;
-    translate: -50% 0;
-    visibility: hidden;
-    opacity: 0;
-    transition: opacity 0.2s ease, visibility 0.2s;
-  }
-
-  .dock.is-shown {
-    visibility: visible;
-    opacity: 1;
-  }
-
-  .dock a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 1rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .dock .dock-cta {
-    background: var(--btn-bg);
-    color: var(--btn-fg);
-  }
+  text-align: center;
 }
 
 /* ---------- Sections ---------- */
@@ -667,7 +606,6 @@ main {
 .section-title,
 .contact-title {
   font-family: var(--display);
-  font-stretch: 122%;
   font-weight: 700;
   line-height: 1.04;
   letter-spacing: -0.025em;
@@ -680,7 +618,6 @@ main {
 .sub-title {
   margin-bottom: 0.9rem;
   font-family: var(--display);
-  font-stretch: 112%;
   font-size: 1.3rem;
   font-weight: 650;
   line-height: 1.25;
@@ -796,7 +733,6 @@ main {
 
 .work-name {
   font-family: var(--display);
-  font-stretch: 122%;
   font-size: clamp(1.7rem, 3vw, 2.3rem);
   font-weight: 700;
   line-height: 1.1;
@@ -894,10 +830,9 @@ main {
 .about-story .about-statement {
   margin-bottom: 1.8rem;
   color: var(--fg);
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
-  line-height: 1.2;
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  line-height: 1.3;
 }
 
 .about-facts .sub-title:not(:first-child) {
@@ -1211,7 +1146,6 @@ html:has(dialog.lightbox[open]) {
 
 .case-name {
   font-family: var(--display);
-  font-stretch: 122%;
   font-size: clamp(2.5rem, 8vw, 5rem);
   font-weight: 750;
   line-height: 1;
@@ -1221,10 +1155,9 @@ html:has(dialog.lightbox[open]) {
 .case-headline {
   max-width: 36rem;
   margin-top: 1rem;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
-  line-height: 1.25;
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  line-height: 1.35;
   color: var(--muted);
 }
 
@@ -1280,7 +1213,6 @@ html:has(dialog.lightbox[open]) {
 
 .story-head h1 {
   font-family: var(--display);
-  font-stretch: 122%;
   font-size: 1.3rem;
   font-weight: 700;
 }
@@ -1463,8 +1395,7 @@ dialog.cmd-dialog::backdrop {
 
 @media print {
   .site-header,
-  .frame,
-  .dock,
+  .desk,
   .shot-more,
   .toast {
     display: none !important;
